@@ -1,0 +1,115 @@
+# রেলযাত্রা (Rail Jatra): Project Handoff
+
+Date: 17 Dec 2026. State: **v0.18** (GTA-inspired Dhaka corridor overhaul: glass corporate towers & night-lit city windows, Bangla rooftop billboards, distant Motijheel/Banani skyline ring, concrete railway boundary walls, Kamalapur Track 2 with 3 parked coaches, 4 Dhaka overhead flyovers with animated headlight/taillight cars & buses, Airport passenger jet, dynamic speed FOV & rail micro-shake; laptop/PC only).
+
+**Upload to the new chat together:** this file and `rail-jatra.html` (current game source, about 54 KB). If available, also the 4 locomotive reference screenshots (not attached in the last chat) and photos of Kamalapur station (requested, not yet received).
+
+Current artifact: https://claude.ai/artifact/HPtMdRPfEzVrMhfgwbfT1U (private; the previous link 6G9LwGh87yzL7uVbnWVFjJ could no longer be updated). Older links could not be updated from a new chat; if this one fails too, publish a new one.
+
+## 0. Paste this as the first message in the new chat
+
+> আমি একটা প্রজেক্ট চালিয়ে যাচ্ছি: ‘রেলযাত্রা’, বাংলাদেশ রেলওয়ে থিমের ৩ডি ট্রেন সিমুলেটর (সিঙ্গেল HTML + Three.js)। সাথে HANDOFF.md আর rail-jatra.html দিলাম। আগে HANDOFF.md পুরোটা পড়ো, তারপর গেমের কোড বুঝে নাও। আমার সাথে বাংলায় কথা বলবে, উত্তর ছোট রাখবে। ছোট ছোট ধাপে কাজ করবে, প্রতি ধাপের পর গেম যেন চালু থাকে। আমার লিমিট কম, তাই টোকেন বাঁচিয়ে কাজ করবে। পরের ধাপ: আমি গেম চালিয়ে যে সমস্যা বলব সেটা ঠিক করো, তারপর ড্রাইভিং মডেল (রোডম্যাপের ৩ নম্বর)।
+
+## 1. What this is
+
+- A 3D train-driving game: blue Bangladesh Railway locomotive **6602** with 15 green coaches, running the Silkcity Express route from Dhaka (Kamalapur) to Rajshahi. Stop on the yellow mark at each station, obey the signal, honk at cows.
+- Single self-contained HTML. Three.js **r128** from cdnjs, Google Fonts (Hind Siliguri, Tiro Bangla). No build step. Textures are canvas-generated; the only image is the developer logo (base64 in CSS). All audio is synthesised with WebAudio.
+- Plan: a series, with more locomotive classes chosen at "কমলাপুর ডিপো" (locked slots on the welcome screen).
+
+## 2. Visual targets (from the original reference screenshots)
+
+- **Loco:** royal-blue body, tan stripe on long hood and cab, lower blue band with fine vertical seams, white handrails at two heights, dark louvres near the top, two radiator fans on a black housing at the rear, brown exhaust mid-roof, black hatch near the cab, orange beacon, cab with small window + large window + door, white "৬৬০২" with a smaller line under it, red end beams with black couplers/buffers, black bogies with white coil springs, black fuel tank.
+- **Wheels:** silver rounded rim and flange, black disc with round bolt studs and hub.
+- **Track:** rusty brown rails, light-grey concrete sleepers, speckled grey ballast.
+
+## 3. Owner and working style
+
+- Bengali speaker (Dhaka). Always reply in Bengali, short and friendly. Messages are voice-dictated, so infer intent.
+- Wants it to look **like real life** (real station, real route) and professionally designed.
+- Gives one step at a time. Has limited usage, so keep work lean.
+- Laptop/PC only: no effort on phone layouts or phone performance.
+- After every task, hand over both files: the updated `rail-jatra.html` and the updated `HANDOFF.md` (the owner calls it the "header file").
+
+## 4. Current state
+
+Carried over from v0.3: detailed loco (number plate "৬৬০২" + "বিজি-০২", a guess), wheels and bogies, track, paddy-field ground, sky, fog, trees and palms, 15 coaches, X-ray view (key X), 4 cycling camera views (key C).
+
+Added since:
+- **Splash** (`#sp0`, 2.8 s) with the developer logo, then the ticket welcome screen. Logo also at the ticket bottom with the placeholder text "নির্মাতা প্রতিষ্ঠান". The ticket has a 7-point route line and the subtitle "সিল্কসিটি এক্সপ্রেস (৭৫৩), ঢাকা থেকে রাজশাহী".
+- **Train picker (v0.8):** all 4 use loco 6602; each has its own stops, arrival times, off day and a name board on the coaches. Banalata stops only at Biman Bandar, then Rajshahi (real train continues to Chapainawabganj; the game ends at Rajshahi). Madhumati is left out because it runs via Padma Bridge.
+- **Kamalapur start:** train stands at the platform. Simplified model of the real station: 3×11 pointed-arch concrete parasol shells on slim columns, low blocks under the roof, large Bangla/English sign. Built from text descriptions, not photos.
+- **Real route**, 14 stations: কমলাপুর, বিমানবন্দর, জয়দেবপুর, মির্জাপুর, টাঙ্গাইল, ইব্রাহিমাবাদ, শহীদ এম. মনসুর আলী, জামতৈল, উল্লাপাড়া, বড়াল ব্রিজ, চাটমোহর, ঈশ্বরদী বাইপাস, আব্দুলপুর, রাজশাহী. HUD shows the next station with its timetable time (2:30 to 8:20 pm, static text, not a game clock).
+- **Jamuna rail bridge** (simplified steel truss over water, 800 m) between Ibrahimabad and Monsur Ali.
+- **Signals:** top bar `#sig` with a lamp-post icon and countdown, plus a trackside 3D signal. Red: dwell (start 5 s, station 3 s, after hitting a cow 3 s) and journey end. Yellow: cow ahead or approaching the mark. Green: go.
+- **Sound:** engine, wheel clatter, brake hiss, air horn, green-signal chime, mute button. Suspends when the tab is hidden.
+
+## 4b. Environment and stations (v0.11-v0.12)
+
+- Regional zones by km along the real route: `ZN` rows = [from km, haze colour, fog far, ground colour, densities], `ZX` = extra densities (same row order). Ten zones: Dhaka city, Tongi-Gazipur industrial, Sal forest (to Mirzapur), Tangail villages, Jamuna sand, Sirajganj floodplain, Chalan beel, Ishwardi, Natore mango belt, Rajshahi. `zat(km)`, `zenv(dt)` (fog, sky tint, ground repaint via `zpaint`, clouds, treeline ring), `zok(t,s)` (zone density x village clustering `zv`).
+- Recycled props live in `trees` (period 900 m, window -350..+550 m). `zprop(type,group,x0,x1,n)` wraps each copy with a random yaw and scale. House variety: `zhouse()` (tin gable, thatched hip roof, pucca flat roof, haystack), shanties, windowed towers with per-building texture repeat, mosques, bamboo, mango trees, pylons, poles with wires.
+- Stations: `zdress(code)` is called from `next()` and rebuilds a seeded per-station set on `stn` (`zd` group): building, large name board on the roof, lamps, benches, passengers, bazaar shops; footbridge at big stations (jo ta is ab ra ma). Props are hidden around the platform area.
+- Station architecture is generic, not from photos. Kamalapur (`home`) is unchanged.
+
+## 4c. Graphics passes 1 & 2 (v0.13–v0.14)
+
+- **Renderer & PBR:** `sRGBEncoding`, `ACESFilmicToneMapping` (exposure 0.98), toned-down procedural equirectangular `PMREMGenerator` environment reflections (`S.environment`, `envMapIntensity` ~0.28–0.32 on painted surfaces and 0.9 on bare steel/rims), `MeshStandardMaterial` across `mat()`/`tex()` with higher painted roughness (`0.7–0.74`) and deeper loco/coach colors (`#183899`, `#1d7537`) to avoid washed-out specular glare. Expanded `sun.shadow.camera` (`±44` m) with shadows enabled on `stn`, `home`, `br`, and `cow`, plus `S.fog.near = S.fog.far * 0.42`.
+- **Time-of-day sky & night lighting:** `zenv()` reads `clock()` to drive sun angle/color (day, golden hour, night moonlight), sun disc + halo, moon disc, fading starfield (`starM`), cloud/horizon tint, and dusk/night lights: locomotive `SpotLight` (`headSpot`) + additive headlight beam cones (`beamMat`), glowing cab/coach/Kamalapur windows (`cabEmT`, `coachEmT`, `winEmT`), pulsing roof beacon (`beaconMat`), and station lamp light cones + `PointLight`s (`stnLight`, `homeLight`).
+- **Locomotive, track, water & cow:** Dynamic pooled exhaust smoke (`smokePuffs`) reacting to throttle (`K.go`) and speed; 512×512 organic paddy field texture (`fld`/`zpaint`) and raised track embankment under ballast; scrolling ripple `bumpMap` water (`waterTex`, `zwm`) shared by ponds and the Jamuna river; Jamuna bridge (`br`) river piers, deck guardrails, and overhead cross-bracing; detailed cow with animated trotting legs (`cowLegs`) when scared.
+- **Scenery & stations (v0.14):** Multi-cluster canopies for `trees` and mango (`mg`); arching 2-segment fronds + coconuts on `palms`; denser banana (`bn`) and bamboo (`bb`); corrugated tin texture (`tinM`), doors/windows, and front verandas on `zhouse()`; richer window texture (`zbw`) on buildings; trackside yellow-black km posts (`pl`); tiled platforms with trackside yellow safety stripe (`platTop`, `kmFloor`), slatted benches, and multi-part passengers (`zdress`).
+- **Details, level crossings & weather (v0.15):** Shared `addLamp()`, `addBench()`, `addPax()` helpers used by both `zdress()` and Kamalapur (`home`) plus a hanging route board; loco 6602 cab wipers, side mirrors, air-brake hoses; coach roof vents, gangway vestibules, and glowing red tail lamps (`tailLampM`) on the 15th coach; reusable 3D level crossing (`cr`) with boom gates, blinking red warning lights (`crLightM`), guard hut, waiting green CNG & rickshaw; flock of 8 flying egrets (`birdList`); dynamic slanted rain streaks (`rain`) in Sirajganj–Chalan Beel zones.
+- **Clearance, terrain relief & realistic trees (v0.16):** `zprop()` now computes exact horizontal `Box3` radius (`rad`) so houses, factories (`fa`), kilns (`ki`), and buildings (`bd`) always clear the track by ≥11 m (`t.visible` also uses `r` near stations, Kamalapur, bridge, and crossings). Added `bentProfile()` sloped railway embankment + borrow ditches + trapezoidal ballast bed, `1024×1024` irregular paddy fields with matching `512×512` `bumpMap` (`fldBump`), low grassy field mounds, embankment shrubs, Jamuna sandy riverbanks, perturbed `IcosahedronGeometry` canopies with `leafTex` + `barkM` branched trunks, and curved feathered-leaflet palms (`palmTex`, `frondG`).
+- **Authentic Dhaka–Rajshahi scenery (v0.17):** Tuned `ZN`/`ZX` per-km zones (Dhaka urban, Tongi–Gazipur industrial, Bhawal red laterite soil `0x9c6c46`, Tangail villages, Jamuna sandbars with white `kf` kashful, Sirajganj/Chalan Beel wetlands with floating wooden boats + reeds on `po` ponds, Ishwardi town, Natore mango orchards, Rajshahi city). Upgraded `bd` (balconies, boundary walls, shopfronts, water tanks), `sh` (slanted tin & coloured tarpaulin awnings), `tw` (red-white telecom towers with beacon), `fa` (sawtooth roof + gatehouse), `ki` (brick stacks), and `zhouse()` (raised earthen plinth `ভিটা`, L-shaped courtyard homestead compounds `বাড়ি`, bamboo fences, haystacks, and roadside tea stalls).
+- **Dhaka GTA-style corridor overhaul (v0.18):** Researched real Kamalapur–Tejgaon–Banani–Airport corridor. Added reflective Tejgaon/Banani glass corporate towers (`glassM`), night-lit city windows (`zbwEm`), glowing Bangla rooftop billboards (`bbMats`), distant high-rise skyline ring (`cityM`), concrete railway boundary walls (`wl`), Kamalapur Track 2 with 3 parked green coaches (`home`), 4 concrete overhead flyovers (`fly` at km 1.4/5.8/10.6/15.2) with 10 animated vehicles (`flyCars`), ascending passenger jet near Airport (`jet`), and speed-reactive camera FOV + subtle rail micro-shake.
+
+## 5. Code map (inside `start()` in the last `<script>`)
+
+Metres. `train` stays at the origin facing +z; the world moves. `d` = distance travelled; an object at distance X sits at z = X − d.
+
+- Helpers: `mat`, `tex`, `box`, `cyl`, `add`, `plane`, `prism`, `label`, `font`, `dot`, `bogie`.
+- Route data (top level, before `start()`): `STN` (stations), `TRAINS` (stops as 'code h:mm' pairs, 24 h), `route(i)` gives `names,en,times,run,END,JAMUNA`; `showTrain()` updates the ticket; `apply()` (set inside `start()`) reloads the route. Also `signTex(i)`, `next()`, `paintSide(name)`.
+- Gap between marks: `(run*SPH − 20)*25` m, at least 600 (1300 on the Jamuna segment). `GM[k]` = game distance of stop k.
+- Track: `lay()` builds the path table (2 m steps); `sample`, `pose(s,l)`, `place`; `track()` bends the `bent()` meshes, sleepers and coaches when `d` changes; `map()`, `kmAt`.
+- Clock: `el` (play seconds), `clock()`, `hm()`, `late()`.
+- `stn` = the reused station; `home` = its clone at Kamalapur plus the hall (shown while d < 500). `br`, `bs` = bridge. `L` = signal lamp materials (shared by `stn` and `home`).
+- State: `d, v, score, n, mark, done, wait, tot, cowAt, cowX, scared, warned, view, playing`.
+- Functions: `signal()` and `sound()` run every frame; `audio()`, `tone()`, `chime()`, `horn()`.
+- Constants: max 33 m/s, accel 1.8, brake −4, coast −0.05; stop within ±15 m scores `100 − 4·|left|`; overshoot past 25 m −30; cow 75% (never on the bridge), horn works within 180 m; hit −20.
+
+## 6. Verification status
+
+- Run only in Node with a stubbed DOM and renderer (three@0.128.0). v0.9: all 4 trains ran without errors. v0.10: only Silkcity, with an autopilot; first 3 stations arrived within 1–3 clock minutes of timetable.
+- **Nothing since v0.8 has been checked visually (v0.11–v0.18).** Check first: Dhaka skyline, flyovers + moving traffic, Kamalapur Track 2 parked coaches, glass towers & night window glow, Airport jet, zero buildings touching track, sloped embankment & ground relief, organic trees & palms, curves, station/bridge/level-crossing alignment, sound.
+
+## 7. Open questions for the owner
+
+1. Developer company name, to replace "নির্মাতা প্রতিষ্ঠান".
+2. The logo glyph looks like Korean Hangul "갇". Mentioned once, no reply.
+3. Photos of Kamalapur station (front and platform) to match it properly.
+4. Confirm the small text under 6602, the engine series and depot names.
+5. Blender/GLB models later for more realism?
+6. Photos or references of the real stations (building style, colours, footbridges) to replace the generic per-station dressing.
+
+## 8. Roadmap (approved order)
+
+1. Welcome screen: done. Still to add: loading bar with tips, pause menu, per-station results (stars, time, brake smoothness).
+2. Sound: done. Optional: Bangla announcements (SpeechSynthesis), birds and wind.
+3. **Driving model (next):** notch throttle and brake lever, 15-coach inertia, gradients, speed-limit boards, red-signal penalty, level crossings, timetable scoring. Basic signals, a game clock and an early/late message exist.
+4. Cab view: speedometer, brake gauge, notch lever, wipers, camera shake.
+5. Environment (regional daytime scenery done in v0.11-v0.12): evening to night (fits the 2:30 to 8:20 timetable), fog, rain, village details. Jamuna bridge exists in basic form.
+6. Career mode with save (localStorage in try/catch), stars, unlockable engines, quality setting.
+7. `buildLoco(spec)` refactor so new engine classes can be added at the depot.
+
+## 9. Sources used
+
+- Stops and timetables (third-party): https://www.trainjatri.com/trains/silkcity-express , /padma-express , /dhumketu-express , /banalata-express
+- Route length 343 km: https://en.prothomalo.com/bangladesh/Non-stop-train-service-on-Dhaka-Rajshahi-route
+- Kamalapur design (Daniel Dunham and Robert Boughey): https://www.tbsnews.net/node/184351
+
+- Rail geometry: https://github.com/chayanforyou/live_train_tracking_flutter_demo (`assets/geo/rail_graph_v1.json`, labelled OpenStreetMap, ODbL: keep the attribution). Direct OSM access was not possible from the sandbox.
+
+## 10. Working notes
+
+- Keep it one self-contained HTML file; external scripts only from cdnjs/jsDelivr, styles only from Google Fonts. No `alert/confirm/prompt`. Keep the viewport meta, safe-area padding and `claude:search` meta.
+- When printing the file, strip the long base64 logo string first. Use Python, not `cut -c` (it splits Bengali characters).
+- Bengali letters such as য় and ড় can be encoded two ways, so anchor replacements on ASCII text where possible.
+- Make targeted edits, not full rewrites.
