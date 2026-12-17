@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://railjatra.pages.dev/sitemap.xml

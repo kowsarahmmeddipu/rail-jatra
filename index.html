@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>রেলযাত্রা — বাংলাদেশ রেল সিমুলেটর</title>
+<title>রেলযাত্রা (Rail Jatra) — বাংলাদেশ ট্রেন সিমুলেটর, ঢাকা–রাজশাহী ৩ডি গেম</title>
+<meta name="description" content="রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://railjatra.pages.dev/">
+<meta name="theme-color" content="#183899">
+<meta name="application-name" content="রেলযাত্রা">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="রেলযাত্রা (Rail Jatra)">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:title" content="রেলযাত্রা (Rail Jatra) — বাংলাদেশ ট্রেন সিমুলেটর, ঢাকা–রাজশাহী ৩ডি গেম">
+<meta property="og:description" content="রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.">
+<meta property="og:url" content="https://railjatra.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="রেলযাত্রা (Rail Jatra) — বাংলাদেশ ট্রেন সিমুলেটর, ঢাকা–রাজশাহী ৩ডি গেম">
+<meta name="twitter:description" content="রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"রেলযাত্রা","alternateName":["Rail Jatra","Railjatra","Bangladesh Railway Simulator"],"url":"https://railjatra.pages.dev/","description":"রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.","inLanguage":"bn","genre":["Simulation","Train simulator"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}</script>
 <meta name="claude:search" content="Rail Jatra (রেলযাত্রা), a 3D Bangladesh Railway train driving simulator in Bangla with a ticket-style welcome screen, a blue diesel locomotive and green coaches on the Dhaka–Rajshahi route. Choose Dhumketu, Banalata, Silkcity or Padma Express. Accelerate, brake, stop at station marks and honk to move cows off the track. The track follows the real Dhaka–Rajshahi alignment from OpenStreetMap, with a small route map.">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
@@ -98,9 +113,11 @@ button:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
 #map{inset:auto;left:8px;bottom:calc(118px + env(safe-area-inset-bottom,0px));width:170px;height:85px;background:var(--panel);border-radius:10px}
 body.play #menu{display:none}
 body:not(.play) :is(#hud,#msg,#pad,#sig,#map){display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
+<section class="sr"><h2>রেলযাত্রা — বাংলাদেশ রেলওয়ে ট্রেন সিমুলেটর (Rail Jatra)</h2><p>রেলযাত্রা একটি ফ্রি ৩ডি ট্রেন ড্রাইভিং গেম। ঢাকার কমলাপুর থেকে রাজশাহী পর্যন্ত বাস্তব রেলপথে ৬৬০২ নম্বর নীল লোকোমোটিভ ও সবুজ কোচ নিয়ে সিল্কসিটি, ধূমকেতু, বনলতা ও পদ্মা এক্সপ্রেস চালান। স্টেশনের হলুদ দাগে থামান, সিগন্যাল মানুন, লাইনের গরু সরাতে হর্ন দিন। যমুনা রেল সেতু, জয়দেবপুর, টাঙ্গাইল, ঈশ্বরদী, রাজশাহীসহ ১৪টি স্টেশন আছে। কম্পিউটারের ব্রাউজারে খেলুন, কিছু ডাউনলোড করতে হবে না।</p><p>Rail Jatra is a free browser-based 3D Bangladesh Railway train driving simulator. Drive the Silkcity, Dhumketu, Banalata and Padma Express from Kamalapur (Dhaka) to Rajshahi over the Jamuna rail bridge. Play on a laptop or PC.</p></section>
 
 <div id='sp0'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i>উপস্থাপন করছে</div>
 <div id='menu'>
