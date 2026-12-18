@@ -34,12 +34,22 @@ canvas{position:fixed;inset:0}
 .stat-grp{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:14px}
 .kv{display:flex;flex-direction:column;line-height:1.15}
 .kv small{font-size:.7rem;color:var(--muted);letter-spacing:.02em}
-.kv b{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.kv b{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.kv .eta-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.eta-tag{font-style:normal;font-size:.66rem;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.1);color:#c2d0dc;white-space:nowrap}
+.eta-tag.ok{background:rgba(46,213,115,.2);color:#7cffb2}
+.eta-tag.early{background:rgba(56,189,248,.2);color:#7dd3fc}
+.eta-tag.late{background:rgba(255,94,108,.22);color:#ff9aa3}
+.eta-tag:empty{display:none}
 .sep{width:1px;height:26px;background:var(--glass)}
-#utils{display:flex;align-items:center;gap:6px;padding:5px;border-radius:14px}
-#utils button{padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.08);color:#e9eff8;font-size:.82rem;border:1px solid rgba(255,255,255,.08);transition:background .15s,transform .1s}
-#utils button:hover{background:rgba(255,255,255,.16)}
+#utils{display:flex;align-items:center;gap:5px;padding:5px;border-radius:14px}
+#utils button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.08);color:#e9eff8;font-size:.8rem;border:1px solid rgba(255,255,255,.08);transition:background .15s,border-color .15s,transform .1s}
+#utils button svg{width:14px;height:14px;flex-shrink:0}
+#utils button:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.22)}
 #utils button.on{background:#18864b;border-color:#45d483}
+#utils #pz{background:rgba(247,201,72,.14);border-color:rgba(247,201,72,.32);color:#ffe494}
+#utils #pz:hover{background:rgba(247,201,72,.26)}
+#utils #rs{padding:7px 9px}
 #sig{position:relative;justify-self:center;width:min(42vw,370px);box-sizing:border-box;min-height:54px;display:flex;align-items:center;gap:12px;padding:7px 16px 11px;border-radius:16px;--c:#ff4757;overflow:hidden}
 #sig[data-s=y]{--c:#f6b93b}#sig[data-s=g]{--c:#2ed573}
 .post{display:flex;flex-direction:column;align-items:center;gap:3px;background:#090d14;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px;flex-shrink:0}
@@ -89,89 +99,298 @@ button{font-family:inherit;font-weight:700;font-size:.9rem;white-space:nowrap;bo
 #how{background:#0a1f16f2;border-radius:12px;padding:10px 14px;text-align:left;font-size:.9rem;line-height:1.7}
 button:disabled{opacity:.6}
 */
-#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;touch-action:pan-y;color:#10231b;background:linear-gradient(90deg,#071a12dd,#071a1200 62%),linear-gradient(#071a1288,#0000 22%);transition:opacity .5s}
-#menu.out{opacity:0;pointer-events:none}
-.tk{width:min(92vw,400px);margin:auto 0;filter:drop-shadow(0 18px 28px #0009);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.a,.b{background:#f4f6f3;position:relative;-webkit-mask:radial-gradient(circle 10px at 0 var(--y),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% var(--y),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 var(--y),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% var(--y),#0000 97%,#000) right/51% 100% no-repeat}
-.a{--y:100%;border-radius:16px 16px 0 0;overflow:hidden}
-.b{--y:0%;border-radius:0 0 16px 16px;padding:20px 18px 16px;display:flex;flex-direction:column;gap:12px}
-.b::before{content:'';position:absolute;top:0;left:16px;right:16px;border-top:2px dashed #aab5ad}
-.hd{display:flex;align-items:center;gap:10px;background:#006a4e;color:#fff;padding:9px 16px;font-weight:700}
-.hd i{width:20px;height:20px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 3px #ffffff44}
-.ti{padding:12px 18px 0}
-.ti h1{margin:0;font:400 clamp(3.4rem,13vw,5.2rem)/1.2 'Tiro Bangla','Hind Siliguri',serif;color:#0b3d2e}
-.ti p{margin:0;color:#44594e}
-.fs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 18px 24px}
-.fs div{border-left:3px solid #ffd400;padding-left:9px}
-.fs small{display:block;color:#5d7066;font-size:.78rem}
-.fs b{font-size:1.15rem}
-#go{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.3rem;padding:16px;border-radius:14px;background:linear-gradient(#12a063,#0b7a4b);box-shadow:0 6px 0 #075a38,0 12px 18px #0004;transition:transform .12s,box-shadow .12s}
-#go:active{transform:translateY(4px);box-shadow:0 2px 0 #075a38}
-#go:disabled{background:linear-gradient(#74827a,#5b6a62);box-shadow:0 6px 0 #404b45}
-.lamp{width:18px;height:18px;border-radius:50%;background:#7cffb2;box-shadow:0 0 0 3px #fff5,0 0 14px #7cffb2;animation:pulse 1.8s ease-in-out infinite}
-#go:disabled .lamp{background:#ff4a5a;box-shadow:0 0 0 3px #fff4,0 0 12px #ff4a5a;animation:none}
-.dp{display:flex;align-items:center;gap:8px;font-size:.85rem}
-.dp span{margin-right:auto;color:#44594e;font-weight:700}
-.dp b{background:#1f3fa6;color:#fff;border-radius:8px;padding:6px 12px}
+/* === PROFESSIONAL AAA WELCOME LOBBY === */
+#menu{position:fixed;inset:0;z-index:5;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;color:#f3f7f5;background:linear-gradient(96deg,rgba(4,12,18,.91) 0%,rgba(5,15,22,.72) 33%,rgba(6,16,22,.16) 62%,rgba(4,10,16,.28) 100%),linear-gradient(180deg,rgba(4,11,16,.72) 0%,rgba(0,0,0,0) 19%,rgba(0,0,0,0) 74%,rgba(4,12,16,.88) 100%);transition:opacity .55s ease,transform .55s ease}
+#menu.out{opacity:0;transform:scale(1.018);pointer-events:none}
+#menu *{box-sizing:border-box}
+#menu button{font-family:inherit;cursor:pointer}
+#menu button:focus-visible{outline:2px solid #f7c948;outline-offset:2px}
+
+/* Top bar */
+.w-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 28px 10px;animation:wFadeDown .55s ease both}
+.w-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.w-crest{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(0,106,78,.82);border:1px solid rgba(124,255,178,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:700;font-size:.82rem;color:#fff;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.w-crest i{width:14px;height:14px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 2.5px rgba(255,255,255,.32);flex-shrink:0}
+.w-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(8,18,26,.62);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.8rem;color:#dbe8e2;white-space:nowrap}
+.w-pill b{color:#fff;font-weight:700}
+.w-tod{color:#ffe08a;border-color:rgba(247,201,72,.3)}
+.w-tod svg{width:14px;height:14px;flex-shrink:0}
+.w-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.w-btn-ghost{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:10px;background:rgba(10,20,28,.64);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#ebf3ef;font-size:.82rem;font-weight:700;transition:background .18s,border-color .18s,transform .12s}
+.w-btn-ghost:hover{background:rgba(20,38,48,.82);border-color:rgba(124,255,178,.42);transform:translateY(-1px)}
+.w-btn-ghost svg{width:15px;height:15px;opacity:.9}
+.w-icon-btn{width:36px;height:36px;padding:0;justify-content:center}
+
+/* Center hero + left command column */
+.w-main{display:flex;align-items:center;justify-content:space-between;padding:6px 28px 10px;min-height:0}
+.w-left{width:min(92vw,428px);display:flex;flex-direction:column;gap:14px;animation:wSlideIn .65s cubic-bezier(.16,.84,.24,1) both}
+.w-hero{padding:0 4px}
+.w-accent{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.w-accent i{display:block;height:3.5px;border-radius:99px}
+.w-accent i:nth-child(1){width:34px;background:#2ed573}
+.w-accent i:nth-child(2){width:14px;background:#f42a41}
+.w-accent i:nth-child(3){width:20px;background:#f7c948}
+.w-hero h1{margin:0;font:400 clamp(3rem,6.2vw,4.6rem)/1.02 'Tiro Bangla','Hind Siliguri',serif;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.62),0 2px 4px rgba(0,0,0,.5);letter-spacing:.01em}
+.w-en{margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8be8b6;opacity:.92}
+.w-sub{margin:5px 0 0;font-size:.94rem;color:#dce8e2;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+
+/* Dark frosted selection deck */
+.w-deck{display:flex;flex-direction:column;gap:12px;padding:15px 16px 14px;border-radius:18px;background:rgba(7,16,24,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 22px 50px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.12)}
+.w-sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:700;color:#9eb5ab;letter-spacing:.02em}
+.w-loco-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;background:linear-gradient(135deg,#1d4ed8,#183899);border:1px solid rgba(147,197,253,.38);color:#fff;font-size:.74rem;font-weight:700;box-shadow:0 3px 10px rgba(24,56,153,.4)}
+
+/* Train cards 2x2 */
 .trs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.trs button{background:#fff;color:#10231b;border:2px solid #d5ddd7;padding:7px 10px;text-align:left;line-height:1.5;white-space:normal;touch-action:pan-y}
-.trs b{display:block;font-size:1rem;color:#0b3d2e}.trs small,.trs span{font-weight:500;color:#5d7066}.trs span{display:block;font-size:.78rem}
-.trs [aria-pressed=true]{border-color:#0b7a4b;background:#e3f4ea;box-shadow:inset 0 0 0 1px #0b7a4b}
-#hp{background:none;color:#0b3d2e;border:1.5px solid #0b3d2e;padding:12px;font-size:1rem}
-#how{font-size:.88rem;line-height:1.9;color:#2c4036}
-#how p{margin:0}
-kbd{display:inline-block;min-width:1.6em;padding:0 6px;margin-right:4px;border:1px solid #9aa79f;border-bottom-width:3px;border-radius:6px;background:#fff;font:700 .85rem 'Hind Siliguri',sans-serif;text-align:center}
-button:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}}
-@keyframes pulse{50%{box-shadow:0 0 0 3px #fff5,0 0 22px 4px #7cffb2}}
-@media (max-aspect-ratio:1/1){#menu{align-items:flex-end;justify-content:center;background:linear-gradient(#071a1288,#0000 25%,#0000 45%,#071a12e8)}.tk{margin:auto auto 0}}
-@media (max-height:640px){.rt{display:none}.ti h1{font-size:3.2rem}}
-@media (prefers-reduced-motion:reduce){.tk,.lamp,#sp0 .lg{animation:none}}
+.trs button{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 11px 9px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);color:#e8f1ed;text-align:left;line-height:1.35;white-space:normal;transition:background .18s,border-color .18s,transform .14s,box-shadow .18s}
+.trs button:hover{background:rgba(255,255,255,.11);border-color:rgba(124,255,178,.35);transform:translateY(-1px)}
+.trs button::after{content:'';position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .18s,box-shadow .18s}
+.trs [aria-pressed=true]{background:linear-gradient(145deg,rgba(16,138,82,.34),rgba(7,68,42,.42));border-color:#38e082;box-shadow:0 0 0 1px rgba(56,224,130,.35),0 8px 20px rgba(0,0,0,.32)}
+.trs [aria-pressed=true]::after{background:#4dff9b;box-shadow:0 0 10px #4dff9b}
+.tc-top{display:flex;align-items:baseline;gap:6px;padding-right:12px}
+.tc-top b{font-size:1.02rem;color:#fff;font-weight:700}
+.tc-no{font-size:.7rem;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.12);color:#cce0d6}
+.trs [aria-pressed=true] .tc-no{background:rgba(77,255,155,.18);color:#a3ffd0}
+.tc-time{display:flex;align-items:center;gap:5px;font-size:.78rem;color:#d6e6de;font-weight:500}
+.tc-time svg{width:13px;height:13px;flex-shrink:0;color:#ffd86b}
+.tc-time.night svg{color:#9cc2ff}
+.tc-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px;font-size:.69rem;color:#93aba1}
+.tc-meta em{font-style:normal;color:#f8c471}
+.tc-meta em.ns{color:#7cffb2;font-weight:700}
+
+/* Speed segmented control */
+.w-spd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
+.w-spd-lbl{display:flex;flex-direction:column;line-height:1.25}
+.w-spd-lbl span{font-size:.78rem;font-weight:700;color:#c2d4cc}
+.w-spd-lbl small{font-size:.7rem;color:#8ba398}
+.w-seg{display:flex;gap:4px;padding:3px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1)}
+.w-seg button{padding:6px 12px;border-radius:7px;background:transparent;border:0;color:#a9beb5;font-size:.78rem;font-weight:700;transition:background .16s,color .16s}
+.w-seg button:hover{color:#fff}
+.w-seg [aria-pressed=true]{background:#0f8a52;color:#fff;box-shadow:0 2px 8px rgba(15,138,82,.45)}
+
+/* Commanding primary CTA */
+#go{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:11px;padding:13px 18px;border:1px solid rgba(124,255,178,.4);border-radius:13px;background:linear-gradient(180deg,#1ab971 0%,#0b7f4d 100%);color:#fff;font-size:1.15rem;font-weight:700;letter-spacing:.01em;box-shadow:0 10px 26px rgba(10,128,76,.42),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .14s,box-shadow .18s,filter .18s}
+#go::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-110%);transition:transform .6s ease}
+#go:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 32px rgba(16,160,96,.52),inset 0 1px 0 rgba(255,255,255,.38)}
+#go:hover:not(:disabled)::before{transform:translateX(110%)}
+#go:active:not(:disabled){transform:translateY(1px)}
+#go:disabled{background:linear-gradient(180deg,#3d4d46,#2b3732);border-color:rgba(255,255,255,.12);box-shadow:none;cursor:wait}
+.lamp{width:13px;height:13px;border-radius:50%;background:#9effc6;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 14px #52ff9b;animation:pulse 1.8s ease-in-out infinite;flex-shrink:0}
+#go:disabled .lamp{background:#ff5e6c;box-shadow:0 0 0 3px rgba(255,255,255,.14),0 0 10px #ff5e6c;animation:none}
+.go-kbd{position:absolute;right:13px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.22);font-size:.68rem;font-weight:700;color:#d6ffea;letter-spacing:.03em}
+.go-arr{font-size:1.1rem;line-height:1;opacity:.92}
+
+/* Floating showcase badge on the right over the 3D locomotive */
+.w-showcase{align-self:flex-end;margin-bottom:6px;padding:9px 14px;border-radius:12px;background:rgba(5,13,20,.46);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;pointer-events:none;animation:wFadeDown .8s .15s ease both}
+.w-showcase span{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8ef7be}
+.w-showcase b{font-size:1.06rem;color:#fff}
+.w-showcase small{font-size:.76rem;color:#d4e4dc}
+
+/* Bottom route bar */
+.w-bot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 28px calc(13px + env(safe-area-inset-bottom,0px));background:rgba(5,13,20,.68);border-top:1px solid rgba(255,255,255,.11);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:wFadeUp .6s .1s ease both}
+.w-route-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+.w-r-meta{flex-shrink:0;display:flex;flex-direction:column;line-height:1.2;padding-right:14px;border-right:1px solid rgba(255,255,255,.14)}
+.w-r-meta small{font-size:.68rem;color:#8aa499;font-weight:700;letter-spacing:.04em}
+.w-r-meta b{font-size:.86rem;color:#fff;white-space:nowrap}
+.rt{list-style:none;margin:0;padding:0;flex:1;display:flex;align-items:flex-start;position:relative;max-width:760px}
+.rt li{flex:1;position:relative;padding-top:16px;text-align:center;font-size:.73rem;color:#a6beb3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt li::after{content:'';position:absolute;top:5px;left:0;right:0;height:2.5px;background:rgba(46,213,115,.48);z-index:0}
+.rt li:first-child::after{left:50%}
+.rt li:last-child::after{right:50%}
+.rt li::before{content:'';position:absolute;top:1px;left:50%;width:10px;height:10px;margin-left:-5px;border:2px solid #2ed573;border-radius:50%;background:#0a1c17;z-index:1}
+.rt li:first-child,.rt li:last-child{font-weight:700;color:#fff}
+.rt li:first-child::before{background:#f42a41;border-color:#ff7e8d;box-shadow:0 0 8px rgba(244,42,65,.75)}
+.rt li:last-child::before{background:#2ed573;border-color:#b2ffd3;box-shadow:0 0 8px rgba(46,213,115,.75)}
+.rt li.jm::before{background:#f7c948;border-color:#fff0a8;width:11px;height:11px;top:0;margin-left:-5.5px}
+.rt li.jm{color:#ffe28a;font-weight:700}
+
+.w-credit{display:flex;align-items:center;gap:9px;flex-shrink:0;padding:4px 10px;border-radius:9px;background:transparent;border:1px solid transparent;color:#9eb5ab;font-size:.74rem;transition:background .15s,border-color .15s,color .15s}
+.w-credit:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#fff}
+.w-credit .lg{width:24px;height:24px;filter:invert(1);opacity:.88;border-radius:4px}
+
+/* Sleek modals */
+.w-modal{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,9,14,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:wFade .2s ease both}
+.w-modal[hidden]{display:none}
+.w-dialog{width:min(94vw,620px);max-height:86vh;overflow-y:auto;border-radius:18px;background:rgba(9,20,28,.95);border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 70px rgba(0,0,0,.65);color:#eef5f2;padding:22px 24px 20px}
+.w-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.w-dh h2{margin:0;font-size:1.22rem;color:#fff}
+.w-dh small{display:block;font-size:.76rem;color:#8fa89d;font-weight:500}
+.w-close{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:1.2rem;line-height:1;padding:0;display:grid;place-items:center}
+.w-close:hover{background:rgba(255,255,255,.18)}
+.w-kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.w-kbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.w-kbox h3{margin:0 0 10px;font-size:.82rem;color:#7cffb2;letter-spacing:.03em}
+.w-krow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:.84rem;color:#d6e4dd;border-bottom:1px solid rgba(255,255,255,.05)}
+.w-krow:last-child{border-bottom:0}
+.w-tips{margin-top:14px;padding:11px 14px;border-radius:11px;background:rgba(247,201,72,.09);border:1px solid rgba(247,201,72,.28);font-size:.82rem;line-height:1.65;color:#f6e6b8}
+
+.w-depot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.w-loco{padding:12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);text-align:center}
+.w-loco.act{background:linear-gradient(160deg,rgba(24,56,153,.42),rgba(10,30,68,.55));border-color:#5b9bff;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.w-loco.lk{opacity:.58}
+.w-loco b{display:block;font-size:1.15rem;color:#fff;margin-bottom:2px}
+.w-loco span{display:block;font-size:.76rem;color:#a8c1b6}
+.w-loco em{display:inline-block;margin-top:7px;padding:2px 8px;border-radius:99px;font-style:normal;font-size:.68rem;font-weight:700;background:rgba(46,213,115,.2);color:#7cffb2}
+.w-loco.lk em{background:rgba(255,255,255,.1);color:#b0c0b8}
+.w-dev-box{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.w-dev-box .lg{width:46px;height:46px;filter:invert(1);flex-shrink:0}
+.w-dev-box p{margin:2px 0 0;font-size:.75rem;color:#93aba1;line-height:1.55}
+
+.p-dialog{width:min(92vw,440px)}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.p-stat{padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-align:center}
+.p-stat small{display:block;font-size:.69rem;color:#8fa89d;margin-bottom:3px}
+.p-stat b{font-size:.98rem;color:#fff;font-variant-numeric:tabular-nums}
+.p-acts{display:flex;flex-direction:column;gap:9px}
+.p-acts button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:12px 16px;border-radius:12px;font-size:.98rem;font-weight:700;border:1px solid rgba(255,255,255,.14);color:#eef5f2;background:rgba(255,255,255,.08);transition:background .16s,border-color .16s,transform .12s}
+.p-acts button:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}
+.p-acts button svg{width:17px;height:17px;flex-shrink:0}
+.p-acts .p-pri{background:linear-gradient(180deg,#1ab971 0%,#0b7f4d 100%);border-color:rgba(124,255,178,.42);color:#fff;box-shadow:0 8px 22px rgba(10,128,76,.38)}
+.p-acts .p-pri:hover{background:linear-gradient(180deg,#20ca7d 0%,#0e9058 100%)}
+.p-acts .p-warn{background:rgba(247,201,72,.12);border-color:rgba(247,201,72,.34);color:#ffe494}
+.p-acts .p-warn:hover{background:rgba(247,201,72,.22)}
+.p-hint{margin-top:12px;text-align:center;font-size:.74rem;color:#88a196}
+
+kbd{display:inline-block;min-width:1.65em;padding:1px 6px;margin-right:3px;border:1px solid rgba(255,255,255,.28);border-bottom-width:2.5px;border-radius:6px;background:rgba(15,28,36,.9);color:#f3f8f6;font:700 .78rem 'Hind Siliguri',sans-serif;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes wSlideIn{from{opacity:0;transform:translateX(-24px)}}
+@keyframes wFadeDown{from{opacity:0;transform:translateY(-14px)}}
+@keyframes wFadeUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes wFade{from{opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(255,255,255,.28),0 0 22px 3px #52ff9b}}
+@keyframes railBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:960px){.w-showcase{display:none}.w-pill.hide-sm{display:none}.w-r-meta{display:none}}
+@media (max-width:720px){.w-top,.w-main,.w-bot{padding-left:14px;padding-right:14px}.w-kgrid,.w-depot-grid{grid-template-columns:1fr}.w-bot{display:none}}
+@media (max-height:660px){.w-hero h1{font-size:2.7rem}.w-left{gap:9px}.w-deck{padding:11px 13px;gap:9px}.trs button{padding:7px 9px}#go{padding:10px 15px;font-size:1.05rem}.w-bot{padding-top:7px;padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.w-left,.w-top,.w-bot,.w-showcase,.lamp,#sp0 .lg{animation:none}}
 .lg{display:block;background:url(data:image/png;base64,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) center/contain no-repeat}
-#sp0{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(#0d4a37,#04130d 70%);color:#e9f3ee;letter-spacing:.04em;animation:out 2.8s forwards}
-#sp0 .lg{width:132px;height:132px;filter:invert(1);animation:rise .9s both}
-@keyframes out{75%{opacity:1}to{opacity:0;visibility:hidden}}
-.rt{list-style:none;margin:0;padding:14px 8px 24px;display:flex;position:relative}
-.rt li{flex:1;position:relative;padding-top:18px;text-align:center;font-size:.72rem;color:#5d7066;background:linear-gradient(#006a4e,#006a4e) 0 5px/100% 4px no-repeat}
-.rt li:first-child{background-position:100% 5px;background-size:50% 4px}
-.rt li:last-child{background-size:50% 4px}
-.rt li::before{content:'';position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-7px;border:3px solid #006a4e;border-radius:50%;background:#fff}
-.rt li:first-child,.rt li:last-child{font-weight:700;font-size:.85rem;color:#0b3d2e}
-.rt li:first-child::before{background:#f42a41;border-color:#f42a41}
-.dev{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid #d5ddd7;padding-top:12px;font-size:.8rem;color:#5d7066}
-.dev .lg{width:38px;height:38px}
+#sp0{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#0e4935 0%,#051510 68%,#030b09 100%);color:#e9f3ee;cursor:pointer;animation:out 1.9s cubic-bezier(.4,0,.2,1) forwards}
+#sp0.skip{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+#sp0 .lg{width:108px;height:108px;filter:invert(1);animation:rise .75s both}
+#sp0 b{font:400 2rem/1.1 'Tiro Bangla','Hind Siliguri',serif;letter-spacing:.02em;color:#fff;animation:rise .75s .1s both}
+#sp0 small{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#8edbb4;opacity:.9;animation:rise .75s .18s both}
+.sp-bar{width:180px;height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.sp-bar i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#2ed573,#f7c948);animation:railBar 1.35s ease-out both}
+@keyframes out{0%,72%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
 body.play #menu{display:none}
-body:not(.play) :is(#top-ui,#map-wrap,#msg,#dock){display:none}
+body:not(.play) :is(#top-ui,#map-wrap,#msg,#dock,#m-pause){display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <section class="sr"><h2>রেলযাত্রা — বাংলাদেশ রেলওয়ে ট্রেন সিমুলেটর (Rail Jatra)</h2><p>রেলযাত্রা একটি ফ্রি ৩ডি ট্রেন ড্রাইভিং গেম। ঢাকার কমলাপুর থেকে রাজশাহী পর্যন্ত বাস্তব রেলপথে ৬৬০২ নম্বর নীল লোকোমোটিভ ও সবুজ কোচ নিয়ে সিল্কসিটি, ধূমকেতু, বনলতা ও পদ্মা এক্সপ্রেস চালান। স্টেশনের হলুদ দাগে থামান, সিগন্যাল মানুন, লাইনের গরু সরাতে হর্ন দিন। যমুনা রেল সেতু, জয়দেবপুর, টাঙ্গাইল, ঈশ্বরদী, রাজশাহীসহ ১৪টি স্টেশন আছে। কম্পিউটারের ব্রাউজারে খেলুন, কিছু ডাউনলোড করতে হবে না।</p><p>Rail Jatra is a free browser-based 3D Bangladesh Railway train driving simulator. Drive the Silkcity, Dhumketu, Banalata and Padma Express from Kamalapur (Dhaka) to Rajshahi over the Jamuna rail bridge. Play on a laptop or PC.</p></section>
 
-<div id='sp0'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i>উপস্থাপন করছে</div>
+<div id='sp0' title='স্কিপ করতে ক্লিক করুন'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i><b>রেলযাত্রা</b><small>বাংলাদেশ রেলওয়ে সিমুলেটর</small><span class='sp-bar'><i></i></span></div>
 <div id='menu'>
-<div class='tk'>
-<div class='a'>
-<div class='hd'><i></i>বাংলাদেশ রেলওয়ে</div>
-<div class='ti'><h1>রেলযাত্রা</h1><p id='sub'></p></div>
-<ol class='rt' id='rt' aria-label='রুট'></ol>
+ <header class='w-top'>
+  <div class='w-brand'>
+   <span class='w-crest'><i></i>বাংলাদেশ রেলওয়ে</span>
+   <span class='w-pill hide-sm'>ঢাকা (কমলাপুর) → রাজশাহী · <b>২৬০ কিমি</b></span>
+   <span class='w-pill w-tod' id='tod-pill'></span>
+  </div>
+  <nav class='w-actions' aria-label='মেনু অপশন'>
+   <button class='w-btn-ghost' id='bt-depot' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='4' y='3' width='16' height='14' rx='3'/><path d='M4 11h16M8 17l-2 4M16 17l2 4M8 20h8'/></svg>ডিপো</button>
+   <button class='w-btn-ghost' id='hp' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4M12 17h.01'/></svg>কীভাবে খেলবেন</button>
+   <button class='w-btn-ghost w-icon-btn' id='mu-w' type='button' aria-label='শব্দ চালু বা বন্ধ' title='শব্দ'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14'/></svg></button>
+  </nav>
+ </header>
+ <main class='w-main'>
+  <section class='w-left' aria-label='যাত্রা নির্বাচন'>
+   <div class='w-hero'>
+    <div class='w-accent' aria-hidden='true'><i></i><i></i><i></i></div>
+    <h1>রেলযাত্রা</h1>
+    <div class='w-en'>Rail Jatra · 3D Train Simulator</div>
+    <p class='w-sub' id='sub'></p>
+   </div>
+   <div class='w-deck'>
+    <div class='w-sec-h'>
+     <span>কমলাপুর ডিপো · ট্রেন নির্বাচন</span>
+     <span class='w-loco-tag'>ইঞ্জিন ৬৬০২ · ব্রডগেজ</span>
+    </div>
+    <div class='trs' id='trs' role='group' aria-label='ট্রেন বেছে নিন'></div>
+    <div class='w-spd-row'>
+     <div class='w-spd-lbl'><span>সময়ের গতি</span><small id='dur'></small></div>
+     <div class='w-seg' id='spd' role='group' aria-label='সময়ের গতি'>
+      <button type='button' data-m='6'>৬ মি/ঘ</button>
+      <button type='button' data-m='10'>১০ মি/ঘ</button>
+     </div>
+    </div>
+    <button id='go' type='button' disabled><i class='lamp'></i><span id='gt'>লোড হচ্ছে…</span><span class='go-arr' aria-hidden='true'>→</span><span class='go-kbd'>Enter</span></button>
+   </div>
+  </section>
+  <aside class='w-showcase' aria-hidden='true'>
+   <span>কমলাপুর স্টেশন · প্ল্যাটফর্ম ১</span>
+   <b>লোকোমোটিভ ৬৬০২</b>
+   <small id='sc-meta'>ঢাকা – যমুনা সেতু – রাজশাহী</small>
+  </aside>
+ </main>
+ <footer class='w-bot'>
+  <div class='w-route-wrap'>
+   <div class='w-r-meta'><small>রুট প্রোফাইল</small><b id='r-cnt'>১৪টি স্টেশন</b></div>
+   <ol class='rt' id='rt' aria-label='রুট'></ol>
+  </div>
+  <button class='w-credit' id='bt-about' type='button' title='ডেভেলপার ও ক্রেডিট'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i><span>রেলযাত্রা · v0.21</span></button>
+ </footer>
 </div>
-<div class='b'>
-<div class='dp'><span>কমলাপুর ডিপো · ট্রেন বেছে নিন</span><b>৬৬০২</b></div>
-<div class='trs' id='trs'></div>
-<div class='dp'><span>বাস্তবের ১ ঘণ্টা = গেমে <small id='dur'></small></span></div>
-<div class='trs' id='spd'><button data-m='6'><b>৬ মিনিট</b></button><button data-m='10'><b>১০ মিনিট</b></button></div>
-<button id='go' disabled><i class='lamp'></i><span id='gt'>লোড হচ্ছে…</span></button>
-<button id='hp'>কীভাবে খেলবেন</button>
-<div id='how' hidden><p><kbd>W</kbd><kbd>↑</kbd> গতি বাড়ান (চেপে ধরুন)</p><p><kbd>S</kbd><kbd>↓</kbd><kbd>স্পেস</kbd> ব্রেক</p><p><kbd>H</kbd> হর্ন <kbd>C</kbd> ক্যামেরা <kbd>X</kbd> ভেতরের ইঞ্জিন</p><p>হলুদ দাগে ইঞ্জিনের নাক থামান। লাইনে গরু দেখলে হর্ন দিন। মোবাইলে নিচের বোতামগুলো ব্যবহার করুন।</p></div>
-<div class='dev'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i>নির্মাতা প্রতিষ্ঠান</div>
-<small>রেলপথ: © OpenStreetMap · ইঞ্জিন সাউন্ড: Work With Sounds (CC BY 4.0) · হর্ন/ট্র্যাক: CC0</small>
-</div></div></div>
+<div class='w-modal' id='m-how' hidden role='dialog' aria-modal='true' aria-labelledby='mh-t'>
+ <div class='w-dialog'>
+  <div class='w-dh'><div><h2 id='mh-t'>কীভাবে খেলবেন</h2><small>কিবোর্ড কন্ট্রোল ও চালনার নির্দেশিকা</small></div><button class='w-close' data-close='m-how' type='button' aria-label='বন্ধ করুন'>×</button></div>
+  <div class='w-kgrid'>
+   <div class='w-kbox'>
+    <h3>ট্রেন চালনা</h3>
+    <div class='w-krow'><span>গতি বাড়ান (চেপে ধরুন)</span><span><kbd>W</kbd><kbd>↑</kbd></span></div>
+    <div class='w-krow'><span>ব্রেক করুন</span><span><kbd>S</kbd><kbd>↓</kbd><kbd>Space</kbd></span></div>
+    <div class='w-krow'><span>এয়ার হর্ন</span><span><kbd>H</kbd></span></div>
+    <div class='w-krow'><span>যাত্রা শুরু</span><span><kbd>Enter</kbd></span></div>
+   </div>
+   <div class='w-kbox'>
+    <h3>ক্যামেরা ও ভিউ</h3>
+    <div class='w-krow'><span>ক্যামেরা পরিবর্তন (৪টি ভিউ)</span><span><kbd>C</kbd></span></div>
+    <div class='w-krow'><span>ইঞ্জিনের ভেতরের ভিউ</span><span><kbd>X</kbd></span></div>
+    <div class='w-krow'><span>ট্রেন বাছাই (মেনুতে)</span><span><kbd>1</kbd>–<kbd>4</kbd></span></div>
+    <div class='w-krow'><span>পজ / চালু</span><span><kbd>P</kbd><kbd>Esc</kbd></span></div>
+    <div class='w-krow'><span>রিস্টার্ট (পজ থেকে)</span><span><kbd>R</kbd></span></div>
+   </div>
+  </div>
+  <div class='w-tips'><b>চালকের টিপস:</b> প্রতিটি স্টেশনের <b>হলুদ দাগে</b> ইঞ্জিনের নাক থামালে পূর্ণ স্কোর পাবেন। লাইনে গরু দেখলে আগেই হর্ন দিন। সিগন্যাল সবুজ না হওয়া পর্যন্ত ট্রেন ছাড়বেন না!</div>
+ </div>
+</div>
+<div class='w-modal' id='m-pause' hidden role='dialog' aria-modal='true' aria-labelledby='mp-t'>
+ <div class='w-dialog p-dialog'>
+  <div class='w-dh'><div><h2 id='mp-t'>গেম পজ করা হয়েছে</h2><small id='mp-sub'>—</small></div><button class='w-close' id='mp-x' type='button' aria-label='খেলা চালিয়ে যান'>×</button></div>
+  <div class='p-stats'>
+   <div class='p-stat'><small>পরের স্টেশন</small><b id='mp-st'>—</b></div>
+   <div class='p-stat'><small>গতি</small><b id='mp-sp'>০ কিমি</b></div>
+   <div class='p-stat'><small>স্কোর</small><b id='mp-sc'>০</b></div>
+  </div>
+  <div class='p-acts'>
+   <button class='p-pri' id='mp-res' type='button'><svg viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'/></svg>খেলা চালিয়ে যান</button>
+   <button class='p-warn' id='mp-rst' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/></svg>প্রথম থেকে শুরু করুন (রিস্টার্ট)</button>
+   <button id='mp-menu' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m3 10.5 9-7 9 7'/><path d='M5 9.5V20h14V9.5'/></svg>মূল মেনুতে ফিরুন</button>
+  </div>
+  <div class='p-hint'>কিবোর্ড: <kbd>P</kbd> বা <kbd>Esc</kbd> পজ/চালু · <kbd>R</kbd> রিস্টার্ট</div>
+ </div>
+</div>
+<div class='w-modal' id='m-depot' hidden role='dialog' aria-modal='true' aria-labelledby='md-t'>
+ <div class='w-dialog'>
+  <div class='w-dh'><div><h2 id='md-t'>কমলাপুর ডিপো ও তথ্য</h2><small>লোকোমোটিভ সংগ্রহ ও ক্রেডিট</small></div><button class='w-close' data-close='m-depot' type='button' aria-label='বন্ধ করুন'>×</button></div>
+  <div class='w-depot-grid'>
+   <div class='w-loco act'><b>৬৬০২</b><span>ব্রডগেজ · ডিজেল-ইলেকট্রিক</span><em>ব্যবহৃত হচ্ছে</em></div>
+   <div class='w-loco lk'><b>৩০০৫</b><span>ব্লু-ক্রিম এক্সপ্রেস সিরিজ</span><em>শীঘ্রই আসছে</em></div>
+   <div class='w-loco lk'><b>৬৫০০</b><span>ইয়ার্ড ও লোকাল সিরিজ</span><em>শীঘ্রই আসছে</em></div>
+  </div>
+  <div class='w-dev-box'>
+   <i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i>
+   <div><b>রেলযাত্রা (Rail Jatra) · v0.21</b><p>নির্মাতা প্রতিষ্ঠান · বাংলা ৩ডি ট্রেন সিমুলেটর<br>রেলপথ: © OpenStreetMap (ODbL) · ইঞ্জিন সাউন্ড: Work With Sounds (CC BY 4.0) · হর্ন/ট্র্যাক/ঘণ্টা: CC0</p></div>
+  </div>
+ </div>
+</div>
 <div id="top-ui">
  <div id="hud-l" class="gl">
   <div class="kv"><small>পরের স্টেশন</small><b id="st">—</b></div>
   <i class="sep"></i>
   <div class="kv"><small>থামার দাগ</small><b id="ds">—</b></div>
+  <i class="sep"></i>
+  <div class="kv"><small>আনুমানিক</small><span class="eta-row"><b id="eta">—</b><i class="eta-tag" id="eta-s"></i></span></div>
  </div>
  <div id="sig" class="gl" role="status"><i class="post"><i></i><i></i><i></i></i><span><b id="sgt"></b><small id="sgs"></small></span><i class="pg"><i id="sgp"></i></i></div>
  <div id="hud-r">
@@ -181,9 +400,11 @@ body:not(.play) :is(#top-ui,#map-wrap,#msg,#dock){display:none}
    <div class="kv"><small>স্কোর</small><b id="sc">০</b></div>
   </div>
   <div id="utils" class="gl">
-   <button id="v" title="ক্যামেরা ভিউ (C)">🎥 ভিউ</button>
-   <button id="x" title="ইঞ্জিনের ভেতর (X)">🔍 ভেতর</button>
-   <button id="mu" aria-label="শব্দ" title="শব্দ">🔊</button>
+   <button id="v" type="button" title="ক্যামেরা ভিউ (C)">🎥 ভিউ</button>
+   <button id="x" type="button" title="ইঞ্জিনের ভেতর (X)">🔍 ভেতর</button>
+   <button id="mu" type="button" aria-label="শব্দ" title="শব্দ">🔊</button>
+   <button id="rs" type="button" aria-label="রিস্টার্ট" title="প্রথম থেকে শুরু করুন (রিস্টার্ট)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+   <button id="pz" type="button" aria-label="পজ" title="পজ মেনু (P / Esc)"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>পজ</button>
   </div>
  </div>
 </div>
@@ -212,14 +433,26 @@ body:not(.play) :is(#top-ui,#map-wrap,#msg,#dock){display:none}
 const $=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{useGrouping:false}), say=t=>$('m').textContent=t;
 
 /* Dhaka–Rajshahi intercity trains via the Jamuna bridge; stop and arrival times from trainjatri.com (2026) */
-const STN={ka:['কমলাপুর','Kamalapur'],bb:['বিমানবন্দর','Biman Bandar'],jo:['জয়দেবপুর','Joydebpur'],mi:['মির্জাপুর','Mirzapur'],ta:['টাঙ্গাইল','Tangail'],ib:['ইব্রাহিমাবাদ','Ibrahimabad'],ma:['শহীদ এম. মনসুর আলী','SH M Monsur Ali'],jm:['জামতৈল','Jamtail'],ul:['উল্লাপাড়া','Ullapara'],bo:['বড়াল ব্রিজ','Boral Bridge'],ch:['চাটমোহর','Chatmohar'],is:['ঈশ্বরদী বাইপাস','Ishwardi Bypass'],ab:['আব্দুলপুর','Abdulpur'],ar:['আড়ানী','Arani'],sa:['সরদহ রোড','Sardah Road'],ra:['রাজশাহী','Rajshahi']};
+/* Full Dhaka (Kamalapur)–Rajshahi corridor via Jamuna Bridge (38 stations, cross-checked with OSM / railsmaps.com/bangladesh) */
+const STN={
+ ka:['কমলাপুর','Kamalapur'],tj:['তেজগাঁও','Tejgaon'],bn:['বনানী','Banani'],ct:['ঢাকা ক্যান্টনমেন্ট','Dhaka Cantonment'],
+ bb:['বিমানবন্দর','Biman Bandar'],to:['টঙ্গী','Tongi'],dh:['ধীরাশ্রম','Dhirasram'],jo:['জয়দেবপুর','Joydebpur'],
+ mo:['মৌচাক','Mouchak'],ht:['হাই-টেক সিটি','Hi-Tech City'],mi:['মির্জাপুর','Mirzapur'],mh:['মহেড়া','Mohera'],
+ kr:['করটিয়া','Karatia'],ta:['টাঙ্গাইল','Tangail'],ib:['ইব্রাহিমাবাদ','Ibrahimabad'],sy:['সয়দাবাদ','Sayedabad'],
+ ma:['শহীদ এম. মনসুর আলী','SH M Monsur Ali'],jm:['জামতৈল','Jamtail'],sl:['সলপ','Salap'],ul:['উল্লাপাড়া','Ullapara'],
+ lm:['লাহিড়ী মোহনপুর','Lahiri Mohanpur'],dp:['দিলপাশার','Dilpashar'],sn:['শরৎনগর','Sharatnagar'],bo:['বড়াল ব্রিজ','Boral Bridge'],
+ bg:['ভাঙ্গুড়া','Bhangura'],ch:['চাটমোহর','Chatmohar'],gk:['গুয়াখড়া','Guakhara'],mj:['মাঝগ্রাম','Majhgram'],
+ is:['ঈশ্বরদী বাইপাস','Ishwardi Bypass'],az:['আজিমনগর','Azimnagar'],ab:['আব্দুলপুর','Abdulpur'],lk:['লোকমানপুর','Lokmanpur'],
+ ar:['আড়ানী','Arani'],ng:['নন্দনগাছী','Nandangachhi'],sa:['সরদহ রোড','Sardah Road'],hr:['হরিয়ান','Harian'],
+ ru:['রাজশাহী বিশ্ববিদ্যালয়','Rajshahi University'],ra:['রাজশাহী','Rajshahi']
+};
 const TRAINS=[
  {nm:'ধূমকেতু',no:'৭৬৯',dep:'সকাল ৬:০০',off:'বৃহস্পতিবার',s:'ka 6:00 bb 6:23 jo 6:51 ta 7:47 ib 8:09 ma 8:27 jm 8:38 ul 8:56 bo 9:28 ch 9:44 is 10:12 ab 10:33 ar 10:47 ra 11:40'},
  {nm:'বনলতা',no:'৭৯১',dep:'দুপুর ১:৩০',off:'শুক্রবার',s:'ka 13:30 bb 13:53 ra 17:45'},
  {nm:'সিল্কসিটি',no:'৭৫৩',dep:'দুপুর ২:৩০',off:'রবিবার',s:'ka 14:30 bb 14:53 jo 15:21 mi 15:57 ta 16:26 ib 16:48 ma 17:06 jm 17:17 ul 17:31 bo 18:06 ch 18:23 is 18:48 ab 19:06 ra 20:20'},
  {nm:'পদ্মা',no:'৭৫৯',dep:'রাত ১০:৪৫',off:'মঙ্গলবার',s:'ka 22:45 bb 23:08 jo 23:36 ta 0:32 ib 0:54 ma 1:11 ul 1:30 bo 1:51 ch 2:07 is 2:30 ab 2:48 sa 3:16 ra 4:00'}];
 /* real alignment: OpenStreetMap (ODbL). RK: km of each station, RB: bearing in degrees at every km */
-const RK={"ka":0,"bb":16.8,"jo":33.1,"mi":69.7,"ta":95.7,"ib":116.5,"ma":130.3,"jm":136.6,"ul":148.9,"bo":169.9,"ch":181.1,"is":204.1,"ab":218.4,"ar":229.0,"sa":243.3,"ra":259.8}, RB=[-14,-34,-59,-76,-52,-22,4,8,9,9,16,32,40,27,1,-22,-27,-20,-8,1,4,7,7,7,6,6,6,6,6,6,6,6,6,-4,-25,-45,-55,-55,-58,-67,-78,-87,-88,-88,-87,-87,-87,-87,-87,-83,-68,-52,-47,-59,-73,-83,-86,-88,-86,-82,-79,-71,-61,-51,-47,-48,-55,-65,-74,-76,-69,-60,-51,-48,-47,-47,-47,-43,-35,-28,-31,-39,-47,-44,-36,-28,-25,-25,-28,-42,-56,-66,-56,-43,-31,-29,-29,-29,-21,-8,5,10,9,-4,-30,-61,-71,-64,-51,-50,-54,-59,-68,-76,-82,-77,-66,-63,-65,-75,-81,-87,-91,-96,-101,-106,-105,-99,-89,-80,-73,-87,-118,-150,-165,-163,-156,-144,-135,-131,-133,-135,-138,-139,-139,-134,-126,-117,-112,-110,-111,-115,-119,-121,-118,-113,-109,-110,-113,-114,-114,-114,-115,-115,-115,-115,-114,-113,-110,-107,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-104,-101,-98,-99,-102,-104,-103,-102,-101,-101,-101,-101,-101,-100,-95,-91,-88,-88,-88,-94,-107,-99,-77,-50,-43,-43,-43,-43,-43,-42,-38,-33,-29,-29,-29,-29,-29,-28,-38,-59,-79,-86,-82,-80,-80,-80,-78,-78,-80,-80,-73,-65,-63,-68,-70,-68,-64,-60,-60,-63,-68,-68,-56,-43,-35,-39,-48,-64,-77,-88,-90,-90,-90,-90,-90,-90,-90,-91,-91,-91];
+const RK={"ka":0,"tj":4.5,"bn":8.6,"ct":11.8,"bb":16.8,"to":21.2,"dh":27.8,"jo":33.1,"mo":44.5,"ht":56.8,"mi":69.7,"mh":78.4,"kr":87.2,"ta":95.7,"ib":116.5,"sy":127.4,"ma":130.3,"jm":136.6,"sl":142.8,"ul":148.9,"lm":154.6,"dp":159.4,"sn":164.5,"bo":169.9,"bg":174.2,"ch":181.1,"gk":188.6,"mj":196.4,"is":204.1,"az":211.5,"ab":218.4,"lk":223.8,"ar":229.0,"ng":236.2,"sa":243.3,"hr":250.4,"ru":255.6,"ra":259.8}, ALL_STN=Object.keys(RK).sort((a,b)=>RK[a]-RK[b]), RB=[-14,-34,-59,-76,-52,-22,4,8,9,9,16,32,40,27,1,-22,-27,-20,-8,1,4,7,7,7,6,6,6,6,6,6,6,6,6,-4,-25,-45,-55,-55,-58,-67,-78,-87,-88,-88,-87,-87,-87,-87,-87,-83,-68,-52,-47,-59,-73,-83,-86,-88,-86,-82,-79,-71,-61,-51,-47,-48,-55,-65,-74,-76,-69,-60,-51,-48,-47,-47,-47,-43,-35,-28,-31,-39,-47,-44,-36,-28,-25,-25,-28,-42,-56,-66,-56,-43,-31,-29,-29,-29,-21,-8,5,10,9,-4,-30,-61,-71,-64,-51,-50,-54,-59,-68,-76,-82,-77,-66,-63,-65,-75,-81,-87,-91,-96,-101,-106,-105,-99,-89,-80,-73,-87,-118,-150,-165,-163,-156,-144,-135,-131,-133,-135,-138,-139,-139,-134,-126,-117,-112,-110,-111,-115,-119,-121,-118,-113,-109,-110,-113,-114,-114,-114,-115,-115,-115,-115,-114,-113,-110,-107,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-105,-104,-101,-98,-99,-102,-104,-103,-102,-101,-101,-101,-101,-101,-100,-95,-91,-88,-88,-88,-94,-107,-99,-77,-50,-43,-43,-43,-43,-43,-42,-38,-33,-29,-29,-29,-29,-29,-28,-38,-59,-79,-86,-82,-80,-80,-80,-78,-78,-80,-80,-73,-65,-63,-68,-70,-68,-64,-60,-60,-63,-68,-68,-56,-43,-35,-39,-48,-64,-77,-88,-90,-90,-90,-90,-90,-90,-90,-91,-91,-91];
 let pick=2, SPH=6, apply=()=>{};
 function route(i){
  const a=TRAINS[i].s.split(' '), c=a.filter((x,k)=>!(k%2)), t=a.filter((x,k)=>k%2), min=s=>s.split(':').reduce((h,m)=>h*60+ +m,0);
@@ -228,19 +461,34 @@ function route(i){
   run:t.map((s,k)=>k?(min(s)-min(t[k-1])+1440)%1440:0),
   JAMUNA:c.findIndex(k=>!'ka bb jo mi ta ib'.includes(k))};
 }
+const TOD_SVG={
+ day:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`,
+ rise:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M5.6 8.6l2.1 2.1M18.4 8.6l-2.1 2.1M3 17h18M7 17a5 5 0 0 1 10 0"/></svg>`,
+ night:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>`
+};
+const TOD_INFO=[{k:'rise',lbl:'ভোরের যাত্রা'},{k:'day',lbl:'দুপুরের যাত্রা'},{k:'day',lbl:'বিকেলের যাত্রা'},{k:'night',lbl:'রাতের যাত্রা'}];
 function showTrain(){
- const x=TRAINS[pick];
- $('sub').textContent=`${x.nm} এক্সপ্রেস (${x.no}), ঢাকা থেকে রাজশাহী`;
- const pts=route(pick).END>2?['কমলাপুর','বিমান\u00adবন্দর','জয়দেব\u00adপুর','টাঙ্গাইল','যমুনা সেতু','ঈশ্বরদী','রাজশাহী']:['কমলাপুর','বিমান\u00adবন্দর','যমুনা সেতু','রাজশাহী'];
- $('rt').innerHTML=pts.map(p=>`<li>${p}</li>`).join('');
+ const x=TRAINS[pick], rt=route(pick), td=TOD_INFO[pick], stops=rt.END+1;
+ $('sub').textContent=`${x.nm} এক্সপ্রেস (${x.no}) · ঢাকা থেকে রাজশাহী`;
+ const pts=rt.END>2?['কমলাপুর','বিমানবন্দর','জয়দেবপুর','টাঙ্গাইল','যমুনা সেতু','ঈশ্বরদী','রাজশাহী']:['কমলাপুর','বিমানবন্দর','যমুনা সেতু','রাজশাহী'];
+ $('rt').innerHTML=pts.map(p=>`<li${p==='যমুনা সেতু'?' class="jm"':''}>${p}</li>`).join('');
+ $('r-cnt').textContent=`${bn(stops)}টি স্টেশন · ${rt.END>2?'এক্সপ্রেস':'নন-স্টপ'}`;
+ $('tod-pill').innerHTML=`${TOD_SVG[td.k]}<span>${td.lbl} · <b>${x.dep}</b></span>`;
+ $('sc-meta').textContent=`${x.nm} এক্সপ্রেস · ${x.dep}`;
  [...$('trs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==pick));
  [...$('spd').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==SPH));
- $('dur').textContent=`(পুরো যাত্রা প্রায় ${bn(Math.round(route(pick).run.reduce((a,b)=>a+b)*SPH/60))} মিনিট)`;
+ const est=Math.round(rt.run.reduce((a,b)=>a+b)*SPH/60);
+ $('dur').textContent=`পুরো যাত্রা প্রায় ${bn(est)} মিনিট`;
 }
-$('trs').innerHTML=TRAINS.map((x,i)=>`<button data-i="${i}"><b>${x.nm} <small>${x.no}</small></b><span>${x.dep}</span><span>বন্ধ: ${x.off}</span></button>`).join('');
+$('trs').innerHTML=TRAINS.map((x,i)=>{
+ const st=route(i).END+1, isNS=st<=3, td=TOD_INFO[i];
+ return `<button type="button" data-i="${i}"><span class="tc-top"><b>${x.nm}</b><span class="tc-no">${x.no}</span></span><span class="tc-time${td.k=='night'?' night':''}">${TOD_SVG[td.k]}${x.dep}</span><span class="tc-meta"><em${isNS?' class="ns"':''}>${isNS?'নন-স্টপ · ৩ স্টেশন':bn(st)+' স্টেশন'}</em><span>বন্ধ: ${x.off}</span></span></button>`;
+}).join('');
 $('trs').onclick=e=>{const b=e.target.closest('button'); if(!b)return; pick=+b.dataset.i; showTrain(); apply()};
 $('spd').onclick=e=>{const b=e.target.closest('button'); if(!b)return; SPH=+b.dataset.m; showTrain(); apply()};
 showTrain();
+$('sp0').onclick=()=>$('sp0').classList.add('skip');
+setTimeout(()=>{if($('sp0'))$('sp0').classList.add('skip')},1950);
 
 function start(){
 const T=THREE, R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -729,7 +977,7 @@ function zenv(dt){const z=zat(kmAt(d+150)),k=Math.min(1,dt*.35);
  hlMat.emissiveIntensity=.25+nightGlow*3.2;
  cabMat.emissiveIntensity=nightGlow*.85; side.emissiveIntensity=nightGlow*1.45;
  lampMat.emissiveIntensity=nightGlow*2.4; lampConeMat.opacity=nightGlow*.14;
- stnLight.intensity=nightGlow*2.4; homeLight.intensity=nightGlow*2.8; kmWin.emissiveIntensity=nightGlow*1.2;
+ stnLight.intensity=nightGlow*2.4; pStnLight.intensity=nightGlow*2.4; homeLight.intensity=nightGlow*2.8; kmWin.emissiveIntensity=nightGlow*1.2;
  for(const m of zbm)m.emissiveIntensity=nightGlow*1.05;
  glassM.emissiveIntensity=nightGlow*1.15;
  for(const m of bbMats)m.emissiveIntensity=.12+nightGlow*.65;
@@ -858,24 +1106,25 @@ let zd;
    p.add(pg);
   }
  }
- function zdress(code){
-  if(!zd){zd=new T.Group();stn.add(zd)}
-  while(zd.children.length)zd.remove(zd.children[0]);
+ function zdressTo(grp,parent,sMat,code){
+  if(!grp.parent)parent.add(grp);
+  while(grp.children.length)grp.remove(grp.children[0]);
   let sd=0;for(const c of code)sd=sd*31+c.charCodeAt(0);
-  const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647,pk=a=>a[r()*a.length|0],big='jo ta is ab ra ma'.includes(code),BL=big?44:28,
+  const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647,pk=a=>a[r()*a.length|0],big='jo ta is ab ra ma to ct'.includes(code),BL=big?44:28,
    bc=pk([0xe6d3a3,0xb5523b,0xe9e4d8,0xc9d6df,0xdcc27a]),rf=pk([0x8a3b2e,0x4a6a52,0x6b6f75]),pc=[0xd62839,0x1d6fb8,0xf2a900,0x2a9d5c,0xf2f2f2,0x8e44ad,0x333a40];
-  box(zd,9,5.2,BL,bc,13,2.6,-40);
-  for(const s of[1,-1])box(zd,5.4,.25,BL+1.6,rf,13+s*2.35,6.2,-40).rotation.z=-s*.42;
-  for(let z=-40-BL/2+3;z<-40+BL/2-2;z+=4){const o=r()<.35;box(zd,.1,o?2.8:1.3,o?1.6:1.2,o?0x4a3b32:0x35516b,8.45,o?1.4:2.5,z)}
-  for(const z of[-45,-35])box(zd,.3,3,.3,0x4a4d53,8.3,8.5,z);
-  plane(zd,12,3,sign.material,8.1,9,-40,-Math.PI/2);
-  for(let z=-100;z<=-10;z+=18)addLamp(zd,3,z);
-  for(let z=-95;z<-20;z+=24)addBench(zd,5.8,z);
-  addPax(zd,r,big?18:10,3.2,2.7,-104,92);
-  if(big){const m=0x5a6068;box(zd,19,.3,2.2,m,3,6.6,-84);box(zd,19.4,.2,2.8,0x8a3b2e,3,8.6,-84);for(const x of[-5.5,11.5]){box(zd,.5,6.6,.5,m,x,3.3,-84);box(zd,.3,2,.3,m,x,7.6,-84)}box(zd,8.9,.25,1.8,m,15.5,3.3,-84).rotation.z=-.83;box(zd,8.9,.25,1.8,m,-9.5,3.3,-84).rotation.z=.83}
-  for(let z=-100;z<-8;z+=r()*5+7){const w=r()*3+4,h=2.6+r()*1.6;box(zd,6,h,w,pk([0xd8c8a8,0xb5523b,0xc9d6df,0xe0b86a,0x9fb58f]),24+r()*3,h/2,z);box(zd,1.4,.12,w+.4,pk(pc),20.9,h*.78,z)}
-  zd.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
+  box(grp,9,5.2,BL,bc,13,2.6,-40);
+  for(const s of[1,-1])box(grp,5.4,.25,BL+1.6,rf,13+s*2.35,6.2,-40).rotation.z=-s*.42;
+  for(let z=-40-BL/2+3;z<-40+BL/2-2;z+=4){const o=r()<.35;box(grp,.1,o?2.8:1.3,o?1.6:1.2,o?0x4a3b32:0x35516b,8.45,o?1.4:2.5,z)}
+  for(const z of[-45,-35])box(grp,.3,3,.3,0x4a4d53,8.3,8.5,z);
+  plane(grp,12,3,sMat,8.1,9,-40,-Math.PI/2);
+  for(let z=-100;z<=-10;z+=18)addLamp(grp,3,z);
+  for(let z=-95;z<-20;z+=24)addBench(grp,5.8,z);
+  addPax(grp,r,big?18:10,3.2,2.7,-104,92);
+  if(big){const m=0x5a6068;box(grp,19,.3,2.2,m,3,6.6,-84);box(grp,19.4,.2,2.8,0x8a3b2e,3,8.6,-84);for(const x of[-5.5,11.5]){box(grp,.5,6.6,.5,m,x,3.3,-84);box(grp,.3,2,.3,m,x,7.6,-84)}box(grp,8.9,.25,1.8,m,15.5,3.3,-84).rotation.z=-.83;box(grp,8.9,.25,1.8,m,-9.5,3.3,-84).rotation.z=.83}
+  for(let z=-100;z<-8;z+=r()*5+7){const w=r()*3+4,h=2.6+r()*1.6;box(grp,6,h,w,pk([0xd8c8a8,0xb5523b,0xc9d6df,0xe0b86a,0x9fb58f]),24+r()*3,h/2,z);box(grp,1.4,.12,w+.4,pk(pc),20.9,h*.78,z)}
+  grp.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
  }
+ function zdress(code){if(!zd)zd=new T.Group();zdressTo(zd,stn,sign.material,code)}
 const zok=(t,s)=>{const q=t.userData.t;if(q=='pl')return 1;const z=zat(kmAt(s));return t.userData.w<((z[4][q]??ZX[ZN.indexOf(z)][q])||0)*(zq[q]?zv(s,t.userData.x):1)};
 /* station: local z=0 is the stop mark */
 const stn=new T.Group(); S.add(stn);
@@ -888,9 +1137,9 @@ const platEdge=mat(0x9d9688);
 box(stn,4,.9,116,[platEdge,platEdge,platTop,platEdge,platEdge,platEdge],4.4,.45,-50);
 box(stn,4.4,.2,30,0xb33b2e,4.8,4.3,-20);
 for(let z=-34;z<=-6;z+=7) box(stn,.2,3.4,.2,WHITE,5.4,2.5,z);
-box(stn,1.9,.12,.5,YEL,0,.3,0);
-box(stn,.15,2.6,.15,YEL,-2.4,1.3,0);
-box(stn,.1,.8,.8,YEL,-2.4,2.9,0);
+const stopMarkA=box(stn,1.9,.12,.5,YEL,0,.3,0);
+const stopMarkB=box(stn,.15,2.6,.15,YEL,-2.4,1.3,0);
+const stopMarkC=box(stn,.1,.8,.8,YEL,-2.4,2.9,0);
 box(stn,.2,5,.2,DARK,4.6,2.5,4);
 const sign=plane(stn,7,1.8,mat(YEL),4.4,5.8,4,-Math.PI/2);
 const flagM=tex(256,154,g=>{g.fillStyle='#006a4e';g.fillRect(0,0,256,154);dot(g,112,77,46,'#f42a41')},1,0); flagM.side=T.DoubleSide;
@@ -1020,12 +1269,28 @@ const jet=new T.Group(); S.add(jet); jet.visible=false;
  for(const s of[-1,1])cyl(jet,.26,1.6,0x646c75,s*2.6,-.45,.2,'z');
  add(jet,new T.SphereGeometry(.2,6,5),hlM,0,-.2,4.8);
 }
-function signTex(i){return tex(512,128,g=>{g.fillStyle='#ffd400';g.fillRect(0,0,512,128);g.fillStyle='#006a4e';g.fillRect(0,0,512,30);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=font(22);g.fillText('বাংলাদেশ রেলওয়ে',256,16,500);g.fillStyle='#111';g.font=font(54);g.fillText(names[i],256,68,490);g.font='700 22px sans-serif';g.fillText(en[i],256,110,490)},1,0)}
+const signCache={};
+function signTexRaw(bnNm,enNm,key){
+ if(key&&signCache[key])return signCache[key];
+ const t=tex(512,128,g=>{g.fillStyle='#ffd400';g.fillRect(0,0,512,128);g.fillStyle='#006a4e';g.fillRect(0,0,512,30);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=font(22);g.fillText('বাংলাদেশ রেলওয়ে',256,16,500);g.fillStyle='#111';g.font=font(54);g.fillText(bnNm,256,68,490);g.font='700 22px sans-serif';g.fillText(enNm,256,110,490)},1,0);
+ if(key)signCache[key]=t; return t;
+}
+function signTex(i){return signTexRaw(names[i],en[i],codes?codes[i]:'')}
+function signTexCode(c){return signTexRaw(STN[c][0],STN[c][1],c)}
 /* trackside signal */
 box(stn,.16,5,.16,0x59636b,2.75,2.5,14); box(stn,.6,1.55,.28,0x15181c,2.75,5.25,14);
-const L=[0,1,2].map(i=>{const m=new T.MeshBasicMaterial({color:0x222222});add(stn,new T.SphereGeometry(.2,12,8),m,2.75,5.72-i*.47,14);return m});
-const home=stn.clone(); home.children[stn.children.indexOf(sign)].material=signTex(0); S.add(home);
+const lampMeshes=[0,1,2].map(i=>add(stn,new T.SphereGeometry(.2,12,8),new T.MeshBasicMaterial({color:0x222222}),2.75,5.72-i*.47,14));
+const L=lampMeshes.map(m=>m.material);
+const home=stn.clone(); home.children[stn.children.indexOf(sign)].material=signTexCode('ka'); S.add(home);
+/* reusable pass-through station (always green signal, no yellow stop mark) */
+const passStn=stn.clone(), pzd=new T.Group(); S.add(passStn); passStn.visible=false;
+const pSign=passStn.children[stn.children.indexOf(sign)];
+[stopMarkA,stopMarkB,stopMarkC].forEach(m=>{passStn.children[stn.children.indexOf(m)].visible=false});
+lampMeshes.forEach((m,i)=>{passStn.children[stn.children.indexOf(m)].material=new T.MeshBasicMaterial({color:i==2?0x2ee37a:0x222222})});
+const pStnLight=new T.PointLight(0xffd07a,0,38,1.5); pStnLight.position.set(3,4.8,-18); passStn.add(pStnLight);
+let passList=[], passCode='', passedSet=new Set(), passCur=null;
 stn.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
+passStn.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
 const stnLight=new T.PointLight(0xffd07a,0,38,1.5); stnLight.position.set(3,4.8,-18); stn.add(stnLight);
 const homeLight=new T.PointLight(0xffd07a,0,48,1.4); homeLight.position.set(8,6.5,-24); home.add(homeLight);
 /* Kamalapur station: pointed-arch parasol shells on slim columns */
@@ -1066,19 +1331,21 @@ const clock=()=>dep+Math.max(0,el-5)/SPH, hm=m=>{m=Math.floor(m)%1440;return bn(
 const late=()=>{const x=Math.round(clock()-dep-run.slice(0,n+1).reduce((a,b)=>a+b));return x?bn(Math.abs(x))+' মিনিট '+(x>0?'দেরি':'আগে'):'ঠিক সময়ে'};
 const D=Math.PI/180, mix=(A,i,t)=>A[i]+(A[i+1]-A[i])*t, gapOf=k=>Math.max(k==JAMUNA?1300:600,(run[k]*SPH-20)*25);
 const kmAt=s=>{let k=1;while(k<END&&s>GM[k])k++;const f=Math.max(0,Math.min(1,(s-GM[k-1])/(GM[k]-GM[k-1])));return RK[codes[k-1]]*(1-f)+RK[codes[k]]*f};
+const sAtKm=km=>{let k=1;while(k<END&&km>RK[codes[k]])k++;const a=RK[codes[k-1]],b=RK[codes[k]];return GM[k-1]+(GM[k]-GM[k-1])*(km-a)/(b-a)};
 function lay(){
  ({codes,dep}=route(pick)); GM=[FRONT]; for(let k=1;k<=END;k++)GM[k]=GM[k-1]+gapOf(k);
  const A=RK[codes[JAMUNA-1]]; bs0=bs=GM[JAMUNA-1]+(GM[JAMUNA]-GM[JAMUNA-1])*(120-A)/(RK[codes[JAMUNA]]-A);
+ const stopSet=new Set(codes); passCode=''; passedSet=new Set(); passCur=null;
+ passList=ALL_STN.filter(c=>!stopSet.has(c)).map(code=>({code,s:sAtKm(RK[code]),km:RK[code]})).filter(p=>!GM.some(m=>Math.abs(p.s-m)<220)&&!(p.s>bs0-160&&p.s<bs0+960));
  flyList=[1.4,5.8,10.6,15.2].map(km=>{
-  let k=1; while(k<END&&km>RK[codes[k]])k++;
-  const a=RK[codes[k-1]], b=RK[codes[k]], s=GM[k-1]+(GM[k]-GM[k-1])*(km-a)/(b-a);
-  return GM.some(m=>Math.abs(s-m)<140)?-1:s;
+  const s=sAtKm(km);
+  return GM.some(m=>Math.abs(s-m)<140)||passList.some(p=>Math.abs(s-p.s)<140)?-1:s;
  }).filter(s=>s>0);
  const len=Math.ceil((GM[END]+1400)/2); PX=new Float64Array(len);PZ=new Float64Array(len);PA=new Float64Array(len);
  let x=0,z=0,a=-RB[0]*D;
  for(let i=0;i<len;i++){
   const s=i*2-500, km=kmAt(s), j=km|0, want=-mix(RB,j,km-j)*D;
-  if(!(s>bs0-20&&s<bs0+820)&&!GM.some(m=>s>m-120&&s<m+20)) a+=Math.max(-.009,Math.min(.009,(want-a)*.03));
+  if(!(s>bs0-20&&s<bs0+820)&&!GM.some(m=>s>m-120&&s<m+20)&&!passList.some(p=>s>p.s-110&&s<p.s+20)) a+=Math.max(-.009,Math.min(.009,(want-a)*.03));
   PX[i]=x+=Math.sin(a)*2; PZ[i]=z+=Math.cos(a)*2; PA[i]=a;
  }
  ld=null;
@@ -1101,11 +1368,12 @@ const mc=$('map').getContext('2d'), MP=[[0,0]];
 for(const b of RB){const [x,y]=MP[MP.length-1];MP.push([x+Math.sin(b*D),y+Math.cos(b*D)])}
 const xs=MP.map(p=>p[0]),ys=MP.map(p=>p[1]),lx=Math.min(...xs),hy=Math.max(...ys),sc=Math.min(310/(Math.max(...xs)-lx),110/(hy-Math.min(...ys)));
 const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+(hy-mix(MP.map(p=>p[1]),i,t))*sc]};
-function map(){
- const g=mc, dot2=(km,r,c)=>{const [x,y]=at(km);dot(g,x,y,r,c)};
+ function map(){
+ const g=mc, dot2=(km,r,c)=>{const [x,y]=at(km);dot(g,x,y,r,c)}, ss=new Set(codes);
  g.clearRect(0,0,340,170);g.strokeStyle='#1f8a57';g.lineWidth=4;g.beginPath();
  for(let k=0;k<=RK.ra;k+=2)g.lineTo(...at(k)); g.lineTo(...at(RK.ra));g.stroke();
- for(const c of codes)dot2(RK[c],4,'#8a948e');
+ for(const c of ALL_STN)if(!ss.has(c))dot2(RK[c],2.2,'#546b62');
+ for(const c of codes)dot2(RK[c],4.2,'#cdebd9');
  dot2(kmAt(d),8,'#f42a41');
  g.fillStyle='#8a948e';g.font=font(20);g.textAlign='right';g.fillText('ঢাকা',335,160);g.textAlign='left';g.fillText('রাজশাহী',5,160);
 }
@@ -1115,6 +1383,7 @@ function next(){
  
  sign.material=signTex(n);zdress(codes[n]);
  crAt=n!=JAMUNA&&gap>800?GM[n-1]+gap*(.42+Math.random()*.16):-1;
+ if(crAt>0&&passList.some(p=>Math.abs(crAt-p.s)<150))crAt=-1;
  cowAt=n==JAMUNA?(gap>2000?bs+1400:-1):Math.random()<.75?d+FRONT+150+Math.random()*150:-1;
  cowX=0; scared=warned=false;
 }
@@ -1373,8 +1642,12 @@ function horn(){
  }
  if(cowAt>0&&cowAt-d-FRONT<180&&!scared){scared=true; setTimeout(moo,180)}
 }
-$('mu').onclick=()=>{mute=!mute; audio(); SND.out.gain.value=mute?0:1; $('mu').textContent=mute?'🔇':'🔊'};
-document.onvisibilitychange=()=>{if(ac) document.hidden?ac.suspend():ac.resume()};
+const SND_ON=`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14'/></svg>`;
+const SND_OFF=`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='m22 9-6 6M16 9l6 6'/></svg>`;
+const setMute=v=>{mute=v; audio(); SND.out.gain.value=mute?0:1; $('mu').textContent=mute?'🔇':'🔊'; if($('mu-w'))$('mu-w').innerHTML=mute?SND_OFF:SND_ON};
+$('mu').onclick=()=>setMute(!mute);
+if($('mu-w'))$('mu-w').onclick=()=>setMute(!mute);
+document.onvisibilitychange=()=>{if(ac) (document.hidden||paused)?ac.suspend():ac.resume()};
 function signal(){
  const left=mark-d-FRONT, cd=cowAt-d-FRONT;
  let c='g',h='লাইন ক্লিয়ার',m='সবুজ সিগন্যাল, চলতে থাকুন';
@@ -1389,20 +1662,85 @@ function signal(){
  L.forEach((x,i)=>x.color.set('ryg'[i]==c?[0xff3040,0xffc400,0x2ee37a][i]:0x222222));
 }
 const turn=()=>view=(view+1)%4;
-let playing=false, orb=0, off=0;
-$('go').disabled=false; $('gt').textContent='যাত্রা শুরু';
-$('go').onclick=()=>{playing=true;$('menu').classList.add('out');setTimeout(()=>document.body.classList.add('play'),500);audio();wait=tot=5;say(TRAINS[pick].nm+' এক্সপ্রেস: সবুজ বাতির অপেক্ষা করুন')};
-$('hp').onclick=()=>{$('how').hidden=!$('how').hidden};
+let playing=false, paused=false, orb=0, off=0, menuTmr=0;
+const openModal=id=>{$(id).hidden=false};
+const closeModals=()=>{['m-how','m-depot'].forEach(id=>{if($(id))$(id).hidden=true})};
+const anyModal=()=>['m-how','m-depot'].some(id=>$(id)&&!$(id).hidden);
+function setPause(p){
+ if(!playing)return;
+ paused=!!p;
+ K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
+ $('m-pause').hidden=!paused;
+ if(paused){
+  const idx=Math.min(n+(done?1:0),END);
+  $('mp-sub').textContent=`${TRAINS[pick].nm} এক্সপ্রেস (${TRAINS[pick].no}) · কমলাপুর → রাজশাহী`;
+  $('mp-st').textContent=names[idx];
+  $('mp-sp').textContent=bn(Math.round(v*3.6))+' কিমি';
+  $('mp-sc').textContent=bn(score);
+  if(ac)ac.suspend();
+ }else if(ac&&!document.hidden)ac.resume();
+}
+function resetGame(keepPlaying){
+ clearTimeout(menuTmr);
+ paused=false; $('m-pause').hidden=true; closeModals();
+ if(xr)xray();
+ K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
+ d=0; v=0; score=0; n=1; el=0; done=false; sk=''; joint=0; wasBr=false; view=0;
+ rainAmt=0; rain.visible=false;
+ apply();
+ [x0,z0,a0]=sample(0); track(); map(); ld=0;
+ if(keepPlaying){
+  playing=true; wait=tot=5;
+  document.body.classList.add('play'); $('menu').classList.add('out');
+  cam.position.set(...views[0][0]); look.set(...views[0][1]);
+  off=0; if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+  say(TRAINS[pick].nm+' এক্সপ্রেস: নতুন করে শুরু — সবুজ বাতির অপেক্ষা করুন');
+  if(ac&&!document.hidden)ac.resume();
+ }else{
+  playing=false; wait=0; tot=1; orb=0;
+  document.body.classList.remove('play'); $('menu').classList.remove('out');
+  showTrain();
+  look.set(1.1,2.9,2.2); cam.position.set(-8.6,3.75,19.6);
+  off=innerWidth/innerHeight>=1.1?.18:0;
+  if(off>.002)cam.setViewOffset(innerWidth,innerHeight,-innerWidth*off,0,innerWidth,innerHeight);
+  else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+  if(ac&&!document.hidden)ac.resume();
+ }
+}
+$('go').disabled=false; $('gt').textContent='যাত্রা শুরু করুন';
+$('go').onclick=()=>{if(playing)return;clearTimeout(menuTmr);closeModals();paused=false;$('m-pause').hidden=true;playing=true;$('menu').classList.add('out');menuTmr=setTimeout(()=>document.body.classList.add('play'),520);audio();if(ac&&!document.hidden)ac.resume();wait=tot=5;say(TRAINS[pick].nm+' এক্সপ্রেস: সবুজ বাতির অপেক্ষা করুন')};
+$('hp').onclick=()=>openModal('m-how');
+if($('bt-depot'))$('bt-depot').onclick=()=>openModal('m-depot');
+if($('bt-about'))$('bt-about').onclick=()=>openModal('m-depot');
+$('pz').onclick=()=>setPause(!paused);
+$('rs').onclick=()=>{audio();resetGame(true)};
+$('mp-x').onclick=()=>setPause(false);
+$('mp-res').onclick=()=>setPause(false);
+$('mp-rst').onclick=()=>resetGame(true);
+$('mp-menu').onclick=()=>resetGame(false);
+$('m-pause').onclick=e=>{if(e.target===$('m-pause'))setPause(false)};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.w-modal').forEach(m=>{if(m.id!=='m-pause')m.onclick=e=>{if(e.target===m)closeModals()}});
 let xr=false, prev=0;
 function xray(){
  xr=!xr; guts.visible=xr; smokeGrp.visible=!xr; $('x').classList.toggle('on',xr);
  for(const m of XM.values()){m.transparent=xr;m.opacity=xr?.14:1;m.depthWrite=!xr;m.needsUpdate=true}
  if(xr){prev=view;view=4}else view=prev;
 }
-$('x').onclick=xray;
-$('h').onclick=horn; $('v').onclick=turn;
+$('x').onclick=()=>{if(!paused)xray()};
+$('h').onclick=()=>{if(!paused)horn()}; $('v').onclick=()=>{if(!paused)turn()};
 const keys={ArrowUp:'go',KeyW:'go',ArrowDown:'br',KeyS:'br',Space:'br'};
 onkeydown=e=>{
+ if(!playing){
+  if(e.code==='Escape'){closeModals();return}
+  if($('sp0')&&!$('sp0').classList.contains('skip')&&(e.code==='Enter'||e.code==='Space')){$('sp0').classList.add('skip');return}
+  if(anyModal())return;
+  if(e.code==='Enter'&&!$('go').disabled){$('go').click();return}
+  if(['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){pick=+e.code[5]-1;showTrain();apply();return}
+  return;
+ }
+ if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){setPause(!paused);return}
+ if(paused){if(e.code==='KeyR'&&!e.repeat)resetGame(true);return}
  if(keys[e.code]){K[keys[e.code]]=1;e.preventDefault()}
  if(e.code=='KeyH'&&!e.repeat) horn();
  if(e.code=='KeyC'&&!e.repeat) turn();
@@ -1412,14 +1750,17 @@ onkeyup=e=>{if(keys[e.code]) K[keys[e.code]]=0};
 onblur=()=>{K.go=K.br=0};
 
 const views=[[[-6.5,4.7,24],[-.5,3.1,9]],[[-5,10,-18],[0,2,25]],[[-19,6,5],[0,2,-2]],[[-55,50,60],[0,0,-85]],[[-13,8,1],[0,2.2,-1.5]]];
-const P=new T.Vector3(), Q=new T.Vector3(), look=new T.Vector3(...views[0][1]);
-cam.position.set(...views[0][0]);
+const P=new T.Vector3(), Q=new T.Vector3(), look=new T.Vector3(1.1,2.9,2.2);
+cam.position.set(-8.6,3.75,19.6);
+if(innerWidth/innerHeight>=1.1){off=.18;cam.setViewOffset(innerWidth,innerHeight,-innerWidth*off,0,innerWidth,innerHeight)}
 function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?72:45;cam.updateProjectionMatrix()}
 onresize=size; size();
 
 let last=performance.now();
 function loop(now){
- const dt=Math.max(0,Math.min((now-last)/1000,.05)); last=now;
+ const rawDt=Math.max(0,Math.min((now-last)/1000,.05)); last=now;
+ if(paused){R.render(S,cam);requestAnimationFrame(loop);return}
+ const dt=rawDt;
  v=Math.max(0,Math.min(33,v+(K.br?-4:K.go?1.8:-.05)*dt));
  if(!playing)v=0; if(wait>0){v=0;wait-=dt;if(wait<=0)chime()}
  if(playing&&wait<Infinity)el+=dt; if(bs-d>=350&&bs-d-v*dt<350) say('সামনে যমুনা রেল সেতু!');
@@ -1446,6 +1787,16 @@ function loop(now){
  cow.visible=cowAt>0&&cowX<20;
  place(stn,mark); place(br,bs); br.visible=bs-d<600&&bs-d>-1100;
  place(home,FRONT); home.visible=d<500;
+ {let bp=null, bD=1e9;
+  for(const p of passList){const df=Math.abs(p.s-d); if(df<bD){bD=df;bp=p}}
+  passCur=bp&&bp.s-d<620&&bp.s-d>-420?bp:null;
+  passStn.visible=!!passCur;
+  if(passCur){
+   if(passCode!==passCur.code){passCode=passCur.code;pSign.material=signTexCode(passCode);zdressTo(pzd,passStn,pSign.material,passCode)}
+   place(passStn,passCur.s);
+   const pd=passCur.s-d-FRONT;
+   if(playing&&!passedSet.has(passCur.code)&&pd<110&&pd>-20){passedSet.add(passCur.code);say(STN[passCur.code][0]+' স্টেশন · সবুজ সিগন্যাল (থামবে না)')}
+  }}
  if(crAt>0){
   const cd=crAt-d; cr.visible=cd<520&&cd>-420;
   if(cr.visible){place(cr,crAt);crLightM.emissiveIntensity=cd<320&&cd>-60?(Math.sin(now*.012)>0?2.6:.1):.15}
@@ -1476,12 +1827,23 @@ function loop(now){
    rainGeo.attributes.position.needsUpdate=true;
   }}
  
- for(const t of trees){const s=((t.userData.z-d)%900+900)%900-350,l=t.userData.x??(t.userData.x=t.position.x),pr=t.userData.r||0,r=d+s-FRONT,u=d+s-bs; place(t,d+s,l); t.visible=zok(t,d+s)&&!(l>-12-pr&&l<44+pr&&d+s>mark-125-pr&&d+s<mark+28+pr)&&(d>500||!(l>-10-pr&&l<46+pr&&r>-105-pr&&r<28+pr))&&!(br.visible&&u>-18-pr&&u<818+pr)&&!(cr.visible&&Math.abs(d+s-crAt)<10+pr&&Math.abs(l)<50+pr)&&!(fly.visible&&Math.abs(d+s-flyS)<12+pr&&Math.abs(l)<68+pr)}
+ for(const t of trees){const s=((t.userData.z-d)%900+900)%900-350,l=t.userData.x??(t.userData.x=t.position.x),pr=t.userData.r||0,r=d+s-FRONT,u=d+s-bs; place(t,d+s,l); t.visible=zok(t,d+s)&&!(l>-12-pr&&l<44+pr&&d+s>mark-125-pr&&d+s<mark+28+pr)&&!(passCur&&l>-12-pr&&l<44+pr&&d+s>passCur.s-125-pr&&d+s<passCur.s+28+pr)&&(d>500||!(l>-10-pr&&l<46+pr&&r>-105-pr&&r<28+pr))&&!(br.visible&&u>-18-pr&&u<818+pr)&&!(cr.visible&&Math.abs(d+s-crAt)<10+pr&&Math.abs(l)<50+pr)&&!(fly.visible&&Math.abs(d+s-flyS)<12+pr&&Math.abs(l)<68+pr)}
 
  $('sp').textContent=bn(Math.round(v*3.6))+' কিমি';
  const arc=$('sp-arc'); if(arc){const f=Math.min(1,v/33); arc.style.strokeDashoffset=(118*(1-f)).toFixed(1); arc.style.stroke=f>.8?'#ff5252':f>.45?'#f6b93b':'#2ed573'}
  const i=Math.min(n+(done?1:0),END); $('st').textContent=names[i]+' · '+times[i];
  $('ds').textContent=done?'—':bn(Math.round(Math.abs(left)))+(left<0?' মি পেছনে':' মি');
+ {const et=$('eta'), es=$('eta-s');
+  if(done){et.textContent='—';es.textContent=n==END?'পৌঁছেছেন':'স্টেশনে';es.className='eta-tag ok'}
+  else if(left<=0){et.textContent=hm(clock());es.textContent='পার';es.className='eta-tag late'}
+  else if(v<1){et.textContent='—';es.textContent='স্থির';es.className='eta-tag'}
+  else{
+   const cur=clock(), etaMin=cur+(left/v)/SPH, sched=dep+run.slice(0,i+1).reduce((a,b)=>a+b,0), diff=Math.round(etaMin-sched);
+   et.textContent=hm(((etaMin%1440)+1440)%1440);
+   if(Math.abs(diff)<1){es.textContent='ঠিক সময়';es.className='eta-tag ok'}
+   else if(diff<0){es.textContent=bn(Math.abs(diff))+' মি আগে';es.className='eta-tag early'}
+   else{es.textContent=bn(diff)+' মি দেরি';es.className='eta-tag late'}
+  }}
  $('sc').textContent=bn(score); $('tm').textContent=hm(clock()); signal(); sound();
 
  for(const w of wheels) w.rotation.x+=v*dt/.48;
@@ -1505,13 +1867,13 @@ function loop(now){
  waterTex.offset.x=(waterTex.offset.x+dt*.025)%1; waterTex.offset.y=(waterTex.offset.y+dt*.012)%1;
  if(xr) for(const q of dots){q.p=(q.p+dt*(K.go?.7:.08))%1;q.o.position.copy(q.c.getPoint(q.p))}
  zenv(dt);grav.map.offset.y=-((d/3.4615)%1); gnd.rotation.y=-a0; fld.map.offset.set((x0/50)%1,(-z0/50)%1);
- if(playing)Q.set(...views[view][1]); else{orb+=dt*.25;const a=Math.PI+Math.sin(orb)*.8,rr=cam.aspect<1?22:15;Q.set(0,4,0);P.set(Math.cos(a)*rr,4.2+Math.sin(orb*1.7)*.6,Math.sin(a)*rr)}
+ if(playing)Q.set(...views[view][1]); else{orb+=dt*.22;const sw=Math.sin(orb),wide=cam.aspect>=1;Q.set(wide?1.1:0,2.9,2.2);P.set((wide?-8.6:-7.2)+sw*2.6,3.75+Math.sin(orb*1.35)*.45,(wide?19.6:22.4)+Math.cos(orb*.9)*1.9)}
  if(playing)P.set(...views[view][0]).sub(Q).multiplyScalar(cam.aspect<1?1.45:1).add(Q);
- cam.position.lerp(P,playing?.08:.03); look.lerp(Q,.08);
+ cam.position.lerp(P,playing?.08:.035); look.lerp(Q,.08);
  if(playing&&v>4&&view<3){const sh=(v/33)*.022;cam.position.x+=Math.sin(now*.051)*sh;cam.position.y+=Math.cos(now*.067)*sh*.7}
  const wantFov=(cam.aspect<1?72:45)+(playing?(v/33)*4.2:0);
  if(Math.abs(cam.fov-wantFov)>.05){cam.fov+=(wantFov-cam.fov)*.08;cam.updateProjectionMatrix()}
- off+=((playing||cam.aspect<1.1?0:.2)-off)*.05;
+ off+=((playing||cam.aspect<1.1?0:.18)-off)*.05;
  if(off>.002)cam.setViewOffset(innerWidth,innerHeight,-innerWidth*off,0,innerWidth,innerHeight); else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
  cam.lookAt(look);
  R.render(S,cam);
