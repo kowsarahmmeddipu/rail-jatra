@@ -150,3 +150,4 @@ Metres. `train` stays at the origin facing +z; the world moves. `d` = distance t
 - When printing the file, strip the long base64 logo string first. Use Python, not `cut -c` (it splits Bengali characters).
 - Bengali letters such as য় and ড় can be encoded two ways, so anchor replacements on ASCII text where possible.
 - Make targeted edits, not full rewrites.
+
