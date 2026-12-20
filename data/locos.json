@@ -1,0 +1,18 @@
+{
+  "default": "6602",
+  "locomotives": [
+    {
+      "id": "6602",
+      "class": "BR Class 6600",
+      "name": "লোকো ৬৬০২",
+      "depot": "কমলাপুর ডিপো",
+      "gauge": "BG",
+      "unlocked": true,
+      "maxSpeedMs": 33,
+      "accel": 1.8,
+      "brake": -4,
+      "modelUrl": null,
+      "legacyDae": "Bangladesh+Railway+locomotive/model.dae"
+    }
+  ]
+}

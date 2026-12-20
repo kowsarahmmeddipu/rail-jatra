@@ -1,0 +1,160 @@
+{
+  "zones": [
+    {
+      "fromKm": 0,
+      "haze": "0xcdc6b8",
+      "fogFar": 285,
+      "groundColor": "0x647252",
+      "densities": {
+        "tr": 0.24,
+        "pm": 0.12,
+        "bd": 1,
+        "sh": 1,
+        "fa": 0.3,
+        "tw": 0.5,
+        "ms": 0.2,
+        "wl": 1
+      }
+    },
+    {
+      "fromKm": 20,
+      "haze": "0xc9cfd2",
+      "fogFar": 340,
+      "groundColor": "0x738059",
+      "densities": {
+        "tr": 0.4,
+        "pm": 0.2,
+        "bd": 0.45,
+        "sh": 0.6,
+        "hu": 0.35,
+        "fa": 1,
+        "ki": 0.3,
+        "tw": 0.45,
+        "wl": 0.5
+      }
+    },
+    {
+      "fromKm": 38,
+      "haze": "0xd2e0d8",
+      "fogFar": 430,
+      "groundColor": "0x9c6c46",
+      "densities": {
+        "tr": 0.3,
+        "pm": 0.1,
+        "sl": 1,
+        "hu": 0.18
+      }
+    },
+    {
+      "fromKm": 80,
+      "haze": "0xd9e5dc",
+      "fogFar": 510,
+      "groundColor": "0xa3b848",
+      "densities": {
+        "tr": 0.6,
+        "pm": 0.45,
+        "bn": 0.85,
+        "hu": 0.85,
+        "ki": 0.35,
+        "po": 0.35,
+        "bb": 1,
+        "mg": 0.25,
+        "ms": 0.4
+      }
+    },
+    {
+      "fromKm": 117,
+      "haze": "0xdbe8ee",
+      "fogFar": 520,
+      "groundColor": "0xd6c79c",
+      "densities": {
+        "tr": 0.08,
+        "pm": 0.06,
+        "po": 0.2,
+        "kf": 1
+      }
+    },
+    {
+      "fromKm": 126,
+      "haze": "0xd5e7dc",
+      "fogFar": 510,
+      "groundColor": "0x7fb04a",
+      "densities": {
+        "tr": 0.65,
+        "pm": 0.65,
+        "bn": 1,
+        "hu": 0.95,
+        "po": 0.65,
+        "ki": 0.18,
+        "bb": 1,
+        "mg": 0.3,
+        "ms": 0.5,
+        "kf": 0.45
+      }
+    },
+    {
+      "fromKm": 171,
+      "haze": "0xdce9e4",
+      "fogFar": 520,
+      "groundColor": "0x669870",
+      "densities": {
+        "tr": 0.32,
+        "pm": 0.32,
+        "hu": 0.38,
+        "po": 1,
+        "bb": 0.6,
+        "ms": 0.3,
+        "kf": 0.4
+      }
+    },
+    {
+      "fromKm": 196,
+      "haze": "0xd1d5d6",
+      "fogFar": 350,
+      "groundColor": "0x9e9d84",
+      "densities": {
+        "tr": 0.45,
+        "pm": 0.3,
+        "bd": 0.38,
+        "sh": 0.45,
+        "fa": 0.9,
+        "hu": 0.4,
+        "mg": 0.3,
+        "tw": 0.65,
+        "ms": 0.3
+      }
+    },
+    {
+      "fromKm": 213,
+      "haze": "0xe4e1d0",
+      "fogFar": 500,
+      "groundColor": "0xa9ae5e",
+      "densities": {
+        "tr": 0.85,
+        "pm": 0.18,
+        "hu": 0.55,
+        "po": 0.25,
+        "bb": 0.5,
+        "mg": 1,
+        "ms": 0.4
+      }
+    },
+    {
+      "fromKm": 246,
+      "haze": "0xdcd8cc",
+      "fogFar": 330,
+      "groundColor": "0xa6a08b",
+      "densities": {
+        "tr": 0.7,
+        "pm": 0.15,
+        "bd": 0.78,
+        "sh": 0.35,
+        "hu": 0.5,
+        "mg": 0.75,
+        "tw": 0.35,
+        "ms": 0.2,
+        "wl": 0.35
+      }
+    }
+  ]
+}

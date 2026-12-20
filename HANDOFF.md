@@ -1,6 +1,22 @@
 # রেলযাত্রা (Rail Jatra): Project Handoff
 
-Date: 19 Dec 2026. State: **v0.23** (cab first-person view + get off the train and walk the station, see 4e). Before that **v0.22** (real Kamalapur station model from the owner's SketchUp file added; see 4d). Before that v0.21 (real recorded railway audio integrated: CC0 Nathan P5 diesel air horn, CC BY 4.0 EMD G26C Class 664 diesel-electric locomotive engine, CC0 train running/wheel clack/rusty brake squeal/crossing bell in `d:\Rail jatra\sounds\` + `sounds/pack.js` for both `https://` and `file://` playback, automatic RMS steady-loop & blast/hit slicing with crossfaded seamless loops and speed/throttle DSP; laptop/PC only).
+Date: 20 Dec 2026. State: **v0.30** (Station stop stars `★★★` + smooth braking bonus + persistent best score; v0.29 seamless PBR grass/soil terrain replacing polka dots; v0.28 glass tower reflections + flyover PBR concrete; v0.27 olive-grey diesel cab interior + analog needle gauge + wipers; v0.26 `settings.js`, v0.25 `physics.js`, v0.24 Modular/Data-Driven/PBR/Bloom). Earlier **v0.23** (cab first-person view + get off the train and walk the station, see 4e). Before that **v0.22** (real Kamalapur station model from the owner's SketchUp file added; see 4d). Before that v0.21 (real recorded railway audio integrated: CC0 Nathan P5 diesel air horn, CC BY 4.0 EMD G26C Class 664 diesel-electric locomotive engine, CC0 train running/wheel clack/rusty brake squeal/crossing bell in `d:\Rail jatra\sounds\` + `sounds/pack.js` for both `https://` and `file://` playback, automatic RMS steady-loop & blast/hit slicing with crossfaded seamless loops and speed/throttle DSP; laptop/PC only).
+
+## 0b. Modularization & Realism Update (v0.24 — 20 Dec 2026)
+
+- **Backup:** Full original single-file saved as `index.legacy.html`.
+- **Modular structure:**
+  - `index.html` (18.7 KB shell), `css/style.css`, `src/game.js`, `src/dataLoader.js`, `src/core/graphics.js`
+  - `assets/models/kamlapur_packed.js` (extracted 1.56 MB Kamalapur mesh data), `assets/models/rickshaw.glb` (5.53 MB), `assets/models/locomotive.glb` (20.38 MB, full 81m consist), `tools/dae_to_glb.py` (SketchUp DAE -> GLB converter)
+  - `assets/textures/`: 11 seamless 512×512 PBR textures (`ballast_*`, `embankment_*`, `sleeper_*`, `rail_rust_*`, `platform_*` with albedo/normal/roughness maps)
+  - `data/`: `stations.json` (38 stations + OSM alignment), `trains.json` (4 trains), `zones.json` (10 zones), `locos.json` (loco 6602 spec), `fallback.js` (for `file://` compatibility)
+  - `start-server.bat`: launches `python -m http.server 8080` so PBR textures, GLB models, and live `data/*.json` load cleanly.
+- **Graphics & Physics:**
+  - `src/core/graphics.js`: `createPBRMaterial()`, `loadModel()` (GLB/GLTF & DAE), `initPostProcessing()` (Three.js r128 `EffectComposer` + dynamic day/night `UnrealBloomPass` with safe fallback).
+  - Dusty lower-contrast ballast PBR, weathered concrete Kamalapur platform PBR, aged matte Kamalapur canopy (`0xdcd6cb`), narrow-viewport `#top-ui` overlap fix.
+  - Real 3D Bangladeshi Rickshaw (`assets/models/rickshaw.glb`) placed on the **level crossing road (`cr`)** (removed from Kamalapur platform per owner feedback).
+  - Smooth 15-coach diesel-electric inertia physics (`window._thr`, `window._brk`, speed-tapered traction & drag) wired to cab levers and instrument panel.
+- **Browser verified:** Checked at `http://localhost:8080/` — HTTP 200 across all assets, 0 console errors, PBR ballast/rails/sleepers crisp and visible.
 
 **Upload to the new chat together:** this file and `rail-jatra.html` (current game source, about 54 KB). If available, also the 4 locomotive reference screenshots (not attached in the last chat) and photos of Kamalapur station (requested, not yet received).
 
