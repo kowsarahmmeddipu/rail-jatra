@@ -50,7 +50,7 @@ body.walk #pad{opacity:.3;pointer-events:none}
 #map-wrap{position:fixed;z-index:2;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 10px 6px;border-radius:16px;display:flex;flex-direction:column;gap:4px}
 #map-wrap .mh{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--muted);padding:0 2px}
 #map-wrap .mh b{color:#7cffb2;font-weight:700}
-#map{position:static;width:196px;height:98px;border-radius:8px;background:rgba(6,12,22,.45)}
+#map{position:static;width:196px;height:98px;border-radius:8px;background:rgba(10,16,26,.92)}
 #msg{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));pointer-events:none;max-width:min(64vw,540px)}
 #m{display:inline-block;padding:7px 16px;border-radius:999px;font-size:.88rem;font-weight:700;color:#f5f8fc;text-align:center;white-space:nowrap}
 #m:empty{display:none}

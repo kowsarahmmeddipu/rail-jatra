@@ -2,13 +2,17 @@ const $=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{useGrou
 
 /* Data-driven route, station, train & zone definitions loaded from data/*.json */
 const {STN, TRAINS, RK, ALL_STN, RB, TOD_INFO, ZN, LOCOS} = window.HYDRATED_RAIL_DATA;
-let pick=2, SPH=6, apply=()=>{};
-function route(i){
- const a=TRAINS[i].s.split(' '), c=a.filter((x,k)=>!(k%2)), t=a.filter((x,k)=>k%2), min=s=>s.split(':').reduce((h,m)=>h*60+ +m,0);
+let pick=2, SPH=6, rev=false, apply=()=>{};
+function route(i,isRev=rev){
+ const a=TRAINS[i].s.split(' '), c0=a.filter((x,k)=>!(k%2)), t0=a.filter((x,k)=>k%2), min=s=>s.split(':').reduce((h,m)=>h*60+ +m,0);
+ const run0=t0.map((s,k)=>k?(min(s)-min(t0[k-1])+1440)%1440:0);
+ const c=isRev?c0.slice().reverse():c0;
+ const t=isRev?t0.slice().reverse():t0;
+ const run=isRev?[0].concat(run0.slice(1).reverse()):run0;
  return {codes:c, dep:min(t[0]), names:c.map(k=>STN[k][0]), en:c.map(k=>STN[k][1]), END:c.length-1,
   times:t.map(s=>s.replace(/^\d+/,h=>h%12||12).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])),
-  run:t.map((s,k)=>k?(min(s)-min(t[k-1])+1440)%1440:0),
-  JAMUNA:c.findIndex(k=>!'ka bb jo mi ta ib'.includes(k))};
+  run,
+  JAMUNA:c.findIndex(k=>isRev?!'ra ab is ch bo ul jm ma'.includes(k):!'ka bb jo mi ta ib'.includes(k))};
 }
 const TOD_SVG={
  day:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`,
@@ -18,7 +22,7 @@ const TOD_SVG={
 /* TOD_INFO is now loaded from data/trains.json */
 function showTrain(){
  const x=TRAINS[pick], rt=route(pick), td=TOD_INFO[pick], stops=rt.END+1;
- $('sub').textContent=`${x.nm} এক্সপ্রেস (${x.no}) · ঢাকা থেকে রাজশাহী`;
+ $('sub').textContent=`${x.nm} এক্সপ্রেস (${x.no}) · ${rev?'রাজশাহী থেকে ঢাকা':'ঢাকা থেকে রাজশাহী'}`;
  const pts=rt.END>2?['কমলাপুর','বিমানবন্দর','জয়দেবপুর','টাঙ্গাইল','যমুনা সেতু','ঈশ্বরদী','রাজশাহী']:['কমলাপুর','বিমানবন্দর','যমুনা সেতু','রাজশাহী'];
  $('rt').innerHTML=pts.map(p=>`<li${p==='যমুনা সেতু'?' class="jm"':''}>${p}</li>`).join('');
  $('r-cnt').textContent=`${bn(stops)}টি স্টেশন · ${rt.END>2?'এক্সপ্রেস':'নন-স্টপ'}`;
@@ -447,7 +451,9 @@ const ZERO=new T.Vector3(0,0,0), rail3M=mat(0x787e86,{roughness:.35,metalness:.7
  r2=new T.InstancedMesh(new T.BoxGeometry(.09,.14,3.04),rail3M,900);
 [mgRail,bal2,sl2,r2].forEach(m=>{m.frustumCulled=false;S.add(m)}); bal2.receiveShadow=sl2.receiveShadow=true;
 const trees=[];
-const barkM=tex(64,128,g=>{g.fillStyle='#5b412d';g.fillRect(0,0,64,128);
+const _barkAlb=_isHttp?(()=>{const t=new T.TextureLoader().load('assets/textures/palm_bark_albedo.jpg');t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})():null;
+const _folAlb=_isHttp?(()=>{const t=new T.TextureLoader().load('assets/textures/foliage_real_albedo.jpg');t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})():null;
+const barkM=_barkAlb?new T.MeshStandardMaterial({color:0xb59c82,map:_barkAlb,roughness:.95,metalness:.02}):tex(64,128,g=>{g.fillStyle='#5b412d';g.fillRect(0,0,64,128);
  for(let x=0;x<64;x+=5){g.fillStyle=x%10?'rgba(0,0,0,.22)':'rgba(160,130,95,.15)';g.fillRect(x,0,2,128)}
  for(let i=0;i<90;i++){g.fillStyle='rgba(30,20,12,.28)';g.fillRect(Math.random()*62,Math.random()*120,2,6)}},1,0,{roughness:.95});
 const leafTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=128;const g=c.getContext('2d');
@@ -456,20 +462,20 @@ const leafTex=(()=>{const c=document.createElement('canvas');c.width=128;c.heigh
   g.fillStyle=['#4c6642','#789668','#b0cca0','#3a5232'][i%4];
   g.beginPath();g.ellipse(x,y,4+Math.random()*4,2+Math.random()*2,a,0,7);g.fill()}
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
-const leafMats=[0x488a3e,0x5a9e48,0x3b7634,0x67a84e].map(c=>new T.MeshStandardMaterial({color:c,map:leafTex,roughness:.88,metalness:.02,envMapIntensity:.2}));
+const leafMats=[0x4d823b,0x5f9646,0x3d6e30,0x73a652].map(c=>new T.MeshStandardMaterial({color:c,map:_folAlb||leafTex,roughness:.88,metalness:.02,envMapIntensity:.18}));
 const canopyGeos=[0,1,2].map(s=>{
- const g=new T.IcosahedronGeometry(1,1), p=g.attributes.position;
- for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=.84+.24*Math.sin(x*4.3+s*2.1)*Math.cos(z*3.9-y*3.1);p.setXYZ(i,x*n,y*n*.88,z*n)}
+ const g=new T.IcosahedronGeometry(1,2), p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=.82+.22*Math.sin(x*4.7+s*2.1)*Math.cos(z*4.1-y*3.5);p.setXYZ(i,x*n,y*n*.84,z*n)}
  g.computeVertexNormals(); return g;
 });
 for(let i=0;i<110;i++){
- const t=new T.Group(), s=i%2?1:-1, h=2.1+Math.random()*1.1;
- add(t,new T.CylinderGeometry(.14,.32,h,7),barkM,0,h/2,0);
- for(let b=0;b<2;b++){const br=add(t,new T.CylinderGeometry(.06,.11,1.3,5),barkM,(b?-.35:.35),h*.85,(b?.2:-.2));br.rotation.z=b?.55:-.55;br.rotation.x=b?.25:-.2}
- for(let k=0;k<5;k++){
-  const r=.85+Math.random()*.55, a=k*1.3+Math.random()*.4, dist=k<4?.65:.1, cy=k<4?h+.55+(k%2)*.45:h+1.35;
+ const t=new T.Group(), s=i%2?1:-1, h=2.3+Math.random()*1.3;
+ add(t,new T.CylinderGeometry(.14,.34,h,8),barkM,0,h/2,0);
+ for(let b=0;b<3;b++){const br=add(t,new T.CylinderGeometry(.055,.11,1.45,5),barkM,Math.cos(b*2.1)*.36,h*.86,Math.sin(b*2.1)*.36);br.rotation.z=(b-1)*.52;br.rotation.x=b===2?.42:-.22}
+ for(let k=0;k<6;k++){
+  const r=.88+Math.random()*.58, a=k*1.12+Math.random()*.35, dist=k<5?.72:.1, cy=k<5?h+.58+(k%2)*.48:h+1.45;
   const c=add(t,canopyGeos[(i+k)%3],leafMats[(i+k)%4],Math.cos(a)*dist,cy,Math.sin(a)*dist);
-  c.scale.set(r,r*(.82+Math.random()*.25),r); c.rotation.y=Math.random()*3;
+  c.scale.set(r,r*(.8+Math.random()*.24),r); c.rotation.y=Math.random()*3;
  }
  t.position.x=s<0?-(30+Math.random()*40):12+Math.random()*40;
  t.userData.z=Math.random()*600; S.add(t); trees.push(t);
@@ -482,7 +488,7 @@ const palmTex=(()=>{const c=document.createElement('canvas');c.width=128;c.heigh
   for(const s of[-1,1]){g.strokeStyle=x%10?'#2e6e2b':'#458c38';g.lineWidth=2.5;g.beginPath();g.moveTo(x,64);g.quadraticCurveTo(x+4,64+s*len*.5,x+8,64+s*len);g.stroke()}}
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
 const palmM=new T.MeshStandardMaterial({map:palmTex,alphaTest:.35,side:T.DoubleSide,roughness:.85,metalness:.02,envMapIntensity:.2});
-const palmTrunkM=tex(64,128,g=>{g.fillStyle='#75583d';g.fillRect(0,0,64,128);for(let y=0;y<128;y+=8){g.fillStyle='rgba(35,22,10,.35)';g.fillRect(0,y,64,3)}},1,0,{roughness:.94});
+const palmTrunkM=_barkAlb?new T.MeshStandardMaterial({color:0xffffff,map:_barkAlb,roughness:.94,metalness:.02}):tex(64,128,g=>{g.fillStyle='#75583d';g.fillRect(0,0,64,128);for(let y=0;y<128;y+=8){g.fillStyle='rgba(35,22,10,.35)';g.fillRect(0,y,64,3)}},1,0,{roughness:.94});
 const frondG=(()=>{const g=new T.PlaneGeometry(3.4,1.25,7,1), p=g.attributes.position;
  g.translate(1.7,0,0); g.rotateX(-Math.PI/2);
  for(let i=0;i<p.count;i++){const x=p.getX(i); p.setY(i,Math.sin(x/3.4*Math.PI)*.42-(x/3.4)*(x/3.4)*.85)}
@@ -859,13 +865,17 @@ S.add(cr); cr.visible=false;
  box(rck,1,.4,1.1,0xd42c38,0,.65,-.3); box(rck,1,.75,.7,0x1e5ca8,0,1.18,-.5);
  for(const x of[-.52,.52])cyl(rck,.32,.08,DARK,x,.42,-.3,'x'); cyl(rck,.3,.08,DARK,0,.4,.75,'x');
  cr.add(rck);
- /* Upgrade waiting road rickshaw with real 3D GLB model when available */
+ /* Upgrade waiting road rickshaw + rail gate hut with real 3D GLB models */
  if(window.RailGraphics && _usePBR){
   window.RailGraphics.loadModel('assets/models/rickshaw.glb',{castShadow:true,receiveShadow:true}).then(rk=>{
    const b=new T.Box3().setFromObject(rk), sz=b.getSize(new T.Vector3());
    rk.scale.setScalar(1.85/Math.max(sz.y,.01));
    while(rck.children.length) rck.remove(rck.children[0]);
    rck.add(rk);
+  }).catch(()=>{});
+  window.RailGraphics.loadModel('assets/models/bd_rail_gate.glb',{castShadow:true,receiveShadow:true}).then(rg=>{
+   rg.position.set(10.8,0,-6.2); rg.rotation.y=-Math.PI/2;
+   cr.add(rg);
   }).catch(()=>{});
  }
  cr.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
@@ -1079,20 +1089,99 @@ const mc=$('map').getContext('2d'), MP=[[0,0]];
 for(const b of RB){const [x,y]=MP[MP.length-1];MP.push([x+Math.sin(b*D),y+Math.cos(b*D)])}
 const xs=MP.map(p=>p[0]),ys=MP.map(p=>p[1]),lx=Math.min(...xs),hy=Math.max(...ys),sc=Math.min(310/(Math.max(...xs)-lx),110/(hy-Math.min(...ys)));
 const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+(hy-mix(MP.map(p=>p[1]),i,t))*sc]};
- function map(){
- const g=mc, dot2=(km,r,c)=>{const [x,y]=at(km);dot(g,x,y,r,c)}, ss=new Set(codes), kmNow=kmAt(d);
+ let _mapLast=0;
+ function map(now){
+ const g=mc, ss=new Set(codes), kmNow=kmAt(d), tm=(now||performance.now())*.001;
+ /* Clean RailsMaps-style moving map centered on the train — no grid lines, wide zoom */
+ const [cx0,cy0]=at(kmNow), zoom=5.2;
+ const toView=km=>{const [wx,wy]=at(km);return[170+(wx-cx0)*zoom,74+(wy-cy0)*zoom]};
  g.clearRect(0,0,340,170);
- const segs=[[0,33.1,'#22d3ee',4.6],[33.1,204.1,'#a855f7',3.2],[204.1,218.4,'#22c55e',4.6],[218.4,RK.ra,'#16a34a',3.2]];
- for(const [a,b,col,lw] of segs){
-  g.strokeStyle=col;g.lineWidth=lw;g.beginPath();
-  for(let k=a;k<b;k+=2)g.lineTo(...at(k)); g.lineTo(...at(b)); g.stroke();
+ /* clip map viewport above bottom footer bar */
+ g.save();
+ g.beginPath(); g.rect(0,0,340,144); g.clip();
+ /* subtle dark base matching RailsMaps.com Bangladesh map */
+ g.fillStyle='#0c131d'; g.fillRect(0,0,340,144);
+ /* connecting Bangladesh Railway branch lines (RailsMaps.com style: DG/MG/BG junctions) */
+ const branches=[
+  ['ka', 60, -18, '#f59e0b', 'নারায়ণগঞ্জ'],        // Dhaka -> Narayanganj (MG/DG)
+  ['to', 105, -22, '#f59e0b', 'চট্টগ্রাম / সিলেট'],  // Tongi -> Bhairab / Chattogram (MG)
+  ['jo', 62, -78, '#f59e0b', 'ময়মনসিংহ'],         // Joydebpur -> Mymensingh (MG)
+  ['jm', -14, -52, '#a855f7', 'সিরাজগঞ্জ'],       // Jamtail -> Sirajganj (DG)
+  ['is', -55, 62, '#22c55e', 'খুলনা / দর্শনা'],    // Ishwardi -> Khulna (BG)
+  ['is', -35, -75, '#22c55e', 'পার্বতীপুর'],       // Ishwardi -> Parbatipur (BG)
+  ['ra', -72, -16, '#22c55e', 'চাঁপাইনবাবগঞ্জ']     // Rajshahi -> Chapainawabganj (BG)
+ ];
+ g.save(); g.lineCap='round';
+ for(const [code,dx,dy,col,lbl] of branches){
+  if(RK[code]==null)continue;
+  const [bx,by]=toView(RK[code]), ex=bx+dx*zoom, ey=by+dy*zoom;
+  if(Math.max(bx,ex)<-60||Math.min(bx,ex)>400||Math.max(by,ey)<-40||Math.min(by,ey)>184)continue;
+  g.strokeStyle=col; g.globalAlpha=.42; g.lineWidth=2.6;
+  g.beginPath(); g.moveTo(bx,by); g.lineTo(ex,ey); g.stroke();
+  /* branch direction label near edge */
+  const mx=bx+dx*zoom*.42, my=by+dy*zoom*.42;
+  if(mx>22&&mx<318&&my>14&&my<132){
+   g.globalAlpha=.75; g.fillStyle=col; g.font=font(10); g.textAlign='center'; g.textBaseline='middle';
+   g.fillText(lbl,mx,my);
+  }
  }
- for(const c of ALL_STN)if(!ss.has(c))dot2(RK[c],2.2,'#546b62');
- for(const c of codes)dot2(RK[c],4.2,'#cdebd9');
- dot2(kmNow,8,'#f42a41');
+ g.restore();
+ /* main Dhaka–Rajshahi track segments (color-coded by gauge like railsmaps.com/bangladesh) */
+ const segs=[[0,33.1,'#22d3ee',5.6],[33.1,204.1,'#a855f7',4.2],[204.1,218.4,'#22c55e',5.6],[218.4,RK.ra,'#16a34a',4.2]];
+ for(const [a,b,col,lw] of segs){
+  g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.beginPath();
+  for(let k=a;k<b;k+=1.5)g.lineTo(...toView(k)); g.lineTo(...toView(b)); g.stroke();
+ }
+ /* animated GPS route flow pulse toward next stop */
+ {const nxtKm=(codes[n]&&RK[codes[n]]!=null)?Math.max(kmNow,RK[codes[n]]):RK.ra;
+  if(nxtKm>kmNow+.2){
+   g.save();
+   g.strokeStyle='rgba(255,255,255,0.68)'; g.lineWidth=2.4; g.setLineDash([7,9]); g.lineDashOffset=-tm*28;
+   g.beginPath();
+   for(let k=kmNow;k<nxtKm;k+=1.2)g.lineTo(...toView(k)); g.lineTo(...toView(nxtKm));
+   g.stroke();
+   g.restore();
+  }
+ }
+ /* draw every station dot & crisp readable Bangla name (staggered to avoid overlap) */
+ let lblIdx=0;
+ g.textBaseline='middle';
+ for(const c of ALL_STN){
+  const km=RK[c], [x,y]=toView(km);
+  if(x<-55||x>395||y<-24||y>168)continue;
+  const isStop=ss.has(c), isNext=codes[n]===c;
+  if(isNext){
+   const np=(tm*1.4)%1;
+   g.save(); g.strokeStyle=`rgba(124,255,178,${((1-np)*.65).toFixed(2)})`; g.lineWidth=2;
+   g.beginPath(); g.arc(x,y,6+np*10,0,Math.PI*2); g.stroke(); g.restore();
+  }
+  dot(g,x,y,isNext?5.6:isStop?4.6:3.2,isNext?'#7cffb2':isStop?'#cdebd9':'#8aa399');
+  const side=(lblIdx++%2===0)?-1:1;
+  g.font=font(isNext?14:isStop?13:11);
+  g.textAlign='center';
+  const ly=y+(side>0?14:-13);
+  g.lineWidth=3; g.strokeStyle='rgba(6,12,22,0.92)';
+  g.strokeText(STN[c][0],x,ly);
+  g.fillStyle=isNext?'#7cffb2':isStop?'#eefbf3':'#bdd0c6';
+  g.fillText(STN[c][0],x,ly);
+ }
+ /* GTA-style pulsing sonar + directional player train blip at center */
+ {const [px,py]=toView(kmNow), [px2,py2]=toView(Math.min(RK.ra,kmNow+2)), ang=Math.atan2(py2-py,px2-px);
+  const p1=(tm*1.15)%1, p2=(tm*1.15+.5)%1;
+  for(const p of [p1,p2]){
+   g.save(); g.strokeStyle=`rgba(244,42,65,${((1-p)*.65).toFixed(2)})`; g.lineWidth=2;
+   g.beginPath(); g.arc(px,py,7+p*14,0,Math.PI*2); g.stroke(); g.restore();
+  }
+  dot(g,px,py,7.5,'#f42a41');
+  g.save(); g.translate(px,py); g.rotate(ang); g.fillStyle='#ffffff';
+  g.beginPath(); g.moveTo(4.2,0); g.lineTo(-2.8,-3); g.lineTo(-1.3,0); g.lineTo(-2.8,3); g.closePath(); g.fill(); g.restore();
+ }
+ g.restore();
+ /* bottom footer bar (unchanged design) */
+ g.fillStyle='rgba(6,12,22,0.82)'; g.fillRect(0,144,340,26);
  const gTxt=kmNow<33.1?'ডুয়েল গেজ · ডাবল লাইন':kmNow<204.1?'ডুয়েল গেজ · সিঙ্গেল লাইন':kmNow<218.4?'ব্রড গেজ · ডাবল লাইন':'ব্রড গেজ · সিঙ্গেল লাইন';
- g.fillStyle='#9fb0a8';g.font=font(17);g.textAlign='center';g.fillText(gTxt,170,160);
- g.fillStyle='#8a948e';g.font=font(20);g.textAlign='right';g.fillText('ঢাকা',335,160);g.textAlign='left';g.fillText('রাজশাহী',5,160);
+ g.fillStyle='#9fb0a8';g.font=font(15);g.textAlign='center';g.textBaseline='alphabetic';g.fillText(gTxt,170,162);
+ g.fillStyle='#8a948e';g.font=font(16);g.textAlign='right';g.fillText('ঢাকা',334,162);g.textAlign='left';g.fillText('রাজশাহী',6,162);
 }
 function next(){
  const gap=gapOf(n);
@@ -1576,6 +1665,25 @@ addEventListener('mousemove',e=>{
  lkY+=e.movementX*.003; lkP-=e.movementY*.003;
 });
 
+const endBuf=new T.Group();
+{
+ box(endBuf,2.6,.9,.28,0xd7262e,0,1.15,0);
+ box(endBuf,2.6,.22,.32,0xf6c945,0,1.15,0);
+ for(const s of[-1,1]){
+  cyl(endBuf,.14,.25,0x25282c,s*.95,1.15,.22,'z');
+  box(endBuf,.14,1.35,.14,0x2c3036,s*1.05,.68,-.28).rotation.x=.42;
+ }
+}
+S.add(endBuf);
+const startBuf=endBuf.clone(); startBuf.rotation.y=Math.PI; S.add(startBuf);
+const turnAround=()=>{
+ if(v>.08){say('ইঞ্জিন ঘোরাতে আগে ট্রেন থামান');return}
+ if(walk&&typeof walkOff=='function')walkOff(true);
+ rev=!rev; d=0; v=0; ld=null; if(window.RailPhysics)window.RailPhysics.reset();
+ showTrain(); apply(); [x0,z0,a0]=sample(0); track(); map(performance.now());
+ wait=tot=3; say(rev?'🔄 ফিরতি যাত্রা: রাজশাহী → ঢাকা (ইঞ্জিন ঘোরানো হয়েছে)':'🔄 যাত্রা: ঢাকা → রাজশাহী (ইঞ্জিন ঘোরানো হয়েছে)');
+};
+if($('rv'))$('rv').onclick=turnAround;
 let last=performance.now();
 function loop(now){
  const rawDt=Math.max(0,Math.min((now-last)/1000,.05)); last=now;
@@ -1586,7 +1694,12 @@ function loop(now){
  v=window.RailPhysics?window.RailPhysics.step(v,dt,{go:K.go,br:K.br,blocked:wait>0},{onBridge:onBr,nearStation:nearSt}):Math.max(0,Math.min(33,v+(K.br?-4:K.go?1.8:-.05)*dt));
  if(!playing)v=0; if(wait>0){v=0;wait-=dt;if(wait<=0)chime()}
  if(playing&&!walk&&wait<Infinity)el+=dt; if(bs-d>=350&&bs-d-v*dt<350) say('সামনে যমুনা রেল সেতু!');
- d+=v*dt; [x0,z0,a0]=sample(d); if(d!==ld){track();map();ld=d}
+ d+=v*dt;
+ const endLimit=GM[END]-FRONT+10;
+ if(d<0){d=0;v=0;}
+ if(d>=endLimit){d=endLimit;if(v>0){v=0;if(window.RailPhysics)window.RailPhysics.reset();say(rev?'ঢাকা (কমলাপুর) টার্মিনাল শেষ! ঘুরাতে “ঘুরান (R)” চাপুন':'রাজশাহী টার্মিনাল শেষ! ফিরতি যাত্রার জন্য “ঘুরান (R)” চাপুন');}}
+ const moved=(d!==ld);
+ [x0,z0,a0]=sample(d); if(moved){track();map(now);ld=d;_mapLast=now}else if(now-_mapLast>55){map(now);_mapLast=now}
  const left=mark-d-FRONT;
  if(!done){
   if(v==0&&Math.abs(left)<=15){
@@ -1598,7 +1711,7 @@ function loop(now){
    score+=gained; done=true; wait=tot=3;
    const isBest=window.RailSettings?window.RailSettings.recordScore(score):false;
    say(`${names[n]} ${stars} +${bn(gained)}${smoothBonus?' (স্মুথ ব্রেক)':''} · ${late()}`);
-   if(n==END){wait=Infinity;const bestTxt=window.RailSettings?` · সেরা: ${bn(window.RailSettings.data.bestScore)}`:'';say(`রাজশাহী পৌঁছে গেছেন! মোট স্কোর ${bn(score)}${isBest?' (নতুন রেকর্ড!)':bestTxt} · ${late()}`)}
+   if(n==END){wait=Infinity;const bestTxt=window.RailSettings?` · সেরা: ${bn(window.RailSettings.data.bestScore)}`:'';say(`${rev?'কমলাপুর':'রাজশাহী'} পৌঁছে গেছেন! মোট স্কোর ${bn(score)}${isBest?' (নতুন রেকর্ড!)':bestTxt} · ফিরতি যাত্রা করতে “ঘুরান” চাপুন`)}
   }else if(left<-25){score-=30;done=true;say('স্টেশন পার হয়ে গেল! −৩০')}
   else if(v>3&&left>0&&left<v*v/6+20) say('এখনই ব্রেক করুন!');
  }
@@ -1614,7 +1727,9 @@ function loop(now){
  }
  cow.visible=cowAt>0&&cowX<20;
  place(stn,mark); place(br,bs); br.visible=bs-d<600&&bs-d>-1100;
- place(home,FRONT); home.visible=d<500;
+ place(endBuf,GM[END]+18); endBuf.visible=(GM[END]+18-d)<450&&(GM[END]+18-d)>-120;
+ place(startBuf,-6,0,Math.PI); startBuf.visible=d<160;
+ place(home,FRONT); home.visible=rev?(GM[END]-d<520):(d<500);
  {let bp=null, bD=1e9;
   for(const p of passList){const df=Math.abs(p.s-d); if(df<bD){bD=df;bp=p}}
   passCur=bp&&bp.s-d<620&&bp.s-d>-420?bp:null;
@@ -1695,7 +1810,7 @@ function loop(now){
   }}
  waterTex.offset.x=(waterTex.offset.x+dt*.025)%1; waterTex.offset.y=(waterTex.offset.y+dt*.012)%1;
  if(xr) for(const q of dots){q.p=(q.p+dt*(K.go?.7:.08))%1;q.o.position.copy(q.c.getPoint(q.p))}
- zenv(dt);{const oy=-((d/3.4615)%1);if(grav.map)grav.map.offset.y=oy;if(grav.normalMap)grav.normalMap.offset.y=oy;if(grav.roughnessMap)grav.roughnessMap.offset.y=oy;} gnd.rotation.y=-a0; {const gs=_fldAlb?25:50; fld.map.offset.set((x0/gs)%1,(-z0/gs)%1); if(_fldNrm)_fldNrm.offset.set((x0/gs)%1,(-z0/gs)%1);}
+ zenv(dt); if(moved){const oy=-((d/3.4615)%1);if(grav.map)grav.map.offset.y=oy;if(grav.normalMap)grav.normalMap.offset.y=oy;if(grav.roughnessMap)grav.roughnessMap.offset.y=oy; gnd.rotation.y=-a0; const gs=_fldAlb?25:50; fld.map.offset.set((x0/gs)%1,(-z0/gs)%1); if(_fldNrm)_fldNrm.offset.set((x0/gs)%1,(-z0/gs)%1);}
  if((playing&&view===5)||walk)camTarget(now,dt); else if(playing)Q.set(...views[view][1]); else{orb+=dt*.22;const sw=Math.sin(orb),wide=cam.aspect>=1;Q.set(wide?1.1:0,2.9,2.2);P.set((wide?-8.6:-7.2)+sw*2.6,3.75+Math.sin(orb*1.35)*.45,(wide?19.6:22.4)+Math.cos(orb*.9)*1.9)}
  if(playing&&view!==5&&!walk)P.set(...views[view][0]).sub(Q).multiplyScalar(cam.aspect<1?1.45:1).add(Q);
  if(walk){cam.position.copy(P);look.copy(Q)}else{const cb=playing&&view===5;cam.position.lerp(P,cb?.16:playing?.08:.035); look.lerp(Q,cb?.22:.08)}
