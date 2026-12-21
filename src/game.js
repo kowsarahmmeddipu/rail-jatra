@@ -1,4 +1,5 @@
-const $=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{useGrouping:false}), say=t=>$('m').textContent=t;
+let _sayTmr=0;
+const $=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{useGrouping:false}), say=t=>{const el=$('m');if(!el)return;el.textContent=t;el.classList.toggle('show',!!t);clearTimeout(_sayTmr);if(t)_sayTmr=setTimeout(()=>{el.classList.remove('show')},4500)};
 
 /* Data-driven route, station, train & zone definitions loaded from data/*.json */
 const {STN, TRAINS, RK, ALL_STN, RB, TOD_INFO, ZN, LOCOS, STN_SIDE} = window.HYDRATED_RAIL_DATA;
@@ -31,11 +32,11 @@ function showTrain(){
  $('rt').innerHTML=pts.map(p=>`<li${p==='যমুনা সেতু'?' class="jm"':''}>${p}</li>`).join('');
  $('r-cnt').textContent=`${bn(stops)}টি স্টেশন · ${rt.END>2?'এক্সপ্রেস':'নন-স্টপ'}`;
  $('tod-pill').innerHTML=`${TOD_SVG[td.k]}<span>${td.lbl} · <b>${x.dep}</b></span>`;
- $('sc-meta').textContent=`${x.nm} এক্সপ্রেস · ${x.dep}`;
+ if($('sc-meta'))$('sc-meta').textContent=`${x.nm} এক্সপ্রেস · ${x.dep}`;
  [...$('trs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==pick));
  [...$('spd').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==SPH));
  const est=Math.round(rt.run.reduce((a,b)=>a+b)*SPH/60);
- $('dur').textContent=`পুরো যাত্রা প্রায় ${bn(est)} মিনিট`;
+ $('dur').textContent=`প্রায় ${bn(est)} মিনিট`;
 }
 $('trs').innerHTML=TRAINS.map((x,i)=>{
  const st=route(i).END+1, isNS=st<=3, td=TOD_INFO[i];
@@ -90,7 +91,7 @@ function add(p,geo,m,x,y,z){const o=new T.Mesh(geo,m);o.position.set(x,y,z);p.ad
 const box=(p,w,h,d,c,x,y,z)=>add(p,new T.BoxGeometry(w,h,d),typeof c=='number'?mat(c):c,x,y,z);
 function cyl(p,r,l,c,x,y,z,axis){const o=add(p,new T.CylinderGeometry(r,r,l,18),typeof c=='number'?mat(c):c,x,y,z);if(axis=='x')o.rotation.z=Math.PI/2;if(axis=='z')o.rotation.x=Math.PI/2;return o}
 function tex(w,h,draw,k=1,sp=0x222222,o={}){const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);draw(g);const t=new T.CanvasTexture(c);t.anisotropy=8;t.encoding=T.sRGBEncoding;return new T.MeshStandardMaterial(Object.assign({map:t,roughness:sp===0?.92:sp>0x444444?.28:.7,metalness:sp===0?.02:sp>0x444444?.78:.08,envMapIntensity:sp===0?.18:sp>0x444444?.9:.32},o))}
-const font=s=>`700 ${s}px 'Hind Siliguri',sans-serif`;
+const font=s=>`700 ${s}px 'RailDigits','Hind Siliguri',sans-serif`;
 const label=(txt,bg,fg,w=256,h=96)=>tex(w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=font(h*.7);g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2,w-8)});
 const plane=(p,w,h,m,x,y,z,ry=0)=>{const o=add(p,new T.PlaneGeometry(w,h),m,x,y,z);o.rotation.y=ry;return o};
 
@@ -178,8 +179,8 @@ for(const s of[-1,1]){
  cabHide.push(box(shell,1.2,.72,.06,0x101820,s*.75,3.82,6.92));
  {const o=box(shell,.05,.5,.04,SIL,s*.6,3.75,6.97);o.rotation.z=s*.5;cabHide.push(o)}
  {const o=box(shell,.03,.42,.03,DARK,s*.92,3.86,6.96);o.rotation.z=s*.35;cabHide.push(o)}
- box(shell,.04,.35,.18,DARK,s*1.58,3.62,6.35);
- box(shell,.16,.04,.04,DARK,s*1.52,3.74,6.35);
+ cabHide.push(box(shell,.03,.32,.14,DARK,s*1.58,3.62,6.35));
+ cabHide.push(box(shell,.14,.03,.03,DARK,s*1.52,3.74,6.35));
  plane(shell,.72,.26,plate,s*.88,4.33,6.93);
  cyl(shell,.09,.06,RED,s*1.36,4.33,6.92,'z');
  cyl(shell,.11,.08,hlM,s*1.15,2,7.73,'z');
@@ -272,7 +273,7 @@ const cabMat=XM.get(cabT)||cabT, hlMat=XM.get(hlM)||hlM, beaconMat=XM.get(beacon
 train.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
 /* ===== ড্রাইভারের ককপিটের ভেতরটা (বাস্তবসম্মত ডিজেল ক্যাব, v0.27) ===== */
 const cabIn=new T.Group(); train.add(cabIn);
-const EYE=[-.55,3.5,5.3], CW=0x6f756b, CL=0x39433d, CF=0x202327, CC=0x525750, CD=0x1e2227, TRIM=0x14171a;
+const EYE=[-.55,3.66,5.42], CW=0x6f756b, CL=0x39433d, CF=0x202327, CC=0x525750, CD=0x1e2227, TRIM=0x14171a;
 const cabWallM=mat(CW,{roughness:.88,metalness:.14}), cabLowM=mat(CL,{roughness:.82,metalness:.18}), cabDashM=mat(CD,{roughness:.72,metalness:.32});
 box(cabIn,2.96,.1,2.66,CF,0,1.98,5.55);
 box(cabIn,2.96,.06,2.66,CC,0,4.42,5.55);
@@ -292,15 +293,15 @@ for(const sd of[-1,1]){box(cabIn,.2,1.3,.08,cabWallM,sd*1.38,3.55,6.84);box(cabI
 const cabWipers=[];
 for(const sd of[-1,1]){const w=new T.Group();w.position.set(sd*.62,2.93,6.78);box(w,.012,.58,.012,TRIM,0,.29,0);box(w,.022,.42,.016,0x0b0d0f,.01,.36,-.004);cabIn.add(w);cabWipers.push(w)}
 /* Realistic angled console + sleek glare visor + side grab rails */
-box(cabIn,1.82,.72,.68,cabDashM,-.58,2.34,6.44);
-const deskTop=box(cabIn,1.84,.08,.76,0x272c32,-.58,2.71,6.42); deskTop.rotation.x=.14;
-box(cabIn,1.08,.032,.18,TRIM,-.55,3.16,6.50);
+box(cabIn,1.82,.72,.68,cabDashM,-.58,2.28,6.44);
+const deskTop=box(cabIn,1.84,.08,.76,0x272c32,-.58,2.65,6.42); deskTop.rotation.x=.14;
+box(cabIn,1.08,.024,.09,TRIM,-.55,3.04,6.50);
 for(const sd of[-1,1]) cyl(cabIn,.018,.78,0x8e969e,sd*1.32,3.45,6.72);
 box(cabIn,.55,.12,.5,0x3f2a1d,-.55,2.42,4.85); box(cabIn,.55,.7,.1,0x3f2a1d,-.55,2.85,4.58); cyl(cabIn,.06,.4,0x1d2024,-.55,2.2,4.85);
 const cabCv=document.createElement('canvas'); cabCv.width=512; cabCv.height=240;
 const cabTx=new T.CanvasTexture(cabCv); cabTx.encoding=T.sRGBEncoding;
-const cabPanel=new T.Mesh(new T.PlaneGeometry(1.06,.5),new T.MeshBasicMaterial({map:cabTx}));
-cabPanel.position.set(-.55,2.97,6.52); cabIn.add(cabPanel); cabPanel.lookAt(new T.Vector3(EYE[0],EYE[1],EYE[2]));
+const cabPanel=new T.Mesh(new T.PlaneGeometry(1.04,.46),new T.MeshBasicMaterial({map:cabTx}));
+cabPanel.position.set(-.55,2.86,6.52); cabIn.add(cabPanel); cabPanel.lookAt(new T.Vector3(EYE[0],EYE[1],EYE[2]));
 /* Realistic grooved metal levers */
 const lvB=new T.Group(), lvT=new T.Group(); lvB.position.set(-1.22,2.73,6.25); lvT.position.set(-.96,2.73,6.25); cabIn.add(lvB,lvT);
 for(const [g,c] of[[lvB,0xc4282e],[lvT,0x181b1f]]){cyl(g,.022,.32,0x9ca3ab,0,.16,0); cyl(g,.038,.14,c,0,.33,0,'x')}
@@ -607,7 +608,8 @@ function zenv(dt){const z=zat(kmAt(d+150)),k=Math.min(1,dt*.35);
  dayLevel=day; nightGlow=Math.max(0,Math.min(1,(.48-day)/.48));
  zc.f.lerp(ztf.set(z[1]),k);zc.g.lerp(ztg.set(z[3]),k);zc.r+=(z[2]-zc.r)*k;
  S.fog.color.copy(zc.f).lerp(zGoldFog,gold*.52).lerp(zNightSky,1-day);
- S.background.copy(S.fog.color); S.fog.far=zc.r*(.76+.24*day); S.fog.near=S.fog.far*.42;
+ if(typeof stormOn!='undefined'&&stormOn)S.fog.color.lerp(zNightSky,.42);
+ S.background.copy(S.fog.color); S.fog.far=zc.r*(.76+.24*day)*(typeof stormOn!='undefined'&&stormOn?.62:1); S.fog.near=S.fog.far*.42;
  if(home.visible){const hk=Math.max(0,Math.min(1,(520-d)/320));if(hk>0){S.fog.far+=(1500-S.fog.far)*hk;S.fog.near=S.fog.far*.42}}
  skyM.color.setRGB(S.fog.color.r/zSkyBase.r,S.fog.color.g/zSkyBase.g,S.fog.color.b/zSkyBase.b);
  if(rs>-.05){sun.position.set(-28*Math.cos(ang)-10,Math.max(10,44*Math.max(.2,rs)),22);sun.color.copy(zSunDay).lerp(zSunGold,gold*.85)}
@@ -1205,27 +1207,53 @@ const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+
    g.restore();
   }
  }
- /* draw every station dot & crisp readable Bangla name (staggered to avoid overlap) */
- let lblIdx=0;
+ /* draw station dots & collision-culled Bangla names (priority: next > stops > pass-through) */
  g.textBaseline='middle';
+ const stnPts=[];
  for(const c of ALL_STN){
   const km=RK[c], [x,y]=toView(km);
-  if(x<-55||x>395||y<-24||y>168)continue;
+  if(x<-30||x>370||y<-16||y>154)continue;
   const isStop=ss.has(c), isNext=codes[n]===c;
   if(isNext){
    const np=(tm*1.4)%1;
-   g.save(); g.strokeStyle=`rgba(124,255,178,${((1-np)*.65).toFixed(2)})`; g.lineWidth=2;
+   g.save(); g.strokeStyle=`rgba(52,211,153,${((1-np)*.7).toFixed(2)})`; g.lineWidth=2;
    g.beginPath(); g.arc(x,y,6+np*10,0,Math.PI*2); g.stroke(); g.restore();
   }
-  dot(g,x,y,isNext?5.6:isStop?4.6:3.2,isNext?'#7cffb2':isStop?'#cdebd9':'#8aa399');
-  const side=(lblIdx++%2===0)?-1:1;
-  g.font=font(isNext?14:isStop?13:11);
+  dot(g,x,y,isNext?5.5:isStop?4.2:2.6,isNext?'#34d399':isStop?'#d1fae5':'#64748b');
+  stnPts.push({c,x,y,isStop,isNext,pri:isNext?3:isStop?2:1});
+ }
+ stnPts.sort((a,b)=>b.pri-a.pri);
+ const placed=[];
+ for(const p of stnPts){
+  if(p.x<28||p.x>312||p.y<14||p.y>132)continue;
+  g.font=font(p.isNext?13:p.isStop?12:10);
+  const w=Math.max(46,(STN[p.c][0].length*6.8)+10);
+  let ly=null;
+  for(const offY of[-14,15,-26,26]){
+   const cy=p.y+offY;
+   if(cy<11||cy>133)continue;
+   const box0=[p.x-w/2,p.x+w/2,cy-8,cy+8];
+   if(!placed.some(b=>!(box0[1]<b[0]||box0[0]>b[1]||box0[3]<b[2]||box0[2]>b[3]))){ly=cy;placed.push(box0);break}
+  }
+  if(ly==null)continue;
   g.textAlign='center';
-  const ly=y+(side>0?14:-13);
-  g.lineWidth=3; g.strokeStyle='rgba(6,12,22,0.92)';
-  g.strokeText(STN[c][0],x,ly);
-  g.fillStyle=isNext?'#7cffb2':isStop?'#eefbf3':'#bdd0c6';
-  g.fillText(STN[c][0],x,ly);
+  g.lineWidth=3; g.strokeStyle='rgba(8,13,22,0.94)';
+  g.strokeText(STN[p.c][0],p.x,ly);
+  g.fillStyle=p.isNext?'#34d399':p.isStop?'#f1f5f9':'#94a3b8';
+  g.fillText(STN[p.c][0],p.x,ly);
+ }
+ /* hazard markers on radar map */
+ if(typeof hazards!='undefined'&&hazards.length){
+  for(const hz of hazards){
+   if(hz.cleared||hz.hit)continue;
+   const [hx,hy]=toView(kmAt(hz.s));
+   if(hx<6||hx>334||hy<6||hy>138)continue;
+   const col=hz.type==='sabotage'?'#ff3b4d':hz.type==='tree'?'#f59e0b':'#fb923c';
+   const p=(tm*1.8)%1;
+   g.save(); g.strokeStyle=col; g.globalAlpha=(1-p)*.7; g.lineWidth=1.8;
+   g.beginPath(); g.arc(hx,hy,4+p*7,0,Math.PI*2); g.stroke(); g.restore();
+   dot(g,hx,hy,3.8,col);
+  }
  }
  /* GTA-style pulsing sonar + directional player train blip at center */
  {const [px,py]=toView(kmNow), [px2,py2]=toView(rev?Math.max(0,kmNow-2):Math.min(RK.ra,kmNow+2)), ang=Math.atan2(py2-py,px2-px);
@@ -1245,25 +1273,257 @@ const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+
  g.fillStyle='#9fb0a8';g.font=font(15);g.textAlign='center';g.textBaseline='alphabetic';g.fillText(gTxt,170,162);
  g.fillStyle='#8a948e';g.font=font(16);g.textAlign='right';g.fillText('ঢাকা',334,162);g.textAlign='left';g.fillText('রাজশাহী',6,162);
 }
+/* ===== Missions, Action Hazards & Sparks ===== */
+let activeMission=null, hp=100, derailed=false, shake=0, dmgFlash=0, ltFlash=0, ltTimer=5, stormOn=false;
+let hazards=[], actTarget=null, bridgeFast=false, bridgeSafeDone=false, missionEnded=false, toastTmr=0, radioTmr=0, freeHazardWarn=false;
+let crTruck, crHazX=0, treeHaz, sabHaz, flareA, flareB, flareLight, sparkGeo, sparkPos, sparkVel, sparkLife, sparkPoints;
+const SPARK_N=90;
+{
+ /* stalled truck on level crossing */
+ crTruck=new T.Group();
+ box(crTruck,4.4,1.2,1.9,0xd97706,0,.9,0);
+ box(crTruck,1.5,1.25,1.8,0x1d4ed8,1.5,1.5,0);
+ box(crTruck,2.6,1.1,1.75,0x92400e,-.9,1.85,0);
+ box(crTruck,.12,.35,1.4,0xcbd5e1,2.22,1.58,0);
+ for(const x of[-1.3,1.3])for(const z of[-.95,.95])cyl(crTruck,.42,.24,DARK,x,.42,z,'z');
+ for(const z of[-.7,.7])add(crTruck,new T.SphereGeometry(.12,6,5),hlM,2.25,.85,z);
+ crTruck.visible=false; cr.add(crTruck);
+
+ /* fallen tree across track */
+ treeHaz=new T.Group();
+ const trLog=add(treeHaz,new T.CylinderGeometry(.38,.52,11,9),barkM,0,.78,0);
+ trLog.rotation.z=Math.PI/2+.08; trLog.rotation.y=.14;
+ for(let k=0;k<5;k++){
+  const br0=add(treeHaz,new T.CylinderGeometry(.08,.18,2.8,6),barkM,(k-2)*1.6,1.25,(k%2?.5:-.5));
+  br0.rotation.set(.4*(k%2?1:-1),k*.7,(k-2)*.35);
+ }
+ for(let k=0;k<7;k++){
+  const lf=add(treeHaz,canopyGeos[k%3],leafMats[k%4],(k-3)*1.15,1.45+(k%2)*.4,(k%3-1)*.85);
+  lf.scale.set(1.1+.25*(k%2),.75+.15*(k%3),1.15);
+ }
+ const tGlow=add(treeHaz,new T.SphereGeometry(.32,8,6),new T.MeshBasicMaterial({color:0xf59e0b}),0,2.35,0);
+ tGlow.userData.isWarn=true;
+ treeHaz.traverse(o=>{if(o.isMesh&&!o.userData.isWarn){o.castShadow=true;o.receiveShadow=true}});
+ treeHaz.visible=false; S.add(treeHaz);
+
+ /* sabotage site: broken/bent rail + warning debris + twin pulsing red flares */
+ sabHaz=new T.Group();
+ box(sabHaz,3.6,.22,2.2,0x3f3730,0,.18,0);
+ for(const s of[-1,1]){
+  const bentR=box(sabHaz,.14,.16,5.2,0x7b4a2d,s*1.05,.38,0);
+  bentR.rotation.y=s*.28; bentR.rotation.z=s*.22;
+  const flBase=cyl(sabHaz,.09,.48,0xdc2626,s*1.15,.36,3.2);
+  flBase.rotation.x=.22;
+ }
+ for(let i=0;i<3;i++)box(sabHaz,2.4,.14,.28,0x857f74,(i-1)*.35,.22,(i-1)*1.4).rotation.y=(i-1)*.35;
+ const fMat=new T.MeshBasicMaterial({color:0xff2838});
+ flareA=add(sabHaz,new T.SphereGeometry(.42,10,8),fMat,-1.15,.72,3.25);
+ flareB=add(sabHaz,new T.SphereGeometry(.42,10,8),fMat,1.15,.72,3.25);
+ const fHaloM=new T.MeshBasicMaterial({color:0xff3040,transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false});
+ flareA.add(new T.Mesh(new T.SphereGeometry(1.3,10,8),fHaloM));
+ flareB.add(new T.Mesh(new T.SphereGeometry(1.3,10,8),fHaloM));
+ flareLight=new T.PointLight(0xff2030,2.8,42,1.3); flareLight.position.set(0,1.4,3.4); sabHaz.add(flareLight);
+ sabHaz.visible=false; S.add(sabHaz);
+
+ /* spark burst particles (impacts, derailment, emergency brake) */
+ sparkPos=new Float32Array(SPARK_N*3);
+ sparkVel=new Float32Array(SPARK_N*3);
+ sparkLife=new Float32Array(SPARK_N);
+ sparkGeo=new T.BufferGeometry();
+ sparkGeo.setAttribute('position',new T.BufferAttribute(sparkPos,3));
+ sparkPoints=new T.Points(sparkGeo,new T.PointsMaterial({color:0xffc145,size:.48,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false}));
+ sparkPoints.visible=false; S.add(sparkPoints);
+}
+function spawnSparks(cnt,x,y,z,spd=9){
+ let left=cnt;
+ for(let i=0;i<SPARK_N&&left>0;i++){
+  if(sparkLife[i]<=0){
+   sparkPos[i*3]=x+(Math.random()-.5)*1.4;
+   sparkPos[i*3+1]=y+Math.random()*.5;
+   sparkPos[i*3+2]=z+(Math.random()-.5)*.9;
+   sparkVel[i*3]=(Math.random()-.5)*spd*1.4;
+   sparkVel[i*3+1]=2.5+Math.random()*spd*.85;
+   sparkVel[i*3+2]=(Math.random()-.5)*spd*1.1;
+   sparkLife[i]=.35+Math.random()*.55;
+   left--;
+  }
+ }
+ sparkPoints.visible=true;
+}
+function updateSparks(dt){
+ let alive=0;
+ const a=sparkGeo.attributes.position.array;
+ for(let i=0;i<SPARK_N;i++){
+  if(sparkLife[i]<=0){a[i*3+1]=-99;continue}
+  sparkLife[i]-=dt;
+  if(sparkLife[i]<=0){a[i*3+1]=-99;continue}
+  alive++;
+  sparkVel[i*3+1]-=18*dt;
+  a[i*3]+=sparkVel[i*3]*dt;
+  a[i*3+1]=Math.max(.08,a[i*3+1]+sparkVel[i*3+1]*dt);
+  a[i*3+2]+=sparkVel[i*3+2]*dt;
+ }
+ sparkPoints.visible=alive>0;
+ if(alive>0)sparkGeo.attributes.position.needsUpdate=true;
+}
+function showToast(txt){
+ const el=$('toast'); if(!el)return;
+ el.textContent=txt; el.hidden=false;
+ clearTimeout(toastTmr); toastTmr=setTimeout(()=>{el.hidden=true},3400);
+}
+function notifyBadges(list){
+ if(!list||!list.length)return;
+ showToast(`🏅 নতুন ব্যাজ: ${list[0].ico} ${list[0].nm}`);
+}
+function showRadio(title,sub,dur=5.5){
+ const el=$('radio'); if(!el)return;
+ $('rd-t').textContent=title; $('rd-s').textContent=sub; el.hidden=false;
+ clearTimeout(radioTmr); radioTmr=setTimeout(()=>{el.hidden=true},dur*1000);
+ radioBeep();
+}
+function buildHazards(){
+ hazards=[];
+ if(activeMission&&activeMission.hazards){
+  for(const h of activeMission.hazards){
+   if(h.leg<1||h.leg>END)continue;
+   const s=GM[h.leg-1]+(GM[h.leg]-GM[h.leg-1])*h.frac;
+   hazards.push({type:h.type,leg:h.leg,s,warned:false,cleared:false,hit:false,x:0});
+  }
+ }
+}
+function syncCareerUI(){
+ if(!window.RailMissions)return;
+ const RM=window.RailMissions, rk=RM.getRank(), nxt=RM.getNextRank();
+ if($('rk-pill'))$('rk-pill').textContent=`${rk.bn} · ${bn(RM.state.xp)} XP`;
+ const doneCnt=RM.MISSIONS.filter(m=>RM.state.completed[m.id]).length;
+ if($('ms-prog'))$('ms-prog').textContent=`${bn(doneCnt)}/${bn(RM.MISSIONS.length)}`;
+ if($('depot-grid')){
+  const locos=[['6602','৬৬০২','ব্রডগেজ · ডিজেল-ইলেকট্রিক','ব্যবহৃত হচ্ছে'],['3005','৩০০৫','ব্লু-ক্রিম এক্সপ্রেস সিরিজ','৩★ হলে আনলক'],['6500','৬৫০০','ইয়ার্ড ও লোকাল সিরিজ','৭★ হলে আনলক']];
+  $('depot-grid').innerHTML=locos.map(([id,num,desc,req])=>{
+   const unl=RM.getLocoUnlocked(id);
+   return `<div class='w-loco ${id==='6602'?'act':unl?'':'lk'}'><b>${num}</b><span>${desc}</span><em>${id==='6602'?'ব্যবহৃত হচ্ছে':unl?'আনলক হয়েছে':req}</em></div>`;
+  }).join('');
+ }
+}
+function renderMissionsModal(){
+ if(!window.RailMissions||!$('mm-grid'))return;
+ const RM=window.RailMissions, stars=RM.getTotalStars();
+ $('mm-sub').textContent=`মোট অর্জিত স্টার: ${bn(stars)}★ · স্টার বাড়িয়ে নতুন মিশন ও লোকোমোটিভ আনলক করুন`;
+ $('mm-grid').innerHTML=RM.MISSIONS.map(m=>{
+  const unl=RM.isUnlocked(m), rec=RM.state.completed[m.id], st=rec?rec.stars:0;
+  const stTxt=rec?('★'.repeat(st)+'☆'.repeat(3-st)):'☆☆☆';
+  return `<div class='mm-card${unl?'':' lk'}${rec?' done':''}'>
+   <div class='mm-top'><span class='mm-no'>মিশন ${m.no}${m.rev?' · ফিরতি':''}</span><span class='mm-diff ${m.diffKey}'>${m.diff}</span></div>
+   <b>${m.title}</b>
+   <p>${m.desc}</p>
+   <div class='mm-meta'><span class='mm-stars'>${stTxt}</span><span class='mm-xp'>+${bn(m.xp)} XP</span></div>
+   <button class='mm-play' type='button' data-mid='${m.id}' ${unl?'':'disabled'}>${unl?(rec?'আবার খেলুন':'মিশন শুরু করুন'):`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>${bn(m.reqStars)}★ প্রয়োজন`}</button>
+  </div>`;
+ }).join('');
+ $('mm-grid').querySelectorAll('[data-mid]').forEach(b=>{
+  b.onclick=()=>{const m=RM.MISSIONS.find(x=>x.id===b.dataset.mid); if(m)startMission(m)};
+ });
+}
+function renderCareerModal(){
+ if(!window.RailMissions||!$('mc-head'))return;
+ const RM=window.RailMissions, rk=RM.getRank(), nxt=RM.getNextRank(), st=RM.state.stats;
+ const curBase=rk.minXp, span=nxt?(nxt.minXp-curBase):1, pct=nxt?Math.min(100,Math.round((RM.state.xp-curBase)/span*100)):100;
+ $('mc-head').innerHTML=`<div class='mc-rank'><b>লেভেল ${bn(rk.lvl)} · ${rk.bn}</b><small>মোট স্টার: ${bn(RM.getTotalStars())}★ · সেরা স্কোর: ${bn(window.RailSettings?window.RailSettings.data.bestScore:0)}</small></div>
+  <div class='mc-xpbox'><span><em>XP</em><b>${bn(RM.state.xp)}${nxt?' / '+bn(nxt.minXp):' (সর্বোচ্চ)'}</b></span><div class='mc-bar'><i style='width:${pct}%'></i></div></div>`;
+ $('mc-stats').innerHTML=[
+  ['স্টেশন স্টপ',st.stops||0],
+  ['হর্নে বিপদ মুক্ত',st.hornsSaved||0],
+  ['নাশকতা প্রতিরোধ',st.sabotagesStopped||0],
+  ['পড়া গাছ সরানো',st.treesCleared||0]
+ ].map(([l,val])=>`<div class='mc-stat'><small>${l}</small><b>${bn(val)}</b></div>`).join('');
+ $('mc-badges').innerHTML=RM.BADGES.map(b=>{
+  const has=RM.state.badges.includes(b.id);
+  return `<div class='mc-badge ${has?'on':'off'}'><i>${b.ico}</i><div><b>${b.nm}</b><small>${b.desc}</small></div></div>`;
+ }).join('');
+}
+function updateMissionHUD(){
+ if(!$('mis-hud'))return;
+ const md=$('mh-mode');
+ md.textContent=activeMission?`মিশন ${activeMission.no}`:'ফ্রি ড্রাইভ';
+ md.classList.toggle('mis',!!activeMission);
+ const h=Math.max(0,Math.round(hp));
+ $('hp-fill').style.width=h+'%';
+ $('hp-fill').style.background=h>60?'#2ed573':h>30?'#f6b93b':'#ff4757';
+ $('hp-txt').textContent=bn(h)+'%';
+ const ob=$('mh-obj');
+ if(activeMission){
+  ob.hidden=false;
+  const target=names[Math.min(activeMission.targetStop,END)];
+  const leftHaz=hazards.filter(x=>!x.cleared&&!x.hit&&x.s>d-20).length;
+  const lim=activeMission.timeLimitMin?Math.max(0,Math.ceil(activeMission.timeLimitMin-el/60)):null;
+  ob.textContent=`লক্ষ্য: ${target}${leftHaz?' · বাধা '+bn(leftHaz)+'টি':''}${lim!=null?' · বাকি '+bn(lim)+' মি':''}`;
+ }else{
+  ob.hidden=true;
+ }
+}
+function openResultModal(win,reason,stars=0,xpGain=0,badges=[],rankRes=null){
+ missionEnded=true; wait=Infinity; K.go=K.br=0;
+ const head=$('mr-head');
+ head.classList.toggle('fail',!win);
+ $('mr-ico').innerHTML=win
+  ? `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z'/></svg>`
+  : `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>`;
+ $('mr-t').textContent=win?(activeMission?'মিশন সম্পন্ন!':'যাত্রা সম্পন্ন!'):'মিশন ব্যর্থ!';
+ $('mr-sub').textContent=reason+(rankRes&&rankRes.leveledUp?` · 🎉 পদোন্নতি: ${rankRes.rank.bn}!`:'');
+ $('mr-stars').textContent=win?('★'.repeat(stars)+'☆'.repeat(3-stars)):'✖';
+ $('mr-stats').innerHTML=[
+  ['স্কোর',bn(score)],
+  ['অবস্থা',bn(Math.max(0,Math.round(hp)))+'%'],
+  ['অর্জিত XP','+'+bn(xpGain)]
+ ].map(([l,val])=>`<div class='mc-stat'><small>${l}</small><b>${val}</b></div>`).join('');
+ $('mr-badges').innerHTML=(badges||[]).map(b=>`<span>${b.ico} ${b.nm}</span>`).join('');
+ const acts=$('mr-acts'); acts.innerHTML='';
+ const addBtn=(cls,txt,fn)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.textContent=txt;b.onclick=fn;acts.appendChild(b)};
+ if(win&&activeMission&&window.RailMissions){
+  const list=window.RailMissions.MISSIONS, idx=list.findIndex(x=>x.id===activeMission.id), nxt=list[idx+1];
+  if(nxt&&window.RailMissions.isUnlocked(nxt))addBtn('p-pri','পরের মিশন →',()=>startMission(nxt));
+ }
+ addBtn(win?'':'p-pri',activeMission?'আবার খেলুন':'নতুন করে শুরু করুন',()=>{closeModals();resetGame(true)});
+ addBtn('',activeMission?'মিশন তালিকা':'মিশন মোড দেখুন',()=>{resetGame(false);renderMissionsModal();openModal('m-missions')});
+ addBtn('','মূল মেনুতে ফিরুন',()=>resetGame(false));
+ syncCareerUI();
+ openModal('m-result');
+}
 function next(){
  const gap=gapOf(n);
  mark=GM[n]; done=false;
  
  sign.material=signTex(n);zdress(codes[n]);
- crAt=n!=JAMUNA&&gap>800?GM[n-1]+gap*(.42+Math.random()*.16):-1;
- if(crAt>0&&passList.some(p=>Math.abs(crAt-p.s)<150))crAt=-1;
- cowAt=n==JAMUNA?(gap>2000?bs+1400:-1):Math.random()<.75?d+FRONT+150+Math.random()*150:-1;
+ const legCross=hazards.find(h=>h.type==='cross'&&h.leg===n);
+ if(legCross){
+  crAt=legCross.s;
+ }else{
+  crAt=n!=JAMUNA&&gap>800?GM[n-1]+gap*(.42+Math.random()*.16):-1;
+  if(crAt>0&&passList.some(p=>Math.abs(crAt-p.s)<150))crAt=-1;
+ }
+ const legBlocked=hazards.some(h=>h.leg===n);
+ cowAt=legBlocked?-1:n==JAMUNA?(gap>2000?bs+1400:-1):Math.random()<.75?d+FRONT+150+Math.random()*150:-1;
  cowX=0; scared=warned=false;
 }
-apply=()=>{({names,en,times,run,END,JAMUNA}=route(pick)); n=1; bs=1e9; lay(); next(); paintSide(TRAINS[pick].nm)(side.map.image.getContext('2d')); side.map.needsUpdate=true};
+apply=()=>{({names,en,times,run,END,JAMUNA}=route(pick)); n=1; bs=1e9; lay(); buildHazards(); next(); paintSide(TRAINS[pick].nm)(side.map.image.getContext('2d')); side.map.needsUpdate=true};
 apply();
 
-const K={};
+const K={thrHold:0,brkHold:0};
 for(const [id,k] of [['g','go'],['b','br']]){
  const e=$(id);
- e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);K[k]=1;e.classList.add('on')};
+ e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);K[k]=1;if(k==='go'){K.brkHold=0;if($('brk-sl'))$('brk-sl').value=0}if(k==='br'){K.thrHold=0;if($('thr-sl'))$('thr-sl').value=0}e.classList.add('on')};
  e.onpointerup=e.onpointercancel=()=>{K[k]=0;e.classList.remove('on')};
 }
+if($('thr-sl'))$('thr-sl').oninput=e=>{
+ const nch=+e.target.value;
+ K.thrHold=nch/8;
+ if(nch>0){K.brkHold=0;if($('brk-sl'))$('brk-sl').value=0}
+};
+if($('brk-sl'))$('brk-sl').oninput=e=>{
+ const pct=+e.target.value;
+ K.brkHold=pct/100;
+ if(pct>0){K.thrHold=0;if($('thr-sl'))$('thr-sl').value=0}
+};
 let ac,SND,tot=1,sk='',joint=0,mute=false,lastHorn=-10,lastBell=-10,wasBr=false,hornIdx=0;
 const osc=(type,f,to)=>{const o=ac.createOscillator();if(typeof type=='string')o.type=type;else o.setPeriodicWave(type);o.frequency.value=f;o.connect(to);o.start();return o};
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
@@ -1486,6 +1746,30 @@ function tone(type,f,at,len,vol,to){
  o.start(at); o.stop(at+len);
 }
 function chime(){if(!SND)return; const t=ac.currentTime; tone('sine',880,t,.5,.2,SND.comp); tone('sine',1175,t+.25,.8,.2,SND.comp)}
+function radioBeep(){
+ if(!SND)return; const t=ac.currentTime;
+ tone('square',1120,t,.09,.07,SND.comp); tone('square',1480,t+.12,.11,.07,SND.comp);
+ tone('square',1120,t+.27,.09,.06,SND.comp);
+}
+function crashSnd(heavy){
+ if(!SND)return; const t=ac.currentTime;
+ const src=ac.createBufferSource(), g=gain(0,SND.comp);
+ src.buffer=SND.nb; src.connect(filt('lowpass',heavy?1600:950,g,.8));
+ g.gain.setValueAtTime(heavy?.65:.42,t); g.gain.exponentialRampToValueAtTime(.001,t+(heavy?1.05:.55));
+ src.start(t,0,heavy?1.1:.6);
+ const o=ac.createOscillator(), og=gain(0,SND.comp);
+ o.type='sawtooth'; o.frequency.setValueAtTime(heavy?125:95,t); o.frequency.exponentialRampToValueAtTime(28,t+.45);
+ o.connect(og); og.gain.setValueAtTime(heavy?.42:.26,t); og.gain.exponentialRampToValueAtTime(.001,t+.5);
+ o.start(t); o.stop(t+.52);
+ airRelease(.22);
+}
+function thunderSnd(){
+ if(!SND)return; const t=ac.currentTime;
+ const src=ac.createBufferSource(), g=gain(0,SND.comp);
+ src.buffer=SND.pnb; src.connect(filt('lowpass',240,g,.9));
+ g.gain.setValueAtTime(.001,t); g.gain.linearRampToValueAtTime(.35,t+.18); g.gain.exponentialRampToValueAtTime(.001,t+2.1);
+ src.start(t,0,2.2);
+}
 function horn(){
  audio(); const t=ac.currentTime;
  if(t-lastHorn<.32)return; lastHorn=t;
@@ -1508,19 +1792,37 @@ function horn(){
   ag.gain.setValueAtTime(.08,t); ag.gain.exponentialRampToValueAtTime(.001,t+.18);
   air.start(t,Math.random()*.4,.2);
  }
- if(cowAt>0&&cowAt-d-FRONT<180&&!scared){scared=true; setTimeout(moo,180)}
+ if(cowAt>0&&cowAt-d-FRONT<180&&!scared){
+  scared=true; setTimeout(moo,180);
+  if(window.RailMissions){window.RailMissions.grantXp(10); notifyBadges(window.RailMissions.incStat('hornsSaved',1)); syncCareerUI()}
+ }
+ for(const hz of hazards){
+  if(hz.type==='cross'&&!hz.cleared&&!hz.hit){
+   const dist=hz.s-d-FRONT;
+   if(dist>0&&dist<210){
+    hz.cleared=true; score+=35;
+    if(window.RailMissions){window.RailMissions.grantXp(25); notifyBadges(window.RailMissions.incStat('hornsSaved',1)); syncCareerUI()}
+    say('হর্নে ট্রাক সরে গেছে! +৩৫ · +২৫ XP');
+   }
+  }
+ }
 }
 const SND_ON=`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14'/></svg>`;
 const SND_OFF=`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='m22 9-6 6M16 9l6 6'/></svg>`;
-const setMute=v=>{mute=v; audio(); SND.out.gain.value=mute?0:1; $('mu').textContent=mute?'🔇':'🔊'; if($('mu-w'))$('mu-w').innerHTML=mute?SND_OFF:SND_ON};
+const setMute=v=>{mute=v; audio(); SND.out.gain.value=mute?0:1; $('mu').innerHTML=mute?SND_OFF:SND_ON; if($('mu-w'))$('mu-w').innerHTML=mute?SND_OFF:SND_ON};
 $('mu').onclick=()=>setMute(!mute);
 if($('mu-w'))$('mu-w').onclick=()=>setMute(!mute);
 document.onvisibilitychange=()=>{if(ac) (document.hidden||paused)?ac.suspend():ac.resume()};
 function signal(){
  const left=mark-d-FRONT, cd=cowAt-d-FRONT;
  let c='g',h='লাইন ক্লিয়ার',m='সবুজ সিগন্যাল, চলতে থাকুন';
- if(wait==Infinity){c='r';h='যাত্রা শেষ';m=(rev?'কমলাপুর':'রাজশাহী')+' পৌঁছে গেছেন'}
+ const nearHaz=hazards.find(hz=>!hz.cleared&&!hz.hit&&hz.s-d-FRONT>-10&&hz.s-d-FRONT<240);
+ if(derailed){c='r';h='লাইনচ্যুতি!';m='জরুরি উদ্ধার প্রয়োজন'}
+ else if(wait==Infinity){c='r';h='যাত্রা শেষ';m=(rev?'কমলাপুর':'রাজশাহী')+' পৌঁছে গেছেন'}
  else if(wait>0){c='r';h='থামুন, ছাড়া যাবে না';m='সিগন্যাল লাল · আর '+bn(Math.ceil(wait))+' সেকেন্ড'}
+ else if(nearHaz&&nearHaz.type==='sabotage'){c='r';h='নাশকতা অ্যালার্ট!';m='লাল ফ্লেয়ার — জরুরি ব্রেক করুন'}
+ else if(nearHaz&&nearHaz.type==='tree'){c='y';h='লাইনে গাছ!';m='থেমে E চেপে সরান'}
+ else if(nearHaz&&nearHaz.type==='cross'){c='y';h='রেলগেট বিপদ!';m='হর্ন দিন বা ব্রেক করুন'}
  else if(v<.1){h='ট্রেন ছাড়ুন!';m='সিগন্যাল সবুজ, “গতি” চেপে ধরুন'}
  else if(cowAt>0&&!scared&&cd>0&&cd<180){c='y';h='সাবধান!';m='লাইনে গরু, হর্ন দিন'}
  else if(!done&&left>0&&left<v*v/4+80){c='y';h='গতি কমান';m='সামনে '+names[n]}
@@ -1532,16 +1834,57 @@ function signal(){
 const VO=[5,0,1,2,3], turn=()=>{if(walk)return; view=VO[(VO.indexOf(view)+1)%VO.length]};
 let playing=false, paused=false, orb=0, off=0, menuTmr=0;
 const openModal=id=>{$(id).hidden=false};
-const closeModals=()=>{['m-how','m-depot'].forEach(id=>{if($(id))$(id).hidden=true})};
-const anyModal=()=>['m-how','m-depot'].some(id=>$(id)&&!$(id).hidden);
+const closeModals=()=>{['m-how','m-depot','m-missions','m-career','m-result'].forEach(id=>{if($(id))$(id).hidden=true})};
+const anyModal=()=>['m-how','m-depot','m-missions','m-career','m-result'].some(id=>$(id)&&!$(id).hidden);
+function startMission(m){
+ activeMission=m; pick=m.trainIdx; rev=!!m.rev; stormOn=!!m.storm;
+ showTrain(); audio(); resetGame(true);
+ showRadio('কন্ট্রোল রুম মিশন ব্রিফ',`মিশন ${m.no}: ${m.title} — সতর্ক থাকুন!`,6.5);
+}
+function tryAction(){
+ if(!playing||paused||derailed||missionEnded||!actTarget)return;
+ if(v>.45){say('কাজ করতে আগে ট্রেন পুরোপুরি থামান!');return}
+ const hz=actTarget; hz.cleared=true; actTarget=null;
+ if($('act-btn'))$('act-btn').hidden=true;
+ chime();
+ if(hz.type==='tree'){
+  score+=40;
+  if(window.RailMissions){window.RailMissions.grantXp(25); notifyBadges(window.RailMissions.incStat('treesCleared',1)); syncCareerUI()}
+  say('পড়া গাছ সরানো হয়েছে! +৪০ · +২৫ XP — লাইন ক্লিয়ার');
+ }else if(hz.type==='sabotage'){
+  score+=60;
+  if(window.RailMissions){window.RailMissions.grantXp(40); notifyBadges(window.RailMissions.incStat('sabotagesStopped',1)); syncCareerUI()}
+  say('কন্ট্রোল রুমে রিপোর্ট ও অস্থায়ী মেরামত সম্পন্ন! +৬০ · +৪০ XP');
+ }
+}
+function applyDamage(amt,reason,forceDerail=false){
+ hp=Math.max(0,hp-amt); dmgFlash=.95; shake=Math.min(1.4,shake+.42+amt*.012);
+ crashSnd(amt>=35||forceDerail);
+ spawnSparks(amt>=35?55:32,0,1.2,7.8,12);
+ if(window.RailMissions)window.RailMissions.incStat('crashes',1);
+ updateMissionHUD();
+ if(hp<=0||forceDerail){
+  derailed=true; v=0; K.go=K.br=0;
+  if(window.RailPhysics)window.RailPhysics.reset();
+  train.rotation.set(0,.08,.19); train.position.y=-.18;
+  if(view===5)view=0;
+  say('💥 লাইনচ্যুতি! '+reason);
+  openResultModal(false,reason,0,0,[],null);
+ }else{
+  v=0; wait=tot=3;
+  say(`⚠️ ${reason} (−${bn(Math.round(amt))}% অবস্থা)`);
+ }
+}
 function setPause(p){
  if(!playing)return;
  paused=!!p;
- K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
+ K.go=K.br=0; K.thrHold=0; K.brkHold=0;
+ if($('thr-sl'))$('thr-sl').value=0; if($('brk-sl'))$('brk-sl').value=0;
+ $('g').classList.remove('on'); $('b').classList.remove('on');
  $('m-pause').hidden=!paused;
  if(paused){
   const idx=Math.min(n+(done?1:0),END);
-  $('mp-sub').textContent=`${TRAINS[pick].nm} এক্সপ্রেস (${TRAINS[pick].no}) · ${rev?'রাজশাহী → কমলাপুর':'কমলাপুর → রাজশাহী'}`;
+  $('mp-sub').textContent=activeMission?`মিশন ${activeMission.no}: ${activeMission.title}`:`${TRAINS[pick].nm} এক্সপ্রেস (${TRAINS[pick].no}) · ${rev?'রাজশাহী → কমলাপুর':'কমলাপুর → রাজশাহী'}`;
   $('mp-st').textContent=names[idx];
   $('mp-sp').textContent=bn(Math.round(v*3.6))+' কিমি';
   $('mp-sc').textContent=bn(score);
@@ -1552,34 +1895,55 @@ function resetGame(keepPlaying){
  clearTimeout(menuTmr);
  paused=false; $('m-pause').hidden=true; closeModals();
  if(xr)xray();
- K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
- d=0; v=0; score=0; n=1; el=0; done=false; sk=''; joint=0; wasBr=false; view=5; if(!keepPlaying)rev=false; if(walk)walkOff(true);
- rainAmt=0; rain.visible=false;
+ K.go=K.br=0; K.thrHold=0; K.brkHold=0;
+ if($('thr-sl'))$('thr-sl').value=0; if($('brk-sl'))$('brk-sl').value=0;
+ $('g').classList.remove('on'); $('b').classList.remove('on');
+ d=0; v=0; score=0; n=1; el=0; done=false; sk=''; joint=0; wasBr=false; view=5;
+ hp=100; derailed=false; shake=0; dmgFlash=0; ltFlash=0; ltTimer=4; actTarget=null;
+ bridgeFast=false; bridgeSafeDone=false; missionEnded=false; crHazX=0; freeHazardWarn=false;
+ train.rotation.set(0,0,0); train.position.set(0,0,0);
+ if($('act-btn'))$('act-btn').hidden=true;
+ if($('radio'))$('radio').hidden=true;
+ if($('dmg-flash'))$('dmg-flash').style.opacity=0;
+ if($('lt-flash'))$('lt-flash').style.opacity=0;
+ if(!keepPlaying){activeMission=null; rev=false; stormOn=false}
+ else stormOn=!!(activeMission&&activeMission.storm);
+ if(window.RailPhysics)window.RailPhysics.reset();
+ if(walk)walkOff(true);
+ rainAmt=stormOn?.9:0; rain.visible=stormOn;
  apply();
  [x0,z0,a0]=sample(0); track(); map(); ld=0;
+ updateMissionHUD(); syncCareerUI();
  if(keepPlaying){
   playing=true; wait=tot=5;
   document.body.classList.add('play'); $('menu').classList.add('out');
   cam.position.set(...views[5][0]); look.set(...views[5][1]);
   off=0; if(cam.view&&cam.view.enabled)cam.clearViewOffset();
-  say(TRAINS[pick].nm+' এক্সপ্রেস: নতুন করে শুরু — সবুজ বাতির অপেক্ষা করুন');
+  say(activeMission?`মিশন ${activeMission.no}: ${activeMission.title} — সবুজ বাতির অপেক্ষা করুন`:TRAINS[pick].nm+' এক্সপ্রেস: নতুন করে শুরু — সবুজ বাতির অপেক্ষা করুন');
   if(ac&&!document.hidden)ac.resume();
  }else{
   playing=false; wait=0; tot=1; orb=0;
   document.body.classList.remove('play'); $('menu').classList.remove('out');
   showTrain();
-  look.set(1.1,2.9,2.2); cam.position.set(-8.6,3.75,19.6);
+  look.set(.6,2.95,3.2); cam.position.set(-10.4,4.05,16.8);
   off=innerWidth/innerHeight>=1.1?.18:0;
   if(off>.002)cam.setViewOffset(innerWidth,innerHeight,-innerWidth*off,0,innerWidth,innerHeight);
   else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
   if(ac&&!document.hidden)ac.resume();
  }
 }
-$('go').disabled=false; $('gt').textContent='যাত্রা শুরু করুন';
-$('go').onclick=()=>{if(playing)return;clearTimeout(menuTmr);closeModals();paused=false;$('m-pause').hidden=true;playing=true;$('menu').classList.add('out');menuTmr=setTimeout(()=>document.body.classList.add('play'),520);audio();if(ac&&!document.hidden)ac.resume();wait=tot=5;say(TRAINS[pick].nm+' এক্সপ্রেস: সবুজ বাতির অপেক্ষা করুন')};
+$('go').disabled=false; $('gt').textContent='ফ্রি ড্রাইভ';
+$('go').onclick=()=>{if(playing)return;activeMission=null;stormOn=false;audio();resetGame(true)};
+if($('go-mission'))$('go-mission').onclick=()=>{renderMissionsModal();openModal('m-missions')};
+if($('nav-missions'))$('nav-missions').onclick=()=>{renderMissionsModal();openModal('m-missions')};
+if($('bt-career'))$('bt-career').onclick=()=>{renderCareerModal();openModal('m-career')};
+if($('bt-rank-top'))$('bt-rank-top').onclick=()=>{renderCareerModal();openModal('m-career')};
+if($('act-btn'))$('act-btn').onclick=()=>tryAction();
 $('hp').onclick=()=>openModal('m-how');
-if($('bt-depot'))$('bt-depot').onclick=()=>openModal('m-depot');
-if($('bt-about'))$('bt-about').onclick=()=>openModal('m-depot');
+if($('hud-tog'))$('hud-tog').onclick=()=>{const m=document.body.classList.toggle('hud-min');$('hud-tog').classList.toggle('on',m)};
+if($('bt-depot'))$('bt-depot').onclick=()=>{syncCareerUI();openModal('m-depot')};
+if($('bt-about'))$('bt-about').onclick=()=>{syncCareerUI();openModal('m-depot')};
+syncCareerUI();
 $('pz').onclick=()=>setPause(!paused);
 $('rs').onclick=()=>{audio();resetGame(true)};
 $('mp-x').onclick=()=>setPause(false);
@@ -1607,9 +1971,11 @@ onkeydown=e=>{
   if(['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){pick=+e.code[5]-1;showTrain();apply();return}
   return;
  }
- if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){setPause(!paused);return}
+ if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){if(missionEnded||derailed)return;setPause(!paused);return}
  if(paused){if(e.code==='KeyR'&&!e.repeat)resetGame(true);return}
+ if(missionEnded||derailed)return;
  if(e.code==='KeyF'&&!e.repeat){toggleWalk();return}
+ if(e.code==='KeyE'&&!e.repeat){tryAction();return}
  if(walk){
   WK.run=e.shiftKey?1:0;
   if(WKM[e.code]){WK[WKM[e.code]]=1;e.preventDefault()}
@@ -1617,7 +1983,7 @@ onkeydown=e=>{
   if(e.code==='KeyH'&&!e.repeat)horn();
   return;
  }
- if(keys[e.code]){K[keys[e.code]]=1;e.preventDefault()}
+ if(keys[e.code]){const k=keys[e.code];K[k]=1;if(k==='go'){K.brkHold=0;if($('brk-sl'))$('brk-sl').value=0}if(k==='br'){K.thrHold=0;if($('thr-sl'))$('thr-sl').value=0}e.preventDefault()}
  if(e.code=='KeyH'&&!e.repeat) horn();
  if(e.code=='KeyC'&&!e.repeat) turn();
  if(e.code=='KeyX'&&!e.repeat) xray();
@@ -1625,9 +1991,9 @@ onkeydown=e=>{
 onkeyup=e=>{if(keys[e.code]) K[keys[e.code]]=0; if(WKM[e.code])WK[WKM[e.code]]=0; WK.run=e.shiftKey?1:0};
 onblur=()=>{K.go=K.br=0; for(const k in WK)WK[k]=0; drag=false};
 
-const views=[[[-6.5,4.7,24],[-.5,3.1,9]],[[-5,10,-18],[0,2,25]],[[-12,3.5,8],[0,2.2,-1]],[[-55,50,60],[0,0,-85]],[[-13,8,1],[0,2.2,-1.5]],[[-.55,3.5,5.3],[-.55,3.35,30]]];
-const P=new T.Vector3(), Q=new T.Vector3(), look=new T.Vector3(1.1,2.9,2.2);
-cam.position.set(-8.6,3.75,19.6);
+const views=[[[-6.5,4.7,24],[-.5,3.1,9]],[[-5,10,-18],[0,2,25]],[[-12,3.5,8],[0,2.2,-1]],[[-55,50,60],[0,0,-85]],[[-13,8,1],[0,2.2,-1.5]],[[-.55,3.66,5.42],[-.55,3.42,30]]];
+const P=new T.Vector3(), Q=new T.Vector3(), look=new T.Vector3(.6,2.95,3.2);
+cam.position.set(-10.4,4.05,16.8);
 if(innerWidth/innerHeight>=1.1){off=.18;cam.setViewOffset(innerWidth,innerHeight,-innerWidth*off,0,innerWidth,innerHeight)}
 const PP=window.RailGraphics?window.RailGraphics.initPostProcessing(R,S,cam,{strength:.14,radius:.35,threshold:.92}):{enabled:false,bloom:null,resize:()=>{},render:()=>R.render(S,cam)};
 if(window.RailSettings){const qBtn=$('ql');const p=window.RailSettings.applyQuality(R,PP,typeof sun!='undefined'?sun:null);if(qBtn){qBtn.textContent=p.label;qBtn.onclick=()=>{const np=window.RailSettings.cycleQuality(R,PP,typeof sun!='undefined'?sun:null);qBtn.textContent=np.label;say('গ্রাফিক্স গুণমান: '+np.label);};}}
@@ -1683,7 +2049,9 @@ function walkOn(){
  const lz=Math.max(pl[2]+2,Math.min(pl[3]-2,WV.z));
  const lx=c==='home'?(pl[0]+1.1):(s>0?(pl[0]+1.1):(pl[1]-1.1));
  WV.set(lx,0,lz); wg.localToWorld(WV); wx=WV.x; wz=WV.z; wy=.9+1.65;
- lkY=s*Math.PI/2; lkP=-.05; walk=true; K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
+ lkY=s*Math.PI/2; lkP=-.05; walk=true; K.go=K.br=0; K.thrHold=0; K.brkHold=0;
+ if($('thr-sl'))$('thr-sl').value=0; if($('brk-sl'))$('brk-sl').value=0;
+ $('g').classList.remove('on'); $('b').classList.remove('on');
  document.body.classList.add('walk');
  say('নেমেছেন — W A S D দিয়ে হাঁটুন, মাউস টেনে ঘুরে দেখুন, Shift চেপে দৌড়, F দিয়ে ট্রেনে ফিরুন');
 }
@@ -1697,11 +2065,17 @@ function walkOff(force){
 function toggleWalk(){if(paused||!playing)return; if(walk)walkOff(); else walkOn()}
 const wkB=$('wk');
 wkB.onclick=()=>{toggleWalk(); wkB.blur()};
+const WALK_ICO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5 4 2 2 3M14 22l-1-6"/></svg>`;
+const BOARD_ICO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 17l-2 4M16 17l2 4M8 20h8"/></svg>`;
 function wkUpdate(){
  let t,dis=false,on=false;
- if(walk){t='🚂 উঠুন (F)'; on=Math.abs(wx)<6.5&&wz>-2&&wz<14}
- else{t='🚶 নামুন (F)'; dis=!(walkCtx()&&v<.05)}
- if(t!==wkTxt){wkTxt=t; wkB.textContent=t}
+ if(walk){t='board'; on=Math.abs(wx)<6.5&&wz>-2&&wz<14}
+ else{t='walk'; dis=!(walkCtx()&&v<.05)}
+ if(t!==wkTxt){
+  wkTxt=t;
+  wkB.innerHTML=t==='board'?BOARD_ICO:WALK_ICO;
+  wkB.title=t==='board'?'ককপিটে উঠুন (F)':'স্টেশনে নামুন (F)';
+ }
  wkB.disabled=dis; wkB.classList.toggle('on',on);
 }
 function walkStep(dt){
@@ -1748,6 +2122,7 @@ const endBuf=new T.Group();
 S.add(endBuf);
 const startBuf=endBuf.clone(); startBuf.rotation.y=Math.PI; S.add(startBuf);
 const turnAround=()=>{
+ if(activeMission){say('মিশন চলাকালীন ইঞ্জিন ঘোরানো যাবে না');return}
  if(v>.08){say('ইঞ্জিন ঘোরাতে আগে ট্রেন থামান');return}
  if(walk&&typeof walkOff=='function')walkOff(true);
  rev=!rev; d=0; v=0; ld=null; if(window.RailPhysics)window.RailPhysics.reset();
@@ -1760,11 +2135,23 @@ function loop(now){
  const rawDt=Math.max(0,Math.min((now-last)/1000,.05)); last=now;
  if(paused){PP.render();requestAnimationFrame(loop);return}
  const dt=rawDt;
- if(walk){K.go=K.br=0}
- const onBr=typeof brS!='undefined'&&d>brS-40&&d<brS+820, nearSt=(mark-d)<380&&(mark-d)>-30;
- v=window.RailPhysics?window.RailPhysics.step(v,dt,{go:K.go,br:K.br,blocked:wait>0},{onBridge:onBr,nearStation:nearSt}):Math.max(0,Math.min(33,v+(K.br?-4:K.go?1.8:-.05)*dt));
- if(!playing)v=0; if(wait>0){v=0;wait-=dt;if(wait<=0)chime()}
- if(playing&&!walk&&wait<Infinity)el+=dt; if(bs-d>=350&&bs-d-v*dt<350) say('সামনে যমুনা রেল সেতু!');
+ if(walk||derailed||missionEnded){K.go=K.br=0}
+ const onBr=br.visible&&d>bs-40&&d<bs+820, nearSt=(mark-d)<380&&(mark-d)>-30;
+ const brkMult=activeMission?(activeMission.brakeMult||1):1;
+ const brLim=activeMission?(activeMission.bridgeLimit||22):22;
+ v=window.RailPhysics?window.RailPhysics.step(v,dt,{go:K.go,br:K.br,thrHold:K.thrHold,brkHold:K.brkHold,blocked:wait>0||derailed||missionEnded},{onBridge:onBr,nearStation:nearSt,brakeMult:brkMult,bridgeLimit:brLim}):Math.max(0,Math.min(33,v+(K.br?-4*brkMult:K.go?1.8:-.05)*dt));
+ if(!playing||derailed||missionEnded)v=0; if(wait>0&&wait<Infinity){v=0;wait-=dt;if(wait<=0)chime()}
+ if(playing&&!walk&&wait<Infinity&&!derailed&&!missionEnded)el+=dt;
+ if(bs-d>=350&&bs-d-v*dt<350) say('সামনে যমুনা রেল সেতু! গতি কমান');
+ if(playing&&onBr&&v>brLim+1.5){bridgeFast=true}
+ if(playing&&!bridgeSafeDone&&br.visible&&d>bs+820){
+  bridgeSafeDone=true;
+  if(!bridgeFast&&window.RailMissions){notifyBadges(window.RailMissions.incStat('bridgesSafe',1)); syncCareerUI()}
+ }
+ if(playing&&K.br&&v>8&&Math.random()<.28)spawnSparks(2,0,.35,-1.5+Math.random()*6,4.5);
+ if(playing&&activeMission&&!missionEnded&&!derailed&&activeMission.timeLimitMin&&el>activeMission.timeLimitMin*60){
+  openResultModal(false,'সময়সীমা শেষ হয়ে গেছে!',0,0,[],null);
+ }
  d+=v*dt;
  const endLimit=GM[END]-FRONT+10;
  if(d<0){d=0;v=0;}
@@ -1772,7 +2159,7 @@ function loop(now){
  const moved=(d!==ld);
  [x0,z0,a0]=sample(d); if(moved){track();map(now);ld=d;_mapLast=now}else if(now-_mapLast>55){map(now);_mapLast=now}
  const left=mark-d-FRONT;
- if(!done){
+ if(!done&&!derailed&&!missionEnded){
   if(v==0&&Math.abs(left)<=15){
    const absL=Math.abs(left);
    const p=Math.round(100-absL*4);
@@ -1781,18 +2168,83 @@ function loop(now){
    const stars=absL<=3.5?'★★★':absL<=8.5?'★★☆':'★☆☆';
    score+=gained; done=true; wait=tot=3;
    const isBest=window.RailSettings?window.RailSettings.recordScore(score):false;
+   let bdg=[];
+   if(window.RailMissions){
+    window.RailMissions.grantXp(absL<=3.5?25:15);
+    bdg.push(...window.RailMissions.incStat('stops',1));
+    if(absL<=3.5)bdg.push(...window.RailMissions.incStat('perfectStops',1));
+    notifyBadges(bdg); syncCareerUI();
+   }
    say(`${names[n]} ${stars} +${bn(gained)}${smoothBonus?' (স্মুথ ব্রেক)':''} · ${late()}`);
-   if(n==END){wait=Infinity;const bestTxt=window.RailSettings?` · সেরা: ${bn(window.RailSettings.data.bestScore)}`:'';say(`${rev?'কমলাপুর':'রাজশাহী'} পৌঁছে গেছেন! মোট স্কোর ${bn(score)}${isBest?' (নতুন রেকর্ড!)':bestTxt} · ফিরতি যাত্রা করতে “ঘুরান” চাপুন`)}
-  }else if(left<-25){score-=30;done=true;say('স্টেশন পার হয়ে গেল! −৩০')}
+   if(activeMission&&n===activeMission.targetStop){
+    const mStars=hp>=85&&!bridgeFast?3:hp>=50?2:1;
+    const res=window.RailMissions?window.RailMissions.completeMission(activeMission.id,mStars,score,hp>=99):{xpGain:0,badges:[],rankRes:null};
+    openResultModal(true,`${names[n]} স্টেশনে নিরাপদে পৌঁছেছেন!`,mStars,res.xpGain,res.badges,res.rankRes);
+   }else if(n==END){
+    let fBdg=rev&&window.RailMissions?window.RailMissions.incStat('returnWins',1):[];
+    if(window.RailMissions){window.RailMissions.grantXp(100); syncCareerUI()}
+    const bestTxt=window.RailSettings?` · সেরা: ${bn(window.RailSettings.data.bestScore)}`:'';
+    openResultModal(true,`${rev?'কমলাপুর':'রাজশাহী'} পৌঁছে গেছেন!${isBest?' (নতুন রেকর্ড!)':bestTxt}`,hp>=85?3:hp>=50?2:1,100,fBdg,null);
+   }
+  }else if(left<-25){
+   if(activeMission&&n===activeMission.targetStop){
+    openResultModal(false,`${names[n]} স্টেশন পার হয়ে গেছেন!`,0,0,[],null);
+   }else{score-=30;done=true;say('স্টেশন পার হয়ে গেল! −৩০')}
+  }
   else if(v>3&&left>0&&left<v*v/6+20) say('এখনই ব্রেক করুন!');
  }
- if(done&&left<-380&&n<END){n++;next()}
+ if(done&&!missionEnded&&!derailed&&left<-380&&n<END){n++;next()}
+
+ /* ===== Action Hazards (fallen tree, sabotage red flare, stalled crossing truck) ===== */
+ {
+  let showT=false, showS=false, showC=false, newAct=null;
+  for(const hz of hazards){
+   if(hz.cleared)continue;
+   const dist=hz.s-d-FRONT;
+   if(playing&&!hz.warned&&dist<420&&dist>40){
+    hz.warned=true;
+    if(hz.type==='sabotage')showRadio('🚨 নাশকতা অ্যালার্ট!','সামনে লাল ফ্লেয়ার ও ভাঙা লাইন — থেমে E চেপে রিপোর্ট করুন!');
+    else if(hz.type==='tree')showRadio('⚠️ ঝড়ের সতর্কতা','সামনে লাইনে গাছ পড়েছে — থেমে E চেপে সরান!');
+    else if(hz.type==='cross')showRadio('⚠️ রেলগেট বিপদ','রেলগেটে ট্রাক আটকে আছে — হর্ন দিন বা ব্রেক করুন!');
+   }
+   if(hz.type==='tree'&&dist<520&&dist>-140){showT=true; place(treeHaz,hz.s)}
+   if(hz.type==='sabotage'&&dist<540&&dist>-140){showS=true; place(sabHaz,hz.s)}
+   if(hz.type==='cross'&&!hz.hit&&dist<520&&dist>-140){showC=true; crTruck.position.set(hz.x,0,0)}
+   if(playing&&!derailed&&!missionEnded&&!hz.hit&&dist<3.5&&dist>-10){
+    hz.hit=true; hz.cleared=true;
+    if(hz.type==='sabotage')applyDamage(v>12?100:55,'ভাঙা লাইনে সংঘর্ষ! নাশকতা ফ্লেয়ার উপেক্ষা করেছেন',v>13);
+    else if(hz.type==='tree')applyDamage(Math.min(80,28+v*1.7),'পড়ে থাকা গাছের সাথে সংঘর্ষ!',v>28);
+    else if(hz.type==='cross')applyDamage(Math.min(70,22+v*1.6),'রেলগেটে ট্রাকের সাথে সংঘর্ষ!',v>27);
+   }
+   if(playing&&!derailed&&!missionEnded&&(hz.type==='tree'||hz.type==='sabotage')&&dist>-18&&dist<155){
+    newAct=hz;
+   }
+  }
+  for(const hz of hazards){
+   if(hz.type==='cross'&&hz.cleared&&!hz.hit&&Math.abs(hz.x)<18){
+    hz.x+=9.5*dt;
+    if(hz.s-d-FRONT<520&&hz.s-d-FRONT>-140){showC=true; crTruck.position.set(hz.x,0,0)}
+   }
+  }
+  treeHaz.visible=showT; sabHaz.visible=showS; crTruck.visible=showC&&cr.visible;
+  if(showS){const fl=.65+.55*Math.sin(now*.022); flareA.scale.setScalar(fl); flareB.scale.setScalar(1.25-fl*.4); flareLight.intensity=2.2+Math.sin(now*.028)*1.6}
+  actTarget=newAct;
+  const ab=$('act-btn');
+  if(ab){
+   const canShow=playing&&!paused&&!derailed&&!missionEnded&&!!newAct&&v<.5;
+   ab.hidden=!canShow;
+   if(canShow)$('act-t').textContent=newAct.type==='sabotage'?'কন্ট্রোল রুমে রিপোর্ট (E)':'গাছ সরান (E)';
+  }
+ }
+ updateSparks(dt);
+ if(dmgFlash>0){dmgFlash=Math.max(0,dmgFlash-dt*1.9); if($('dmg-flash'))$('dmg-flash').style.opacity=dmgFlash.toFixed(2)}
+ if(ltFlash>0){ltFlash=Math.max(0,ltFlash-dt*4.5); if($('lt-flash'))$('lt-flash').style.opacity=ltFlash.toFixed(2)}
 
  if(cowAt>0){
   const cl=cowAt-d-FRONT;
   if(scared){cowX+=8*dt; cowLegs.forEach((lg,i)=>lg.rotation.x=Math.sin(now*.018+i*1.6)*.55); cow.position.y=Math.abs(Math.sin(now*.018))*.09}
   else{cowLegs.forEach(lg=>lg.rotation.x=0); cow.position.y=0; cowTail.rotation.z=Math.sin(now*.004)*.22}
-  if(!scared&&cl<4){v=0;score-=20;scared=true;wait=tot=3;say('জরুরি ব্রেক! গরু দেখলে হর্ন দিন −২০')}
+  if(!scared&&cl<4&&!derailed&&!missionEnded){scared=true;score-=20;applyDamage(12,'গরু ধাক্কা! হর্ন দিন −২০')}
   else if(!scared&&cl<180&&!warned){warned=true;say('লাইনে গরু! হর্ন দিন 📯')}
   place(cow,cowAt,cowX,-Math.PI/2);
  }
@@ -1801,7 +2253,7 @@ function loop(now){
  place(endBuf,GM[END]+18); endBuf.visible=(GM[END]+18-d)<450&&(GM[END]+18-d)>-120;
  place(startBuf,-6,0,Math.PI); startBuf.visible=d<160;
  place(home,rev?GM[END]-395:FRONT,0,rev?Math.PI:0); home.visible=rev?(GM[END]-d<950):(d<520);
- for(const o of homeExtras)o.visible=!rev;
+ for(const o of homeExtras)o.visible=!rev&&(playing||o===homeExtras[homeExtras.length-1]);
  {let bp=null, bD=1e9;
   for(const p of passList){const df=Math.abs(p.s-d); if(df<bD){bD=df;bp=p}}
   passCur=bp&&bp.s-d<620&&bp.s-d>-420?bp:null;
@@ -1834,9 +2286,13 @@ function loop(now){
   q.b.position.set(q.x+Math.sin(now*.0006+q.ph)*6,q.y+Math.sin(now*.002+q.ph)*.6,q.z);
   const fl=Math.sin(now*.013+q.ph)*.55; q.wL.rotation.z=fl; q.wR.rotation.z=-fl;
  }
- {const km=kmAt(d), wantRain=km>126&&km<196&&Math.sin(km*.25)>.15?1:0;
+ {const km=kmAt(d), wantRain=stormOn?1:(km>126&&km<196&&Math.sin(km*.25)>.15?1:0);
   rainAmt+=(wantRain-rainAmt)*Math.min(1,dt*.35);
   rain.visible=rainAmt>.02;
+  if(playing&&stormOn){
+   ltTimer-=dt;
+   if(ltTimer<=0){ltTimer=5+Math.random()*9; ltFlash=.65; thunderSnd(); shake=Math.max(shake,.09)}
+  }
   if(rain.visible){
    rainMat.opacity=rainAmt*.38;
    const a=rainGeo.attributes.position.array, sy=26*dt, sz=(v*.5+5)*dt;
@@ -1849,9 +2305,19 @@ function loop(now){
  
  for(const t of trees){const s=((t.userData.z-d)%900+900)%900-350,l=t.userData.x??(t.userData.x=t.position.x),pr=t.userData.r||0,ws=d+s,u=ws-bs,inHome=home.visible&&(rev?(l>-150-pr&&l<58+pr&&(GM[END]-395-ws)>-930-pr&&(GM[END]-395-ws)<65+pr):(l>-58-pr&&l<150+pr&&(ws-FRONT)>-930-pr&&(ws-FRONT)<65+pr)); place(t,ws,l); t.visible=zok(t,ws)&&!inStnZone(l,ws,mark,stnSide,stnBOff,pr)&&!(passCur&&inStnZone(l,ws,passCur.s,passSide,passBOff,pr))&&!inHome&&!(br.visible&&u>-18-pr&&u<818+pr)&&!(cr.visible&&Math.abs(ws-crAt)<10+pr&&Math.abs(l)<50+pr)&&!(fly.visible&&Math.abs(ws-flyS)<12+pr&&Math.abs(l)<68+pr)}
 
- $('sp').textContent=bn(Math.round(v*3.6))+' কিমি';
- {const pm=$('ph-meta'); if(pm&&window.RailPhysics){const st=window.RailPhysics.state, lim=Math.round(st.speedLimit*3.6), spd=Math.round(v*3.6); pm.textContent=`নচ ${bn(st.notch)} · সীমা ${bn(lim)}`; pm.classList.toggle('warn',spd>lim+2);}}
- const arc=$('sp-arc'); if(arc){const f=Math.min(1,v/33); arc.style.strokeDashoffset=(118*(1-f)).toFixed(1); arc.style.stroke=f>.8?'#ff5252':f>.45?'#f6b93b':'#2ed573'}
+ $('sp').textContent=bn(Math.round(v*3.6));
+ {const pm=$('ph-meta'), pl=$('ph-lim'); if(window.RailPhysics){const st=window.RailPhysics.state, lim=Math.round(st.speedLimit*3.6), spd=Math.round(v*3.6); if(pm)pm.textContent=`N${bn(st.notch)}`; if(pl){pl.textContent=`সীমা ${bn(lim)}`; pl.classList.toggle('warn',spd>lim+2);}
+  const thrPct=Math.round(st.throttle*100), brkPct=Math.round(st.brake*100);
+  if($('thr-fill'))$('thr-fill').style.height=thrPct+'%';
+  if($('thr-val'))$('thr-val').textContent='N'+bn(st.notch);
+  if($('brk-fill'))$('brk-fill').style.height=brkPct+'%';
+  if($('brk-val'))$('brk-val').textContent=bn(brkPct)+'%';
+  if((K.go||K.br)&&$('thr-sl')&&$('brk-sl')){
+   if(K.go){$('thr-sl').value=st.notch; K.thrHold=st.throttle}
+   if(K.br){$('brk-sl').value=brkPct; K.brkHold=st.brake}
+  }
+ }}
+ const arc=$('sp-arc'); if(arc){const f=Math.min(1,v/33); arc.style.strokeDashoffset=(154*(1-f)).toFixed(1); arc.style.stroke=f>.8?'#ef4444':f>.45?'#fbbf24':'#34d399'}
  const i=Math.min(n+(done?1:0),END); $('st').textContent=names[i]+' · '+times[i];
  $('ds').textContent=done?'—':bn(Math.round(Math.abs(left)))+(left<0?' মি পেছনে':' মি');
  {const et=$('eta'), es=$('eta-s');
@@ -1865,7 +2331,7 @@ function loop(now){
    else if(diff<0){es.textContent=bn(Math.abs(diff))+' মি আগে';es.className='eta-tag early'}
    else{es.textContent=bn(diff)+' মি দেরি';es.className='eta-tag late'}
   }}
- $('sc').textContent=bn(score); $('tm').textContent=hm(clock()); signal(); sound(); cabUpd(now); wkUpdate();
+ $('sc').textContent=bn(score); $('tm').textContent=hm(clock()); signal(); sound(); cabUpd(now); wkUpdate(); if(playing)updateMissionHUD();
 
  for(const w of wheels) w.rotation.x+=v*dt/.48;
  for(const f of fans) f.rotation.y+=(K.go?14:2)*dt;
@@ -1888,10 +2354,11 @@ function loop(now){
  waterTex.offset.x=(waterTex.offset.x+dt*.025)%1; waterTex.offset.y=(waterTex.offset.y+dt*.012)%1;
  if(xr) for(const q of dots){q.p=(q.p+dt*(K.go?.7:.08))%1;q.o.position.copy(q.c.getPoint(q.p))}
  zenv(dt); if(moved){const oy=-((d/3.4615)%1);if(grav.map)grav.map.offset.y=oy;if(grav.normalMap)grav.normalMap.offset.y=oy;if(grav.roughnessMap)grav.roughnessMap.offset.y=oy; gnd.rotation.y=-a0; const gs=_fldAlb?25:50; fld.map.offset.set((x0/gs)%1,(-z0/gs)%1); if(_fldNrm)_fldNrm.offset.set((x0/gs)%1,(-z0/gs)%1);}
- if((playing&&view===5)||walk)camTarget(now,dt); else if(playing)Q.set(...views[view][1]); else{orb+=dt*.22;const sw=Math.sin(orb),wide=cam.aspect>=1;Q.set(wide?1.1:0,2.9,2.2);P.set((wide?-8.6:-7.2)+sw*2.6,3.75+Math.sin(orb*1.35)*.45,(wide?19.6:22.4)+Math.cos(orb*.9)*1.9)}
+ if((playing&&view===5)||walk)camTarget(now,dt); else if(playing)Q.set(...views[view][1]); else{orb+=dt*.22;const sw=Math.sin(orb),wide=cam.aspect>=1;Q.set(wide?.6:0,2.95,3.2);P.set((wide?-10.4:-8.4)+sw*1.8,4.05+Math.sin(orb*1.35)*.35,(wide?16.8:20.4)+Math.cos(orb*.9)*1.4)}
  if(playing&&view!==5&&!walk)P.set(...views[view][0]).sub(Q).multiplyScalar(cam.aspect<1?1.45:1).add(Q);
  if(walk){cam.position.copy(P);look.copy(Q)}else{const cb=playing&&view===5;cam.position.lerp(P,cb?.16:playing?.08:.035); look.lerp(Q,cb?.22:.08)}
  if(playing&&!walk&&v>4&&(view<3||view===5)){const sh=(v/33)*.022;cam.position.x+=Math.sin(now*.051)*sh;cam.position.y+=Math.cos(now*.067)*sh*.7}
+ if(shake>.001){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake*.75;shake*=Math.max(0,1-dt*4.2)}
  const wantFov=(walk?74:playing&&view===5?66:(cam.aspect<1?72:45))+(playing&&!walk?(v/33)*4.2:0);
  {const wn=(walk||(playing&&view===5))?.12:.5; if(cam.near!==wn){cam.near=wn;cam.updateProjectionMatrix()}}
  if(Math.abs(cam.fov-wantFov)>.05){cam.fov+=(wantFov-cam.fov)*.08;cam.updateProjectionMatrix()}
@@ -1905,5 +2372,5 @@ function loop(now){
 requestAnimationFrame(loop);
 }
 
-if(window.THREE) document.fonts.load("700 40px 'Hind Siliguri'",'রেল৬৬০২').finally(start);
+if(window.THREE) Promise.allSettled([document.fonts.load("700 40px 'RailDigits'",'০১২৩৪৫৬৭৮৯'),document.fonts.load("700 40px 'Hind Siliguri'",'রেলযাত্রা'),document.fonts.load("400 48px 'Tiro Bangla'",'রেলযাত্রা')]).finally(start);
 else say('3D লাইব্রেরি লোড হয়নি। পেজটি আবার লোড করুন।');

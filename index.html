@@ -7,7 +7,7 @@
 <meta name="description" content="রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://railjatra.pages.dev/">
-<meta name="theme-color" content="#183899">
+<meta name="theme-color" content="#070b12">
 <meta name="application-name" content="রেলযাত্রা">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="রেলযাত্রা (Rail Jatra)">
@@ -20,165 +20,286 @@
 <meta name="twitter:description" content="রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"রেলযাত্রা","alternateName":["Rail Jatra","Railjatra","Bangladesh Railway Simulator"],"url":"https://railjatra.pages.dev/","description":"রেলযাত্রা: বাংলাদেশ রেলওয়ের ফ্রি ৩ডি ট্রেন ড্রাইভিং সিমুলেটর। কমলাপুর থেকে রাজশাহী, ধূমকেতু, বনলতা, সিল্কসিটি ও পদ্মা এক্সপ্রেস চালান, স্টেশনে ঠিক জায়গায় থামান। ব্রাউজারে খেলুন, ডাউনলোড লাগে না। Free 3D Bangladesh Railway train driving simulator, Dhaka to Rajshahi.","inLanguage":"bn","genre":["Simulation","Train simulator"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}</script>
 <meta name="claude:search" content="Rail Jatra (রেলযাত্রা), a 3D Bangladesh Railway train driving simulator in Bangla with a ticket-style welcome screen, a blue diesel locomotive and green coaches on the Dhaka–Rajshahi route. Choose Dhumketu, Banalata, Silkcity or Padma Express. Accelerate, brake, stop at station marks and honk to move cows off the track. The track follows the real Dhaka–Rajshahi alignment from OpenStreetMap, with a small route map.">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=0.33">
 </head>
 <body>
 <section class="sr"><h2>রেলযাত্রা — বাংলাদেশ রেলওয়ে ট্রেন সিমুলেটর (Rail Jatra)</h2><p>রেলযাত্রা একটি ফ্রি ৩ডি ট্রেন ড্রাইভিং গেম। ঢাকার কমলাপুর থেকে রাজশাহী পর্যন্ত বাস্তব রেলপথে ৬৬০২ নম্বর নীল লোকোমোটিভ ও সবুজ কোচ নিয়ে সিল্কসিটি, ধূমকেতু, বনলতা ও পদ্মা এক্সপ্রেস চালান। স্টেশনের হলুদ দাগে থামান, সিগন্যাল মানুন, লাইনের গরু সরাতে হর্ন দিন। যমুনা রেল সেতু, জয়দেবপুর, টাঙ্গাইল, ঈশ্বরদী, রাজশাহীসহ ১৪টি স্টেশন আছে। কম্পিউটারের ব্রাউজারে খেলুন, কিছু ডাউনলোড করতে হবে না।</p><p>Rail Jatra is a free browser-based 3D Bangladesh Railway train driving simulator. Drive the Silkcity, Dhumketu, Banalata and Padma Express from Kamalapur (Dhaka) to Rajshahi over the Jamuna rail bridge. Play on a laptop or PC.</p></section>
 
-<div id='sp0' title='স্কিপ করতে ক্লিক করুন'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i><b>রেলযাত্রা</b><small>বাংলাদেশ রেলওয়ে সিমুলেটর</small><span class='sp-bar'><i></i></span></div>
-<div id='menu'>
- <header class='w-top'>
-  <div class='w-brand'>
-   <span class='w-crest'><i></i>বাংলাদেশ রেলওয়ে</span>
-   <span class='w-pill hide-sm'>ঢাকা (কমলাপুর) → রাজশাহী · <b>২৬০ কিমি</b></span>
-   <span class='w-pill w-tod' id='tod-pill'></span>
+<div id="sp0" title="স্কিপ করতে ক্লিক করুন"><i class="lg" role="img" aria-label="ডেভেলপার লোগো"></i><b>রেলযাত্রা</b><small>বাংলাদেশ রেলওয়ে সিমুলেটর</small><span class="sp-bar"><i></i></span></div>
+
+<!-- === AAA CINEMATIC WELCOME HUB === -->
+<div id="menu">
+ <header class="w-top">
+  <div class="w-brand">
+   <span class="w-crest"><i aria-hidden="true"></i>বাংলাদেশ রেলওয়ে</span>
+   <span class="w-ver">v0.32</span>
   </div>
-  <nav class='w-actions' aria-label='মেনু অপশন'>
-   <button class='w-btn-ghost' id='bt-depot' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='4' y='3' width='16' height='14' rx='3'/><path d='M4 11h16M8 17l-2 4M16 17l2 4M8 20h8'/></svg>ডিপো</button>
-   <button class='w-btn-ghost' id='hp' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='9'/><path d='M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4M12 17h.01'/></svg>কীভাবে খেলবেন</button>
-   <button class='w-btn-ghost w-icon-btn' id='mu-w' type='button' aria-label='শব্দ চালু বা বন্ধ' title='শব্দ'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4V5Z'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14'/></svg></button>
+  <nav class="w-tabs" aria-label="প্রধান মেনু">
+   <button class="w-tab act" type="button">হোম</button>
+   <button class="w-tab" id="nav-missions" type="button">মিশন <em id="ms-prog">০/৬</em></button>
+   <button class="w-tab" id="bt-career" type="button">ক্যারিয়ার</button>
+   <button class="w-tab" id="bt-depot" type="button">ডিপো</button>
+   <button class="w-tab" id="hp" type="button">কন্ট্রোল</button>
   </nav>
+  <div class="w-top-r">
+   <button class="w-rank-pill" id="bt-rank-top" type="button" title="চালকের প্রোফাইল">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2Z"/></svg>
+    <span id="rk-pill">শিক্ষানবিশ · ০ XP</span>
+   </button>
+   <button class="w-icon-btn" id="mu-w" type="button" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+   </button>
+  </div>
  </header>
- <main class='w-main'>
-  <section class='w-left' aria-label='যাত্রা নির্বাচন'>
-   <div class='w-hero'>
-    <div class='w-accent' aria-hidden='true'><i></i><i></i><i></i></div>
-    <h1>রেলযাত্রা</h1>
-    <div class='w-en'>Rail Jatra · 3D Train Simulator</div>
-    <p class='w-sub' id='sub'></p>
+
+ <!-- Open 3D Hero Stage (80%+ unobstructed 3D Locomotive) -->
+ <main class="w-main">
+  <section class="w-hero-block" aria-label="নির্বাচিত যাত্রা">
+   <div class="w-kicker">
+    <span class="w-loco-badge">লোকোমোটিভ ৬৬০২ · ব্রডগেজ</span>
+    <span class="w-tod-inline" id="tod-pill"></span>
    </div>
-   <div class='w-deck'>
-    <div class='w-sec-h'>
-     <span>কমলাপুর ডিপো · ট্রেন নির্বাচন</span>
-     <span class='w-loco-tag'>ইঞ্জিন ৬৬০২ · ব্রডগেজ</span>
-    </div>
-    <div class='trs' id='trs' role='group' aria-label='ট্রেন বেছে নিন'></div>
-    <div class='w-spd-row'>
-     <div class='w-spd-lbl'><span>সময়ের গতি</span><small id='dur'></small></div>
-     <div class='w-seg' id='spd' role='group' aria-label='সময়ের গতি'>
-      <button type='button' data-m='6'>৬ মি/ঘ</button>
-      <button type='button' data-m='10'>১০ মি/ঘ</button>
+   <h1>রেলযাত্রা</h1>
+   <p class="w-sub" id="sub"></p>
+
+   <div class="w-telemetry-row">
+    <span><small>যাত্রার ধরন</small><b id="r-cnt">১৪টি স্টেশন</b></span>
+    <i></i>
+    <span><small>সময়ের গতি</small>
+     <div class="w-seg" id="spd" role="group" aria-label="সময়ের গতি">
+      <button type="button" data-m="6">৬ মি/ঘ</button>
+      <button type="button" data-m="10">১০ মি/ঘ</button>
      </div>
-    </div>
-    <button id='go' type='button' disabled><i class='lamp'></i><span id='gt'>লোড হচ্ছে…</span><span class='go-arr' aria-hidden='true'>→</span><span class='go-kbd'>Enter</span></button>
+    </span>
+    <i></i>
+    <span><small>আনুমানিক</small><b id="dur">প্রায় ৩৫ মিনিট</b></span>
+   </div>
+
+   <div class="w-cta-row">
+    <button id="go-mission" class="cta-pri" type="button">
+     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+     <span>অভিযান (মিশন)</span>
+    </button>
+    <button id="go" class="cta-sec" type="button" disabled>
+     <span id="gt">লোড হচ্ছে…</span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </button>
    </div>
   </section>
-  <aside class='w-showcase' aria-hidden='true'>
-   <span>কমলাপুর স্টেশন · প্ল্যাটফর্ম ১</span>
-   <b>লোকোমোটিভ ৬৬০২</b>
-   <small id='sc-meta'>ঢাকা – যমুনা সেতু – রাজশাহী</small>
-  </aside>
  </main>
- <footer class='w-bot'>
-  <div class='w-route-wrap'>
-   <div class='w-r-meta'><small>রুট প্রোফাইল</small><b id='r-cnt'>১৪টি স্টেশন</b></div>
-   <ol class='rt' id='rt' aria-label='রুট'></ol>
+
+ <!-- Sleek Bottom Train Dock Strip (Forza / F1 Style) -->
+ <footer class="w-bot">
+  <div class="trs-strip" id="trs" role="group" aria-label="ট্রেন নির্বাচন"></div>
+  <div class="w-route-mini">
+   <ol class="rt" id="rt" aria-label="রুট"></ol>
   </div>
-  <button class='w-credit' id='bt-about' type='button' title='ডেভেলপার ও ক্রেডিট'><i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i><span>রেলযাত্রা · v0.21</span></button>
  </footer>
 </div>
-<div class='w-modal' id='m-how' hidden role='dialog' aria-modal='true' aria-labelledby='mh-t'>
- <div class='w-dialog'>
-  <div class='w-dh'><div><h2 id='mh-t'>কীভাবে খেলবেন</h2><small>কিবোর্ড কন্ট্রোল ও চালনার নির্দেশিকা</small></div><button class='w-close' data-close='m-how' type='button' aria-label='বন্ধ করুন'>×</button></div>
-  <div class='w-kgrid'>
-   <div class='w-kbox'>
+
+<!-- === MODALS === -->
+<div class="w-modal" id="m-how" hidden role="dialog" aria-modal="true" aria-labelledby="mh-t">
+ <div class="w-dialog">
+  <div class="w-dh"><div><h2 id="mh-t">কন্ট্রোল ও নির্দেশিকা</h2><small>কিবোর্ড ও মাউস ড্রাইভিং ম্যানুয়াল</small></div><button class="w-close" data-close="m-how" type="button" aria-label="বন্ধ করুন">×</button></div>
+  <div class="w-kgrid">
+   <div class="w-kbox">
     <h3>ট্রেন চালনা</h3>
-    <div class='w-krow'><span>গতি বাড়ান (চেপে ধরুন)</span><span><kbd>W</kbd><kbd>↑</kbd></span></div>
-    <div class='w-krow'><span>ব্রেক করুন</span><span><kbd>S</kbd><kbd>↓</kbd><kbd>Space</kbd></span></div>
-    <div class='w-krow'><span>এয়ার হর্ন</span><span><kbd>H</kbd></span></div>
-    <div class='w-krow'><span>যাত্রা শুরু</span><span><kbd>Enter</kbd></span></div>
+    <div class="w-krow"><span>গতি বাড়ান (চেপে ধরুন)</span><span><kbd>W</kbd><kbd>↑</kbd></span></div>
+    <div class="w-krow"><span>এয়ার ব্রেক</span><span><kbd>S</kbd><kbd>↓</kbd><kbd>Space</kbd></span></div>
+    <div class="w-krow"><span>এয়ার হর্ন</span><span><kbd>H</kbd></span></div>
+    <div class="w-krow"><span>রিপোর্ট / গাছ সরান</span><span><kbd>E</kbd></span></div>
+    <div class="w-krow"><span>ফ্রি ড্রাইভ শুরু</span><span><kbd>Enter</kbd></span></div>
    </div>
-   <div class='w-kbox'>
-    <h3>ক্যামেরা ও ভিউ</h3>
-    <div class='w-krow'><span>ক্যামেরা পরিবর্তন (৪টি ভিউ)</span><span><kbd>C</kbd></span></div>
-    <div class='w-krow'><span>ইঞ্জিনের ভেতরের ভিউ</span><span><kbd>X</kbd></span></div>
-    <div class='w-krow'><span>ট্রেন বাছাই (মেনুতে)</span><span><kbd>1</kbd>–<kbd>4</kbd></span></div>
-    <div class='w-krow'><span>পজ / চালু</span><span><kbd>P</kbd><kbd>Esc</kbd></span></div>
-    <div class='w-krow'><span>রিস্টার্ট (পজ থেকে)</span><span><kbd>R</kbd></span></div>
+   <div class="w-kbox">
+    <h3>ক্যামেরা ও ইন্টারফেস</h3>
+    <div class="w-krow"><span>ক্যামেরা ভিউ বদলান</span><span><kbd>C</kbd></span></div>
+    <div class="w-krow"><span>স্টেশনে নামুন / উঠুন</span><span><kbd>F</kbd></span></div>
+    <div class="w-krow"><span>ইঞ্জিনের ভেতর (এক্স-রে)</span><span><kbd>X</kbd></span></div>
+    <div class="w-krow"><span>পজ / চালু</span><span><kbd>P</kbd><kbd>Esc</kbd></span></div>
+    <div class="w-krow"><span>মেনুতে ট্রেন নির্বাচন</span><span><kbd>1</kbd>–<kbd>4</kbd></span></div>
    </div>
   </div>
-  <div class='w-tips'><b>চালকের টিপস:</b> প্রতিটি স্টেশনের <b>হলুদ দাগে</b> ইঞ্জিনের নাক থামালে পূর্ণ স্কোর পাবেন। লাইনে গরু দেখলে আগেই হর্ন দিন। সিগন্যাল সবুজ না হওয়া পর্যন্ত ট্রেন ছাড়বেন না!</div>
+  <div class="w-tips"><b>টিপস:</b> ডান নিচের <b>থ্রটল (N0–N8)</b> ও <b>ব্রেক লিভার</b> মাউস দিয়ে টেনে ক্রুজ গতি সেট করতে পারবেন। <b>পড়া গাছ</b> বা <b>লাল ফ্লেয়ার (নাশকতা)</b> দেখলে আগে থেমে <kbd>E</kbd> চাপুন।</div>
  </div>
 </div>
-<div class='w-modal' id='m-pause' hidden role='dialog' aria-modal='true' aria-labelledby='mp-t'>
- <div class='w-dialog p-dialog'>
-  <div class='w-dh'><div><h2 id='mp-t'>গেম পজ করা হয়েছে</h2><small id='mp-sub'>—</small></div><button class='w-close' id='mp-x' type='button' aria-label='খেলা চালিয়ে যান'>×</button></div>
-  <div class='p-stats'>
-   <div class='p-stat'><small>পরের স্টেশন</small><b id='mp-st'>—</b></div>
-   <div class='p-stat'><small>গতি</small><b id='mp-sp'>০ কিমি</b></div>
-   <div class='p-stat'><small>স্কোর</small><b id='mp-sc'>০</b></div>
-  </div>
-  <div class='p-acts'>
-   <button class='p-pri' id='mp-res' type='button'><svg viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'/></svg>খেলা চালিয়ে যান</button>
-   <button class='p-warn' id='mp-rst' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/></svg>প্রথম থেকে শুরু করুন (রিস্টার্ট)</button>
-   <button id='mp-menu' type='button'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m3 10.5 9-7 9 7'/><path d='M5 9.5V20h14V9.5'/></svg>মূল মেনুতে ফিরুন</button>
-  </div>
-  <div class='p-hint'>কিবোর্ড: <kbd>P</kbd> বা <kbd>Esc</kbd> পজ/চালু · <kbd>R</kbd> রিস্টার্ট</div>
+
+<div class="w-modal" id="m-missions" hidden role="dialog" aria-modal="true" aria-labelledby="mm-t">
+ <div class="w-dialog mm-dialog">
+  <div class="w-dh"><div><h2 id="mm-t">মিশন মোড — ঢাকা–রাজশাহী অভিযান</h2><small id="mm-sub">স্টার অর্জন করে নতুন মিশন ও লোকোমোটিভ আনলক করুন</small></div><button class="w-close" data-close="m-missions" type="button" aria-label="বন্ধ করুন">×</button></div>
+  <div class="mm-grid" id="mm-grid"></div>
  </div>
 </div>
-<div class='w-modal' id='m-depot' hidden role='dialog' aria-modal='true' aria-labelledby='md-t'>
- <div class='w-dialog'>
-  <div class='w-dh'><div><h2 id='md-t'>কমলাপুর ডিপো ও তথ্য</h2><small>লোকোমোটিভ সংগ্রহ ও ক্রেডিট</small></div><button class='w-close' data-close='m-depot' type='button' aria-label='বন্ধ করুন'>×</button></div>
-  <div class='w-depot-grid'>
-   <div class='w-loco act'><b>৬৬০২</b><span>ব্রডগেজ · ডিজেল-ইলেকট্রিক</span><em>ব্যবহৃত হচ্ছে</em></div>
-   <div class='w-loco lk'><b>৩০০৫</b><span>ব্লু-ক্রিম এক্সপ্রেস সিরিজ</span><em>শীঘ্রই আসছে</em></div>
-   <div class='w-loco lk'><b>৬৫০০</b><span>ইয়ার্ড ও লোকাল সিরিজ</span><em>শীঘ্রই আসছে</em></div>
+
+<div class="w-modal" id="m-career" hidden role="dialog" aria-modal="true" aria-labelledby="mc-t">
+ <div class="w-dialog mc-dialog">
+  <div class="w-dh"><div><h2 id="mc-t">চালকের প্রোফাইল ও ব্যাজ</h2><small>পদবি, XP, পরিসংখ্যান ও অর্জিত ব্যাজসমূহ</small></div><button class="w-close" data-close="m-career" type="button" aria-label="বন্ধ করুন">×</button></div>
+  <div class="mc-head" id="mc-head"></div>
+  <div class="mc-stats" id="mc-stats"></div>
+  <h3 class="mc-sec">অর্জন ও ব্যাজসমূহ</h3>
+  <div class="mc-badges" id="mc-badges"></div>
+ </div>
+</div>
+
+<div class="w-modal" id="m-result" hidden role="dialog" aria-modal="true" aria-labelledby="mr-t">
+ <div class="w-dialog mr-dialog">
+  <div class="mr-head" id="mr-head">
+   <span class="mr-ico" id="mr-ico"></span>
+   <h2 id="mr-t">মিশন সম্পন্ন!</h2>
+   <small id="mr-sub">—</small>
+   <div class="mr-stars" id="mr-stars"></div>
   </div>
-  <div class='w-dev-box'>
-   <i class='lg' role='img' aria-label='ডেভেলপার লোগো'></i>
-   <div><b>রেলযাত্রা (Rail Jatra) · v0.30</b><p>নির্মাতা প্রতিষ্ঠান · বাংলা ৩ডি ট্রেন সিমুলেটর<br>রেলপথ: © OpenStreetMap (ODbL) · ইঞ্জিন সাউন্ড: Work With Sounds (CC BY 4.0) · হর্ন/ট্র্যাক/ঘণ্টা: CC0</p></div>
+  <div class="mr-stats" id="mr-stats"></div>
+  <div class="mr-badges" id="mr-badges"></div>
+  <div class="p-acts" id="mr-acts"></div>
+ </div>
+</div>
+
+<div class="w-modal" id="m-pause" hidden role="dialog" aria-modal="true" aria-labelledby="mp-t">
+ <div class="w-dialog p-dialog">
+  <div class="w-dh"><div><h2 id="mp-t">গেম পজ করা হয়েছে</h2><small id="mp-sub">—</small></div><button class="w-close" id="mp-x" type="button" aria-label="খেলা চালিয়ে যান">×</button></div>
+  <div class="p-stats">
+   <div class="p-stat"><small>পরের স্টেশন</small><b id="mp-st">—</b></div>
+   <div class="p-stat"><small>গতি</small><b id="mp-sp">০ কিমি</b></div>
+   <div class="p-stat"><small>স্কোর</small><b id="mp-sc">০</b></div>
+  </div>
+  <div class="p-acts">
+   <button class="p-pri" id="mp-res" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>খেলা চালিয়ে যান</button>
+   <button class="p-warn" id="mp-rst" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>রিস্টার্ট করুন</button>
+   <button id="mp-menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg>মূল মেনুতে ফিরুন</button>
+  </div>
+  <div class="p-hint">কিবোর্ড: <kbd>P</kbd> বা <kbd>Esc</kbd> পজ · <kbd>R</kbd> রিস্টার্ট</div>
+ </div>
+</div>
+
+<div class="w-modal" id="m-depot" hidden role="dialog" aria-modal="true" aria-labelledby="md-t">
+ <div class="w-dialog">
+  <div class="w-dh"><div><h2 id="md-t">কমলাপুর ডিপো ও তথ্য</h2><small>লোকোমোটিভ সংগ্রহ ও ক্রেডিট</small></div><button class="w-close" data-close="m-depot" type="button" aria-label="বন্ধ করুন">×</button></div>
+  <div class="w-depot-grid" id="depot-grid">
+   <div class="w-loco act"><b>৬৬০২</b><span>ব্রডগেজ · ডিজেল-ইলেকট্রিক</span><em>ব্যবহৃত হচ্ছে</em></div>
+   <div class="w-loco lk"><b>৩০০৫</b><span>ব্লু-ক্রিম এক্সপ্রেস সিরিজ</span><em>৩★ হলে আনলক</em></div>
+   <div class="w-loco lk"><b>৬৫০০</b><span>ইয়ার্ড ও লোকাল সিরিজ</span><em>৭★ হলে আনলক</em></div>
+  </div>
+  <div class="w-dev-box">
+   <i class="lg" role="img" aria-label="ডেভেলপার লোগো"></i>
+   <div><b>রেলযাত্রা (Rail Jatra) · v0.32</b><p>নির্মাতা প্রতিষ্ঠান · বাংলা ৩ডি ট্রেন সিমুলেটর<br>রেলপথ: © OpenStreetMap (ODbL) · ইঞ্জিন সাউন্ড: Work With Sounds (CC BY 4.0) · হর্ন/ট্র্যাক/ঘণ্টা: CC0</p></div>
   </div>
  </div>
 </div>
+
+<!-- === IN-GAME SCREEN OVERLAYS === -->
+<div id="dmg-flash" aria-hidden="true"></div>
+<div id="lt-flash" aria-hidden="true"></div>
+
 <div id="top-ui">
+ <div id="mis-hud" class="gl hud-panel">
+  <div class="mh-top">
+   <span class="mh-mode" id="mh-mode">ফ্রি ড্রাইভ</span>
+   <span class="mh-hp-wrap"><span>ইঞ্জিন</span><i class="mh-hp-bar"><i id="hp-fill"></i></i><b id="hp-txt">১০০%</b></span>
+  </div>
+  <div class="mh-obj" id="mh-obj" hidden></div>
+ </div>
+
  <div id="hud-center">
-  <div id="hud-l" class="gl">
+  <div id="hud-l" class="gl hud-panel">
    <div class="kv"><small>পরের স্টেশন</small><b id="st">—</b></div>
    <i class="sep"></i>
-   <div class="kv"><small>থামার দাগ</small><b id="ds">—</b></div>
+   <div class="kv"><small>দূরত্ব</small><b id="ds">—</b></div>
    <i class="sep"></i>
    <div class="kv"><small>আনুমানিক</small><span class="eta-row"><b id="eta">—</b><i class="eta-tag" id="eta-s"></i></span></div>
   </div>
-  <div id="sig" class="gl" role="status"><i class="post"><i></i><i></i><i></i></i><span><b id="sgt"></b><small id="sgs"></small></span><i class="pg"><i id="sgp"></i></i></div>
+  <div id="sig" class="gl" role="status">
+   <i class="post" aria-hidden="true"><i></i><i></i><i></i></i>
+   <div class="sig-txt"><b id="sgt"></b><small id="sgs"></small></div>
+   <i class="pg"><i id="sgp"></i></i>
+  </div>
  </div>
+
  <div id="hud-r">
-  <div class="stat-grp gl">
+  <div class="stat-grp gl hud-panel">
    <div class="kv"><small>সময়</small><b id="tm">—</b></div>
    <i class="sep"></i>
    <div class="kv"><small>স্কোর</small><b id="sc">০</b></div>
   </div>
-  <div id="utils" class="gl">
-   <button id="v" type="button" title="ক্যামেরা ভিউ (C)">🎥 ভিউ</button>
-   <button id="wk" type="button" title="ট্রেন থেকে নামুন / ট্রেনে উঠুন (F)" disabled>🚶 নামুন (F)</button>
-   <button id="rv" type="button" title="ইঞ্জিন ঘোরান / ফিরতি যাত্রা (R)">🔄 ঘুরান</button>
-   <button id="x" type="button" title="ইঞ্জিনের ভেতর (X)">🔍 ভেতর</button>
-   <button id="mu" type="button" aria-label="শব্দ" title="শব্দ">🔊</button>
-   <button id="rs" type="button" aria-label="রিস্টার্ট" title="প্রথম থেকে শুরু করুন (রিস্টার্ট)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-   <button id="ql" type="button" aria-label="গ্রাফিক্স গুণমান" title="গ্রাফিক্স গুণমান (লো / মিডিয়াম / হাই)">হাই</button>
-   <button id="pz" type="button" aria-label="পজ" title="পজ মেনু (P / Esc)"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>পজ</button>
+  <div id="utils" class="gl hud-panel">
+   <button id="v" type="button" title="ক্যামেরা ভিউ (C)" aria-label="ক্যামেরা ভিউ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+   <button id="wk" type="button" title="ট্রেন থেকে নামুন / উঠুন (F)" aria-label="নামুন বা উঠুন" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5 4 2 2 3M14 22l-1-6"/></svg></button>
+   <button id="rv" type="button" title="ইঞ্জিন ঘোরান / ফিরতি যাত্রা (R)" aria-label="ইঞ্জিন ঘোরান"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+   <button id="x" type="button" title="ইঞ্জিনের ভেতর / এক্স-রে (X)" aria-label="এক্স-রে"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/></svg></button>
+   <button id="mu" type="button" title="শব্দ চালু বা বন্ধ" aria-label="শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg></button>
+   <button id="rs" type="button" title="রিস্টার্ট করুন" aria-label="রিস্টার্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+   <button id="ql" class="txt-btn" type="button" aria-label="গ্রাফিক্স গুণমান" title="গ্রাফিক্স গুণমান">হাই</button>
+   <button id="hud-tog" type="button" aria-label="HUD লুকান বা দেখান" title="মিনিমাল HUD টগল"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+   <button id="pz" type="button" aria-label="পজ" title="পজ মেনু (P / Esc)"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
   </div>
  </div>
 </div>
-<div id="map-wrap" class="gl">
- <div class="mh"><span>রুট ম্যাপ</span><b>৬৬০২</b></div>
+
+<div id="radio" class="gl" hidden role="alert">
+ <i class="rd-dot"></i>
+ <div><b id="rd-t">কন্ট্রোল রুম অ্যালার্ট</b><small id="rd-s">—</small></div>
+</div>
+<div id="toast" class="gl" hidden role="status"></div>
+<button id="act-btn" type="button" hidden><kbd>E</kbd><span id="act-t">রিপোর্ট করুন</span></button>
+<div id="msg"><span id="m" class="gl"></span></div>
+
+<div id="map-wrap" class="gl hud-panel">
+ <div class="mh"><span>রুট রাডার</span><b>৬৬০২</b></div>
  <canvas id="map" width="340" height="170" role="img" aria-label="রুট ম্যাপ"></canvas>
 </div>
-<div id="msg"><span id="m" class="gl">“গতি” চেপে ধরে ছাড়ুন, হলুদ দাগে থামান</span></div>
-<div id="dock" class="gl">
- <div class="spd-box">
-  <svg class="spd-arc" viewBox="0 0 64 46" aria-hidden="true">
-   <path class="tr" d="M 8 40 A 26 26 0 1 1 56 40"/>
-   <path id="sp-arc" class="fg" d="M 8 40 A 26 26 0 1 1 56 40" stroke-dasharray="118" stroke-dashoffset="118"/>
+
+<!-- Authentic Locomotive Control Stand (ETCS / TSW5 Style) -->
+<div id="dock" class="gl hud-panel">
+ <div class="dmi-spd">
+  <svg class="spd-arc" viewBox="0 0 88 64" aria-hidden="true">
+   <path class="tr" d="M 14 54 A 34 34 0 1 1 74 54"/>
+   <path class="ticks" d="M 14 54 A 34 34 0 1 1 74 54" stroke-dasharray="1.5 11.33"/>
+   <path id="sp-arc" class="fg" d="M 14 54 A 34 34 0 1 1 74 54" stroke-dasharray="154" stroke-dashoffset="154"/>
   </svg>
-  <div class="spd-txt"><small>গতি</small><b id="sp">০ কিমি</b><span id="ph-meta" class="ph-meta">নচ ০ · সীমা ১২০</span></div>
+  <div class="spd-txt">
+   <b id="sp">০</b>
+   <small>কিমি/ঘ</small>
+  </div>
+  <div class="dmi-meta">
+   <span id="ph-lim" class="lim-pill">সীমা ১২০</span>
+   <span id="ph-meta" class="nch-pill">N0</span>
+  </div>
  </div>
+
+ <div class="dmi-levers">
+  <label class="lever-col brk" title="এয়ার ব্রেক চাপ (S / Space)">
+   <span class="lv-lbl">ব্রেক</span>
+   <span class="lv-track">
+    <i class="lv-fill" id="brk-fill"></i>
+    <input id="brk-sl" type="range" min="0" max="100" value="0" aria-label="এয়ার ব্রেক চাপ">
+   </span>
+   <b class="lv-val" id="brk-val">০%</b>
+  </label>
+  <label class="lever-col thr" title="থ্রটল নচ N0–N8 (W)">
+   <span class="lv-lbl">থ্রটল</span>
+   <span class="lv-track">
+    <i class="lv-fill" id="thr-fill"></i>
+    <input id="thr-sl" type="range" min="0" max="8" step="1" value="0" aria-label="থ্রটল নচ">
+   </span>
+   <b class="lv-val" id="thr-val">N0</b>
+  </label>
+ </div>
+
  <div id="pad">
-  <button id="b">▼ ব্রেক <kbd>S</kbd></button>
-  <button id="g">▲ গতি <kbd>W</kbd></button>
-  <button id="h">📯 হর্ন <kbd>H</kbd></button>
+  <button id="b" type="button" title="ব্রেক চেপে ধরুন (S / Space)">
+   <i class="sw-led" aria-hidden="true"></i>
+   <span>ব্রেক</span><kbd>S</kbd>
+  </button>
+  <button id="g" type="button" title="গতি বাড়ান (W)">
+   <i class="sw-led" aria-hidden="true"></i>
+   <span>গতি</span><kbd>W</kbd>
+  </button>
+  <button id="h" type="button" title="এয়ার হর্ন (H)">
+   <i class="sw-led" aria-hidden="true"></i>
+   <span>হর্ন</span><kbd>H</kbd>
+  </button>
  </div>
 </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/ColladaLoader.js"></script>
@@ -188,13 +309,14 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="sounds/pack.js" async></script>
-<script src="assets/models/kamlapur_packed.js"></script>
-<script src="data/fallback.js"></script>
-<script src="src/dataLoader.js"></script>
-<script src="src/core/graphics.js"></script>
-<script src="src/systems/physics.js"></script>
-<script src="src/systems/settings.js"></script>
-<script src="src/game.js"></script>
+<script src="sounds/pack.js?v=0.32" async></script>
+<script src="assets/models/kamlapur_packed.js?v=0.32"></script>
+<script src="data/fallback.js?v=0.32"></script>
+<script src="src/dataLoader.js?v=0.32"></script>
+<script src="src/core/graphics.js?v=0.32"></script>
+<script src="src/systems/physics.js?v=0.32"></script>
+<script src="src/systems/settings.js?v=0.32"></script>
+<script src="src/systems/missions.js?v=0.32"></script>
+<script src="src/game.js?v=0.33"></script>
 </body>
 </html>
