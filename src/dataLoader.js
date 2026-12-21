@@ -7,9 +7,11 @@
     const stnObj = raw.stations.stations;
     const STN = {};
     const RK = {};
+    const STN_SIDE = {};
     for (const [code, info] of Object.entries(stnObj)) {
       STN[code] = [info.bn, info.en];
       RK[code] = info.km;
+      STN_SIDE[code] = info.side === -1 ? -1 : 1;
     }
     const ALL_STN = Object.keys(RK).sort((a, b) => RK[a] - RK[b]);
     const RB = raw.stations.bearingPerKm;
@@ -23,7 +25,7 @@
       z.densities
     ]);
     const LOCOS = raw.locos;
-    return { STN, RK, ALL_STN, RB, TRAINS, TOD_INFO, ZN, LOCOS, raw };
+    return { STN, RK, STN_SIDE, ALL_STN, RB, TRAINS, TOD_INFO, ZN, LOCOS, raw };
   }
 
   window.loadRailData = async function () {

@@ -6,229 +6,267 @@
       "bn": "কমলাপুর",
       "en": "Kamalapur",
       "km": 0,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "tj": {
       "bn": "তেজগাঁও",
       "en": "Tejgaon",
       "km": 4.5,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "bn": {
       "bn": "বনানী",
       "en": "Banani",
       "km": 8.6,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "ct": {
       "bn": "ঢাকা ক্যান্টনমেন্ট",
       "en": "Dhaka Cantonment",
       "km": 11.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "bb": {
       "bn": "বিমানবন্দর",
       "en": "Biman Bandar",
       "km": 16.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "to": {
       "bn": "টঙ্গী",
       "en": "Tongi",
       "km": 21.2,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "dh": {
       "bn": "ধীরাশ্রম",
       "en": "Dhirasram",
       "km": 27.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "jo": {
       "bn": "জয়দেবপুর",
       "en": "Joydebpur",
       "km": 33.1,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "mo": {
       "bn": "মৌচাক",
       "en": "Mouchak",
       "km": 44.5,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ht": {
       "bn": "হাই-টেক সিটি",
       "en": "Hi-Tech City",
       "km": 56.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "mi": {
       "bn": "মির্জাপুর",
       "en": "Mirzapur",
       "km": 69.7,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "mh": {
       "bn": "মহেড়া",
       "en": "Mohera",
       "km": 78.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "kr": {
       "bn": "করটিয়া",
       "en": "Karatia",
       "km": 87.2,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ta": {
       "bn": "টাঙ্গাইল",
       "en": "Tangail",
       "km": 95.7,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "ib": {
       "bn": "ইব্রাহিমাবাদ",
       "en": "Ibrahimabad",
       "km": 116.5,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "sy": {
       "bn": "সয়দাবাদ",
       "en": "Sayedabad",
       "km": 127.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "ma": {
       "bn": "শহীদ এম. মনসুর আলী",
       "en": "SH M Monsur Ali",
       "km": 130.3,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "jm": {
       "bn": "জামতৈল",
       "en": "Jamtail",
       "km": 136.6,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "sl": {
       "bn": "সলপ",
       "en": "Salap",
       "km": 142.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ul": {
       "bn": "উল্লাপাড়া",
       "en": "Ullapara",
       "km": 148.9,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "lm": {
       "bn": "লাহিড়ী মোহনপুর",
       "en": "Lahiri Mohanpur",
       "km": 154.6,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "dp": {
       "bn": "দিলপাশার",
       "en": "Dilpashar",
       "km": 159.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "sn": {
       "bn": "শরৎনগর",
       "en": "Sharatnagar",
       "km": 164.5,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "bo": {
       "bn": "বড়াল ব্রিজ",
       "en": "Boral Bridge",
       "km": 169.9,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "bg": {
       "bn": "ভাঙ্গুড়া",
       "en": "Bhangura",
       "km": 174.2,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ch": {
       "bn": "চাটমোহর",
       "en": "Chatmohar",
       "km": 181.1,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "gk": {
       "bn": "গুয়াখড়া",
       "en": "Guakhara",
       "km": 188.6,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "mj": {
       "bn": "মাঝগ্রাম",
       "en": "Majhgram",
       "km": 196.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "is": {
       "bn": "ঈশ্বরদী বাইপাস",
       "en": "Ishwardi Bypass",
       "km": 204.1,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "az": {
       "bn": "আজিমনগর",
       "en": "Azimnagar",
       "km": 211.5,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ab": {
       "bn": "আব্দুলপুর",
       "en": "Abdulpur",
       "km": 218.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "lk": {
       "bn": "লোকমানপুর",
       "en": "Lokmanpur",
       "km": 223.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "ar": {
       "bn": "আড়ানী",
       "en": "Arani",
       "km": 229,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ng": {
       "bn": "নন্দনগাছী",
       "en": "Nandangachhi",
       "km": 236.2,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "sa": {
       "bn": "সরদহ রোড",
       "en": "Sardah Road",
       "km": 243.3,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "hr": {
       "bn": "হরিয়ান",
       "en": "Harian",
       "km": 250.4,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     },
     "ru": {
       "bn": "রাজশাহী বিশ্ববিদ্যালয়",
       "en": "Rajshahi University",
       "km": 255.6,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": 1
     },
     "ra": {
       "bn": "রাজশাহী",
       "en": "Rajshahi",
       "km": 259.8,
-      "gauge": "BG"
+      "gauge": "BG",
+      "side": -1
     }
   },
   "bearingPerKm": [

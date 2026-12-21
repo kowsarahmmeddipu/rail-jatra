@@ -1,8 +1,12 @@
 const $=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{useGrouping:false}), say=t=>$('m').textContent=t;
 
 /* Data-driven route, station, train & zone definitions loaded from data/*.json */
-const {STN, TRAINS, RK, ALL_STN, RB, TOD_INFO, ZN, LOCOS} = window.HYDRATED_RAIL_DATA;
+const {STN, TRAINS, RK, ALL_STN, RB, TOD_INFO, ZN, LOCOS, STN_SIDE} = window.HYDRATED_RAIL_DATA;
 let pick=2, SPH=6, rev=false, apply=()=>{};
+const isDblKm=km=>km<=33.2||(km>=204.0&&km<=218.5);
+const sideOf=code=>((STN_SIDE&&STN_SIDE[code])||1)*(rev?-1:1);
+const dblSideOf=()=>rev?1:-1;
+const isIsland=(code,s)=>code!=='ka'&&isDblKm(RK[code]||0)&&s===dblSideOf();
 function route(i,isRev=rev){
  const a=TRAINS[i].s.split(' '), c0=a.filter((x,k)=>!(k%2)), t0=a.filter((x,k)=>k%2), min=s=>s.split(':').reduce((h,m)=>h*60+ +m,0);
  const run0=t0.map((s,k)=>k?(min(s)-min(t0[k-1])+1440)%1440:0);
@@ -12,7 +16,7 @@ function route(i,isRev=rev){
  return {codes:c, dep:min(t[0]), names:c.map(k=>STN[k][0]), en:c.map(k=>STN[k][1]), END:c.length-1,
   times:t.map(s=>s.replace(/^\d+/,h=>h%12||12).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])),
   run,
-  JAMUNA:c.findIndex(k=>isRev?!'ra ab is ch bo ul jm ma'.includes(k):!'ka bb jo mi ta ib'.includes(k))};
+  JAMUNA:c.findIndex(k=>isRev?RK[k]<120:RK[k]>120)};
 }
 const TOD_SVG={
  day:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`,
@@ -736,11 +740,11 @@ for(let i=0;i<60;i++){const g=new T.Group(),h=11+zr()*26,w=7+zr()*8,dp=w*(1+zr()
  zprop('bd',g,15.5,48,1);
 }
 for(let i=0;i<30;i++){const g=new T.Group();add(g,new T.CylinderGeometry(.26,.42,2.6,7),barkM,0,1.3,0);for(let k=0;k<5;k++){const c=add(g,canopyGeos[(i+k)%3],leafMats[k%4],(zr()-.5)*3,3.3+zr()*1.4,(zr()-.5)*3);c.scale.set(1.5+zr()*.7,1.25+zr()*.4,1.5+zr()*.7)}zprop('mg',g,12,60)}
-let zd;
+let zd, stnParts, passParts, stnSide=1, stnBOff=0, passSide=1, passBOff=0, wcReady=false;
  const lampMat=new T.MeshStandardMaterial({color:0xf6e9b0,emissive:new T.Color(0xffd275),emissiveIntensity:0,roughness:.3});
  const lampConeMat=new T.MeshBasicMaterial({color:0xffe29a,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
  function addLamp(p,x,z){cyl(p,.07,4.6,0x30343a,x,2.3,z);box(p,.7,.2,.4,lampMat,x,4.7,z);add(p,new T.ConeGeometry(2.6,3.8,10,1,true),lampConeMat,x,2.7,z)}
- function addBench(p,x,z){for(const dz of[-.75,.75])box(p,.5,.42,.08,0x2c3035,x,1.11,z+dz);box(p,.52,.07,2,0x734926,x-.04,1.34,z);box(p,.07,.44,2,0x734926,x+.24,1.6,z)}
+ function addBench(p,x,z,side=1){for(const dz of[-.75,.75])box(p,.5,.42,.08,0x2c3035,x,1.11,z+dz);box(p,.52,.07,2,0x734926,x-side*.04,1.34,z);box(p,.07,.44,2,0x734926,x+side*.24,1.6,z)}
  function addPax(p,r,cnt,x0,dx,z0,dz){
   const pk=a=>a[r()*a.length|0], pc=[0xd62839,0x1d6fb8,0xf2a900,0x2a9d5c,0xf2f2f2,0x8e44ad,0x333a40], lc=[0x1c2430,0x2e2a26,0x333c48,0x1a1a1d];
   for(let i=0;i<cnt;i++){
@@ -754,25 +758,49 @@ let zd;
    p.add(pg);(p.userData.pax||(p.userData.pax=[])).push(pg);
   }
  }
- function zdressTo(grp,parent,sMat,code){
+ function zdressTo(grp,parent,sMat,code,side=1,bOff=0){
   if(!grp.parent)parent.add(grp);
   while(grp.children.length)grp.remove(grp.children[0]); grp.userData.pax=[];
+  if(code==='ka'){grp.visible=false;return}
+  grp.visible=true;
   let sd=0;for(const c of code)sd=sd*31+c.charCodeAt(0);
   const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647,pk=a=>a[r()*a.length|0],big='jo ta is ab ra ma to ct'.includes(code),BL=big?44:28,
    bc=pk([0xe6d3a3,0xb5523b,0xe9e4d8,0xc9d6df,0xdcc27a]),rf=pk([0x8a3b2e,0x4a6a52,0x6b6f75]),pc=[0xd62839,0x1d6fb8,0xf2a900,0x2a9d5c,0xf2f2f2,0x8e44ad,0x333a40];
-  box(grp,9,5.2,BL,bc,13,2.6,-40);
-  for(const s of[1,-1])box(grp,5.4,.25,BL+1.6,rf,13+s*2.35,6.2,-40).rotation.z=-s*.42;
-  for(let z=-40-BL/2+3;z<-40+BL/2-2;z+=4){const o=r()<.35;box(grp,.1,o?2.8:1.3,o?1.6:1.2,o?0x4a3b32:0x35516b,8.45,o?1.4:2.5,z)}
-  for(const z of[-45,-35])box(grp,.3,3,.3,0x4a4d53,8.3,8.5,z);
-  plane(grp,12,3,sMat,8.1,9,-40,-Math.PI/2);
-  for(let z=-100;z<=-10;z+=18)addLamp(grp,3,z);
-  for(let z=-95;z<-20;z+=24)addBench(grp,5.8,z);
-  addPax(grp,r,big?18:10,3.2,2.7,-104,92);
-  if(big){const m=0x5a6068;box(grp,22,.3,2.2,m,1.5,6.6,-84);box(grp,22.4,.2,2.8,0x8a3b2e,1.5,8.6,-84);for(const x of[-8.5,11.5]){box(grp,.5,6.6,.5,m,x,3.3,-84);box(grp,.3,2,.3,m,x,7.6,-84)}box(grp,8.9,.25,1.8,m,15.5,3.3,-84).rotation.z=-.83;box(grp,8.9,.25,1.8,m,-12.5,3.3,-84).rotation.z=.83}
-  for(let z=-100;z<-8;z+=r()*5+7){const w=r()*3+4,h=2.6+r()*1.6;box(grp,6,h,w,pk([0xd8c8a8,0xb5523b,0xc9d6df,0xe0b86a,0x9fb58f]),24+r()*3,h/2,z);box(grp,1.4,.12,w+.4,pk(pc),20.9,h*.78,z)}
+  box(grp,9,5.2,BL,bc,side*(13+bOff),2.6,-40);
+  for(const s of[1,-1])box(grp,5.4,.25,BL+1.6,rf,side*(13+bOff+s*2.35),6.2,-40).rotation.z=-side*s*.42;
+  for(let z=-40-BL/2+3;z<-40+BL/2-2;z+=4){const o=r()<.35;box(grp,.1,o?2.8:1.3,o?1.6:1.2,o?0x4a3b32:0x35516b,side*(8.45+bOff),o?1.4:2.5,z)}
+  for(const z of[-45,-35])box(grp,.3,3,.3,0x4a4d53,side*(8.3+bOff),8.5,z);
+  plane(grp,12,3,sMat,side*(8.1+bOff),9,-40,-side*Math.PI/2);
+  for(let z=-100;z<=-10;z+=18)addLamp(grp,side*3,z);
+  for(let z=-95;z<-20;z+=24)addBench(grp,side*5.8,z,side);
+  addPax(grp,r,big?18:10,side*3.2,side*2.7,-104,92);
+  if(big){const m=0x5a6068,fw=22+bOff,fx=side*(1.5+bOff/2);box(grp,fw,.3,2.2,m,fx,6.6,-84);box(grp,fw+.4,.2,2.8,0x8a3b2e,fx,8.6,-84);for(const x of[-side*8.5,side*(11.5+bOff)]){box(grp,.5,6.6,.5,m,x,3.3,-84);box(grp,.3,2,.3,m,x,7.6,-84)}box(grp,8.9,.25,1.8,m,side*(15.5+bOff),3.3,-84).rotation.z=-side*.83;box(grp,8.9,.25,1.8,m,-side*12.5,3.3,-84).rotation.z=side*.83}
+  for(let z=-100;z<-8;z+=r()*5+7){const w=r()*3+4,h=2.6+r()*1.6;box(grp,6,h,w,pk([0xd8c8a8,0xb5523b,0xc9d6df,0xe0b86a,0x9fb58f]),side*(24+bOff+r()*3),h/2,z);box(grp,1.4,.12,w+.4,pk(pc),side*(20.9+bOff),h*.78,z)}
   grp.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
  }
- function zdress(code){if(!zd)zd=new T.Group();zdressTo(zd,stn,sign.material,code)}
+ function setStnSide(pt,s,homeOnly){
+  if(!pt)return;
+  const sh=!homeOnly;
+  pt.plat.position.x=s*4.4; pt.plat.rotation.y=s<0?Math.PI:0; pt.plat.visible=sh;
+  pt.roof.position.x=s*4.8; pt.roof.visible=sh;
+  for(const o of pt.poles){o.position.x=s*5.4; o.visible=sh}
+  pt.stopB.position.x=-s*2.4; pt.stopC.position.x=-s*2.4;
+  pt.signPost.position.x=s*4.6; pt.signPost.visible=sh;
+  pt.sign.position.x=s*4.4; pt.sign.rotation.y=-s*Math.PI/2; pt.sign.visible=sh;
+  pt.flagPole.position.x=s*3.2; pt.flagPole.visible=sh;
+  pt.flag.position.x=s*3.2; pt.flag.rotation.y=-s*Math.PI/2; pt.flag.visible=sh;
+  pt.sigPost.position.x=s*2.75; pt.sigBox.position.x=s*2.75;
+  for(const o of pt.lamps)o.position.x=s*2.75;
+ }
+ function zdress(code){
+  if(!zd)zd=new T.Group();
+  stnSide=sideOf(code); stnBOff=isIsland(code,stnSide)?3.5:0;
+  const homeOnly=code==='ka';
+  setStnSide(stnParts,stnSide,homeOnly);
+  if(typeof stnLight!='undefined'&&stnLight){stnLight.position.x=stnSide*3;stnLight.visible=!homeOnly}
+  zdressTo(zd,stn,sign.material,code,stnSide,stnBOff);
+  if(wcReady)syncStnWalk(stnSide,'jo ta is ab ra ma to ct'.includes(code));
+ }
 const zok=(t,s)=>{const q=t.userData.t;if(q=='pl')return 1;const z=zat(kmAt(s));return t.userData.w<((z[4][q]??ZX[ZN.indexOf(z)][q])||0)*(zq[q]?zv(s,t.userData.x):1)};
 /* station: local z=0 is the stop mark */
 const stn=new T.Group(); S.add(stn);
@@ -782,16 +810,18 @@ const platTop=tex(128,128,g=>{g.fillStyle='#beb7a9';g.fillRect(0,0,128,128);
  for(let x=42;x<128;x+=30){g.beginPath();g.moveTo(x,0);g.lineTo(x,128);g.stroke()}},1,0);
 platTop.map.wrapS=platTop.map.wrapT=T.RepeatWrapping;platTop.map.repeat.set(1,24);
 const platEdge=mat(0x9d9688);
-box(stn,4,.9,116,[platEdge,platEdge,platTop,platEdge,platEdge,platEdge],4.4,.45,-50);
-box(stn,4.4,.2,30,0xb33b2e,4.8,4.3,-20);
-for(let z=-34;z<=-6;z+=7) box(stn,.2,3.4,.2,WHITE,5.4,2.5,z);
+const stnPlat=box(stn,4,.9,116,[platEdge,platEdge,platTop,platEdge,platEdge,platEdge],4.4,.45,-50);
+const stnRoof=box(stn,4.4,.2,30,0xb33b2e,4.8,4.3,-20);
+const stnPoles=[];
+for(let z=-34;z<=-6;z+=7) stnPoles.push(box(stn,.2,3.4,.2,WHITE,5.4,2.5,z));
 const stopMarkA=box(stn,1.9,.12,.5,YEL,0,.3,0);
 const stopMarkB=box(stn,.15,2.6,.15,YEL,-2.4,1.3,0);
 const stopMarkC=box(stn,.1,.8,.8,YEL,-2.4,2.9,0);
-box(stn,.2,5,.2,DARK,4.6,2.5,4);
+const stnSignPost=box(stn,.2,5,.2,DARK,4.6,2.5,4);
 const sign=plane(stn,7,1.8,mat(YEL),4.4,5.8,4,-Math.PI/2);
 const flagM=tex(256,154,g=>{g.fillStyle='#006a4e';g.fillRect(0,0,256,154);dot(g,112,77,46,'#f42a41')},1,0); flagM.side=T.DoubleSide;
-box(stn,.1,5.2,.1,WHITE,3.2,3.5,-2); plane(stn,2.1,1.26,flagM,3.2,5.4,-3.05,-Math.PI/2);
+const stnFlagPole=box(stn,.1,5.2,.1,WHITE,3.2,3.5,-2);
+const stnFlag=plane(stn,2.1,1.26,flagM,3.2,5.4,-3.05,-Math.PI/2);
 
 /* cow */
 const cow=new T.Group(), cowLegs=[]; S.add(cow);
@@ -941,19 +971,23 @@ function signTexRaw(bnNm,enNm,key){
 function signTex(i){return signTexRaw(names[i],en[i],codes?codes[i]:'')}
 function signTexCode(c){return signTexRaw(STN[c][0],STN[c][1],c)}
 /* trackside signal */
-box(stn,.16,5,.16,0x59636b,2.75,2.5,14); box(stn,.6,1.55,.28,0x15181c,2.75,5.25,14);
+const stnSigPost=box(stn,.16,5,.16,0x59636b,2.75,2.5,14);
+const stnSigBox=box(stn,.6,1.55,.28,0x15181c,2.75,5.25,14);
 const lampMeshes=[0,1,2].map(i=>add(stn,new T.SphereGeometry(.2,12,8),new T.MeshBasicMaterial({color:0x222222}),2.75,5.72-i*.47,14));
 const L=lampMeshes.map(m=>m.material);
 const home=stn.clone(); S.add(home);
 /* Kamalapur uses only the real model: drop the generic platform, red roof, poles, sign and flag copied from stn (keep stop marks and signal) */
 [0,1,2,3,4,5,6,10,11,12,13].map(i=>home.children[i]).forEach(o=>home.remove(o));
+const homeExtras=home.children.slice();
 /* reusable pass-through station (always green signal, no yellow stop mark) */
 const passStn=stn.clone(), pzd=new T.Group(); S.add(passStn); passStn.visible=false;
 const pSign=passStn.children[stn.children.indexOf(sign)];
 [stopMarkA,stopMarkB,stopMarkC].forEach(m=>{passStn.children[stn.children.indexOf(m)].visible=false});
 lampMeshes.forEach((m,i)=>{passStn.children[stn.children.indexOf(m)].material=new T.MeshBasicMaterial({color:i==2?0x2ee37a:0x222222})});
+const partsOf=g=>{const mp=o=>g.children[stn.children.indexOf(o)];return{plat:mp(stnPlat),roof:mp(stnRoof),poles:stnPoles.map(mp),stopA:mp(stopMarkA),stopB:mp(stopMarkB),stopC:mp(stopMarkC),signPost:mp(stnSignPost),sign:mp(sign),flagPole:mp(stnFlagPole),flag:mp(stnFlag),sigPost:mp(stnSigPost),sigBox:mp(stnSigBox),lamps:lampMeshes.map(mp)}};
+stnParts=partsOf(stn); passParts=partsOf(passStn);
 const pStnLight=new T.PointLight(0xffd07a,0,38,1.5); pStnLight.position.set(3,4.8,-18); passStn.add(pStnLight);
-let passList=[], passCode='', passedSet=new Set(), passCur=null;
+let passList=[], islandList=[], passCode='', passedSet=new Set(), passCur=null;
 stn.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
 passStn.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}});
 const stnLight=new T.PointLight(0xffd07a,0,38,1.5); stnLight.position.set(3,4.8,-18); stn.add(stnLight);
@@ -1037,20 +1071,45 @@ const clock=()=>dep+Math.max(0,el-5)/SPH, hm=m=>{m=Math.floor(m)%1440;return bn(
 const late=()=>{const x=Math.round(clock()-dep-run.slice(0,n+1).reduce((a,b)=>a+b));return x?bn(Math.abs(x))+' মিনিট '+(x>0?'দেরি':'আগে'):'ঠিক সময়ে'};
 const D=Math.PI/180, mix=(A,i,t)=>A[i]+(A[i+1]-A[i])*t, gapOf=k=>Math.max(k==JAMUNA?1300:600,(run[k]*SPH-20)*25);
 const kmAt=s=>{let k=1;while(k<END&&s>GM[k])k++;const f=Math.max(0,Math.min(1,(s-GM[k-1])/(GM[k]-GM[k-1])));return RK[codes[k-1]]*(1-f)+RK[codes[k]]*f};
-const sAtKm=km=>{let k=1;while(k<END&&km>RK[codes[k]])k++;const a=RK[codes[k-1]],b=RK[codes[k]];return GM[k-1]+(GM[k]-GM[k-1])*(km-a)/(b-a)};
+const sAtKm=km=>{
+ let k=1;
+ if(rev){while(k<END&&km<RK[codes[k]])k++;}
+ else{while(k<END&&km>RK[codes[k]])k++;}
+ const a=RK[codes[k-1]],b=RK[codes[k]];
+ return b===a?GM[k-1]:GM[k-1]+(GM[k]-GM[k-1])*(km-a)/(b-a);
+};
+function dblOffset(s){
+ const ds=dblSideOf(); let t=0;
+ for(const p of islandList){
+  const a=p.s-118, b=p.s+18;
+  if(s>=a&&s<=b){t=1;break}
+  if(s>a-65&&s<a)t=Math.max(t,.5-.5*Math.cos(Math.PI*(s-(a-65))/65));
+  else if(s>b&&s<b+65)t=Math.max(t,.5+.5*Math.cos(Math.PI*(s-b)/65));
+ }
+ return ds*(5+3.9*t);
+}
+function inStnZone(l,s,sMark,sSide,bOff,pr){
+ const lMin=(sSide>0?-16:-(44+bOff))-pr, lMax=(sSide>0?(44+bOff):16)+pr;
+ return l>lMin&&l<lMax&&s>sMark-125-pr&&s<sMark+28+pr;
+}
 function lay(){
  ({codes,dep}=route(pick)); GM=[FRONT]; for(let k=1;k<=END;k++)GM[k]=GM[k-1]+gapOf(k);
- const A=RK[codes[JAMUNA-1]]; bs0=bs=GM[JAMUNA-1]+(GM[JAMUNA]-GM[JAMUNA-1])*(120-A)/(RK[codes[JAMUNA]]-A);
+ const A=RK[codes[JAMUNA-1]], rawBs=GM[JAMUNA-1]+(GM[JAMUNA]-GM[JAMUNA-1])*(120-A)/(RK[codes[JAMUNA]]-A);
+ bs0=bs=rev?Math.max(GM[JAMUNA-1]+150,Math.min(GM[JAMUNA]-950,rawBs-800)):rawBs;
  const stopSet=new Set(codes); passCode=''; passedSet=new Set(); passCur=null;
- passList=ALL_STN.filter(c=>!stopSet.has(c)).map(code=>({code,s:sAtKm(RK[code]),km:RK[code]})).filter(p=>!GM.some(m=>Math.abs(p.s-m)<220)&&!(p.s>bs0-160&&p.s<bs0+960));
+ passList=ALL_STN.filter(c=>!stopSet.has(c)).map(code=>({code,s:sAtKm(RK[code]),km:RK[code]})).filter(p=>!GM.some(m=>Math.abs(p.s-m)<220)&&!(p.s>bs0-160&&p.s<bs0+960)&&!(codes[END]==='ka'&&GM[END]-p.s<520));
+ islandList=[];
+ for(let k=1;k<=END;k++){const c=codes[k];if(isIsland(c,sideOf(c)))islandList.push({code:c,s:GM[k]})}
+ for(const p of passList){if(isIsland(p.code,sideOf(p.code)))islandList.push(p)}
  flyList=[1.4,5.8,10.6,15.2].map(km=>{
   const s=sAtKm(km);
-  return GM.some(m=>Math.abs(s-m)<140)||passList.some(p=>Math.abs(s-p.s)<140)?-1:s;
+  return GM.some(m=>Math.abs(s-m)<140)||passList.some(p=>Math.abs(s-p.s)<140)||codes[END]==='ka'&&GM[END]-s<520?-1:s;
  }).filter(s=>s>0);
  const len=Math.ceil((GM[END]+1400)/2); PX=new Float64Array(len);PZ=new Float64Array(len);PA=new Float64Array(len);
- let x=0,z=0,a=-RB[0]*D;
+ const km0=Math.max(0,Math.min(RB.length-1.001,RK[codes[0]])), j0=km0|0, flip=rev?Math.PI:0;
+ let x=0,z=0,a=-mix(RB,j0,km0-j0)*D+flip;
  for(let i=0;i<len;i++){
-  const s=i*2-500, km=kmAt(s), j=km|0, want=-mix(RB,j,km-j)*D;
+  const s=i*2-500, km=Math.max(0,Math.min(RB.length-1.001,kmAt(s))), j=km|0, want=-mix(RB,j,km-j)*D+flip;
   if(!(s>bs0-20&&s<bs0+820)&&!GM.some(m=>s>m-120&&s<m+20)&&!passList.some(p=>s>p.s-110&&s<p.s+20)) a+=Math.max(-.009,Math.min(.009,(want-a)*.03));
   PX[i]=x+=Math.sin(a)*2; PZ[i]=z+=Math.cos(a)*2; PA[i]=a;
  }
@@ -1060,25 +1119,28 @@ const sample=s=>{const u=Math.max(0,Math.min(PX.length-1.001,(s+500)/2)),i=u|0,t
 /* point at track distance s, l metres to the side, seen from the loco */
 function pose(s,l=0){const [x,z,a]=sample(s),dx=x-x0,dz=z-z0,c=Math.cos(a0),q=Math.sin(a0),b=a-a0;return[dx*c-dz*q+l*Math.cos(b),dx*q+dz*c-l*Math.sin(b),b]}
 function place(o,s,l=0,yaw=0){const [x,z,a]=pose(s,l);o.position.x=x;o.position.z=z;o.rotation.y=a+yaw}
-const V=new T.Vector3(),ONE=new T.Vector3(1,1,1),UP=new T.Vector3(0,1,0),rot=new T.Quaternion();
+const V=new T.Vector3(),V2=new T.Vector3(),ONE=new T.Vector3(1,1,1),UP=new T.Vector3(0,1,0),rot=new T.Quaternion();
 function track(){
  const tab=[];for(let j=0;j<=300;j++)tab[j]=pose(d+j*3-450);
  for(const [p,b,x,y] of bends){const q=p.array;for(let i=0;i<q.length;i+=3){const [px,pz,a]=tab[Math.round((b[i+2]+450)/3)],l=b[i]+x;q[i]=px+l*Math.cos(a);q[i+1]=b[i+1]+y;q[i+2]=pz-l*Math.sin(a)}p.needsUpdate=true}
  for(let i=0;i<1200;i++){const [x,z,a]=pose(d+i*.75-450-d%.75);rot.setFromAxisAngle(UP,a);
   for(const s of[0,-1,1]){mx.compose(V.set(x+s*.95*Math.cos(a),s?.18:.09,z-s*.95*Math.sin(a)),rot,ONE); if(s)cl.setMatrixAt(i*2+(s>0?1:0),mx); else sl.setMatrixAt(i,mx)}}
+ const rs=[-.95,.18,.95];
  for(let j=0;j<300;j++){
-  const sMid=d+j*3-450+1.5, km=kmAt(sMid), isDual=km<204.1, isDbl=km<33.1||(km>=204.1&&km<218.4);
+  const sMid=d+j*3-450+1.5, km=kmAt(sMid), okEnd=rev?(sMid<=GM[END]+22):(sMid>=-420), isDual=km<204.1, isDbl=okEnd&&(km<33.1||(km>=204.1&&km<218.4));
   const [x1,z1]=tab[j], [x2,z2]=tab[j+1], mx0=(x1+x2)*.5, mz0=(z1+z2)*.5, ang=Math.atan2(x2-x1,z2-z1), ca=Math.cos(ang), sa=Math.sin(ang);
   rot.setFromAxisAngle(UP,ang);
   mx.compose(V.set(mx0+.18*ca,.21,mz0-.18*sa),rot,isDual?ONE:ZERO); mgRail.setMatrixAt(j,mx);
-  const bx=mx0-5*ca, bz=mz0+5*sa;
-  mx.compose(V.set(bx,.03,bz),rot,isDbl?ONE:ZERO); bal2.setMatrixAt(j,mx);
-  const rs=[-.95,.18,.95];
-  for(let k=0;k<3;k++){mx.compose(V.set(bx+rs[k]*ca,.21,bz-rs[k]*sa),rot,(isDbl&&(k!==1||isDual))?ONE:ZERO); r2.setMatrixAt(j*3+k,mx)}
+  const p1=pose(sMid-1.5,dblOffset(sMid-1.5)), p2=pose(sMid+1.5,dblOffset(sMid+1.5));
+  const bx=(p1[0]+p2[0])*.5, bz=(p1[1]+p2[1])*.5, bang=Math.atan2(p2[0]-p1[0],p2[1]-p1[1]), bca=Math.cos(bang), bsa=Math.sin(bang), bLen=Math.max(1,Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3);
+  rot.setFromAxisAngle(UP,bang);
+  mx.compose(V.set(bx,.03,bz),rot,isDbl?V2.set(1,1,bLen):ZERO); bal2.setMatrixAt(j,mx);
+  for(let k=0;k<3;k++){mx.compose(V.set(bx+rs[k]*bca,.21,bz-rs[k]*bsa),rot,(isDbl&&(k!==1||isDual))?V2.set(1,1,bLen):ZERO); r2.setMatrixAt(j*3+k,mx)}
  }
  for(let i=0;i<600;i++){
-  const s=d+i*1.5-450-d%1.5, km=kmAt(s), isDbl=km<33.1||(km>=204.1&&km<218.4);
-  const [x,z,a]=pose(s,-5); rot.setFromAxisAngle(UP,a);
+  const s=d+i*1.5-450-d%1.5, km=kmAt(s), okEnd=rev?(s<=GM[END]+22):(s>=-420), isDbl=okEnd&&(km<33.1||(km>=204.1&&km<218.4));
+  const [x,z]=pose(s,dblOffset(s)), [xN,zN]=pose(s+.5,dblOffset(s+.5));
+  rot.setFromAxisAngle(UP,Math.atan2(xN-x,zN-z));
   mx.compose(V.set(x,.09,z),rot,isDbl?ONE:ZERO); sl2.setMatrixAt(i,mx);
  }
  sl.instanceMatrix.needsUpdate=cl.instanceMatrix.needsUpdate=mgRail.instanceMatrix.needsUpdate=bal2.instanceMatrix.needsUpdate=sl2.instanceMatrix.needsUpdate=r2.instanceMatrix.needsUpdate=true;
@@ -1133,12 +1195,12 @@ const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+
   for(let k=a;k<b;k+=1.5)g.lineTo(...toView(k)); g.lineTo(...toView(b)); g.stroke();
  }
  /* animated GPS route flow pulse toward next stop */
- {const nxtKm=(codes[n]&&RK[codes[n]]!=null)?Math.max(kmNow,RK[codes[n]]):RK.ra;
-  if(nxtKm>kmNow+.2){
+ {const nxtKm=(codes[n]&&RK[codes[n]]!=null)?RK[codes[n]]:(rev?0:RK.ra), k0=rev?nxtKm:kmNow, k1=rev?kmNow:nxtKm;
+  if(k1>k0+.2){
    g.save();
-   g.strokeStyle='rgba(255,255,255,0.68)'; g.lineWidth=2.4; g.setLineDash([7,9]); g.lineDashOffset=-tm*28;
+   g.strokeStyle='rgba(255,255,255,0.68)'; g.lineWidth=2.4; g.setLineDash([7,9]); g.lineDashOffset=rev?tm*28:-tm*28;
    g.beginPath();
-   for(let k=kmNow;k<nxtKm;k+=1.2)g.lineTo(...toView(k)); g.lineTo(...toView(nxtKm));
+   for(let k=k0;k<k1;k+=1.2)g.lineTo(...toView(k)); g.lineTo(...toView(k1));
    g.stroke();
    g.restore();
   }
@@ -1166,7 +1228,7 @@ const at=km=>{const i=km|0,t=km-i;return[15+(mix(MP.map(p=>p[0]),i,t)-lx)*sc,22+
   g.fillText(STN[c][0],x,ly);
  }
  /* GTA-style pulsing sonar + directional player train blip at center */
- {const [px,py]=toView(kmNow), [px2,py2]=toView(Math.min(RK.ra,kmNow+2)), ang=Math.atan2(py2-py,px2-px);
+ {const [px,py]=toView(kmNow), [px2,py2]=toView(rev?Math.max(0,kmNow-2):Math.min(RK.ra,kmNow+2)), ang=Math.atan2(py2-py,px2-px);
   const p1=(tm*1.15)%1, p2=(tm*1.15+.5)%1;
   for(const p of [p1,p2]){
    g.save(); g.strokeStyle=`rgba(244,42,65,${((1-p)*.65).toFixed(2)})`; g.lineWidth=2;
@@ -1457,7 +1519,7 @@ document.onvisibilitychange=()=>{if(ac) (document.hidden||paused)?ac.suspend():a
 function signal(){
  const left=mark-d-FRONT, cd=cowAt-d-FRONT;
  let c='g',h='লাইন ক্লিয়ার',m='সবুজ সিগন্যাল, চলতে থাকুন';
- if(wait==Infinity){c='r';h='যাত্রা শেষ';m='রাজশাহী পৌঁছে গেছেন'}
+ if(wait==Infinity){c='r';h='যাত্রা শেষ';m=(rev?'কমলাপুর':'রাজশাহী')+' পৌঁছে গেছেন'}
  else if(wait>0){c='r';h='থামুন, ছাড়া যাবে না';m='সিগন্যাল লাল · আর '+bn(Math.ceil(wait))+' সেকেন্ড'}
  else if(v<.1){h='ট্রেন ছাড়ুন!';m='সিগন্যাল সবুজ, “গতি” চেপে ধরুন'}
  else if(cowAt>0&&!scared&&cd>0&&cd<180){c='y';h='সাবধান!';m='লাইনে গরু, হর্ন দিন'}
@@ -1479,7 +1541,7 @@ function setPause(p){
  $('m-pause').hidden=!paused;
  if(paused){
   const idx=Math.min(n+(done?1:0),END);
-  $('mp-sub').textContent=`${TRAINS[pick].nm} এক্সপ্রেস (${TRAINS[pick].no}) · কমলাপুর → রাজশাহী`;
+  $('mp-sub').textContent=`${TRAINS[pick].nm} এক্সপ্রেস (${TRAINS[pick].no}) · ${rev?'রাজশাহী → কমলাপুর':'কমলাপুর → রাজশাহী'}`;
   $('mp-st').textContent=names[idx];
   $('mp-sp').textContent=bn(Math.round(v*3.6))+' কিমি';
   $('mp-sc').textContent=bn(score);
@@ -1491,7 +1553,7 @@ function resetGame(keepPlaying){
  paused=false; $('m-pause').hidden=true; closeModals();
  if(xr)xray();
  K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
- d=0; v=0; score=0; n=1; el=0; done=false; sk=''; joint=0; wasBr=false; view=5; if(walk)walkOff(true);
+ d=0; v=0; score=0; n=1; el=0; done=false; sk=''; joint=0; wasBr=false; view=5; if(!keepPlaying)rev=false; if(walk)walkOff(true);
  rainAmt=0; rain.visible=false;
  apply();
  [x0,z0,a0]=sample(0); track(); map(); ld=0;
@@ -1581,10 +1643,18 @@ const WC={
  stn:{pl:[[2.4,6.4,-108,8]],bd:[-7,8,-108,26],ob:[]},
  home:{pl:KP,bd:[-26,93,-903,34],ob:[[23.1,26.3,-72,-6],[55.1,58.3,-64,-12]]}
 };
-for(let z=-34;z<=-6;z+=7)WC.stn.ob.push([5.3,5.5,z-.1,z+.1]);
-for(let z=-100;z<=-10;z+=18)WC.stn.ob.push([2.93,3.07,z-.07,z+.07]);
-for(let z=-95;z<-20;z+=24)WC.stn.ob.push([5.45,6.15,z-1.1,z+1.1]);
-WC.stn.ob.push([4.5,4.7,3.9,4.1],[-8.75,-8.25,-84.25,-83.75]);
+function syncStnWalk(s,isBig){
+ WC.stn.pl=[s>0?[2.4,6.4,-108,8]:[-6.4,-2.4,-108,8]];
+ WC.stn.bd=[s>0?-7:-8,s>0?8:7,-108,26];
+ WC.stn.ob=[];
+ for(let z=-34;z<=-6;z+=7)WC.stn.ob.push([s*5.4-.1,s*5.4+.1,z-.1,z+.1]);
+ for(let z=-100;z<=-10;z+=18)WC.stn.ob.push([s*3-.07,s*3+.07,z-.07,z+.07]);
+ for(let z=-95;z<-20;z+=24)WC.stn.ob.push([s*5.8-.35,s*5.8+.35,z-1.1,z+1.1]);
+ WC.stn.ob.push([s*4.6-.1,s*4.6+.1,3.9,4.1]);
+ if(isBig)WC.stn.ob.push([-s*8.5-.25,-s*8.5+.25,-84.25,-83.75]);
+}
+wcReady=true;
+syncStnWalk(stnSide,'jo ta is ab ra ma to ct'.includes(codes[n]));
 for(let z=-240;z<=0;z+=20)WC.home.ob.push([6.13,6.27,z-.07,z+.07]);
 for(let z=-240;z<=0;z+=24)WC.home.ob.push([-5.87,-5.73,z-.07,z+.07]);
 for(let z=-236;z<=-8;z+=19)WC.home.ob.push([6.9,7.6,z-1.1,z+1.1]);
@@ -1592,7 +1662,7 @@ for(const [tx,tz] of KMT)WC.home.ob.push([tx-.8,tx+.8,tz-.8,tz+.8]);
 const paxOf=()=>wg===kmG?kmG.userData.pax:(zd&&zd.userData.pax);
 function walkCtx(){
  if(!playing||paused)return null;
- if(home.visible&&d<60)return 'home';
+ if(home.visible&&(rev?(GM[END]-d-FRONT<60):(d<60)))return 'home';
  if(stn.visible&&Math.abs(mark-d-FRONT)<45)return 'stn';
  return null;
 }
@@ -1608,11 +1678,12 @@ function walkOK(x,z){
 function walkOn(){
  const c=walkCtx(); if(!c||v>.05||walk)return;
  wg=c==='home'?kmG:stn; WCc=WC[c]; wg.updateMatrixWorld(true);
- const pl=WCc.pl[c==='home'?1:0];
+ const pl=WCc.pl[c==='home'?1:0], s=c==='home'?(rev?-1:1):stnSide;
  WV.set(0,0,5.5); wg.worldToLocal(WV);
  const lz=Math.max(pl[2]+2,Math.min(pl[3]-2,WV.z));
- WV.set(pl[0]+1.1,0,lz); wg.localToWorld(WV); wx=WV.x; wz=WV.z; wy=.9+1.65;
- lkY=Math.PI/2; lkP=-.05; walk=true; K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
+ const lx=c==='home'?(pl[0]+1.1):(s>0?(pl[0]+1.1):(pl[1]-1.1));
+ WV.set(lx,0,lz); wg.localToWorld(WV); wx=WV.x; wz=WV.z; wy=.9+1.65;
+ lkY=s*Math.PI/2; lkP=-.05; walk=true; K.go=K.br=0; $('g').classList.remove('on'); $('b').classList.remove('on');
  document.body.classList.add('walk');
  say('নেমেছেন — W A S D দিয়ে হাঁটুন, মাউস টেনে ঘুরে দেখুন, Shift চেপে দৌড়, F দিয়ে ট্রেনে ফিরুন');
 }
@@ -1729,13 +1800,19 @@ function loop(now){
  place(stn,mark); place(br,bs); br.visible=bs-d<600&&bs-d>-1100;
  place(endBuf,GM[END]+18); endBuf.visible=(GM[END]+18-d)<450&&(GM[END]+18-d)>-120;
  place(startBuf,-6,0,Math.PI); startBuf.visible=d<160;
- place(home,FRONT); home.visible=rev?(GM[END]-d<520):(d<500);
+ place(home,rev?GM[END]-395:FRONT,0,rev?Math.PI:0); home.visible=rev?(GM[END]-d<950):(d<520);
+ for(const o of homeExtras)o.visible=!rev;
  {let bp=null, bD=1e9;
   for(const p of passList){const df=Math.abs(p.s-d); if(df<bD){bD=df;bp=p}}
   passCur=bp&&bp.s-d<620&&bp.s-d>-420?bp:null;
   passStn.visible=!!passCur;
   if(passCur){
-   if(passCode!==passCur.code){passCode=passCur.code;pSign.material=signTexCode(passCode);zdressTo(pzd,passStn,pSign.material,passCode)}
+   if(passCode!==passCur.code){
+    passCode=passCur.code; pSign.material=signTexCode(passCode);
+    passSide=sideOf(passCode); passBOff=isIsland(passCode,passSide)?3.5:0;
+    setStnSide(passParts,passSide,false); pStnLight.position.x=passSide*3;
+    zdressTo(pzd,passStn,pSign.material,passCode,passSide,passBOff);
+   }
    place(passStn,passCur.s);
    const pd=passCur.s-d-FRONT;
    if(playing&&!passedSet.has(passCur.code)&&pd<110&&pd>-20){passedSet.add(passCur.code);say(STN[passCur.code][0]+' স্টেশন · সবুজ সিগন্যাল (থামবে না)')}
@@ -1770,7 +1847,7 @@ function loop(now){
    rainGeo.attributes.position.needsUpdate=true;
   }}
  
- for(const t of trees){const s=((t.userData.z-d)%900+900)%900-350,l=t.userData.x??(t.userData.x=t.position.x),pr=t.userData.r||0,r=d+s-FRONT,u=d+s-bs; place(t,d+s,l); t.visible=zok(t,d+s)&&!(l>-12-pr&&l<44+pr&&d+s>mark-125-pr&&d+s<mark+28+pr)&&!(passCur&&l>-12-pr&&l<44+pr&&d+s>passCur.s-125-pr&&d+s<passCur.s+28+pr)&&(d>500||!(l>-58-pr&&l<150+pr&&r>-930-pr&&r<65+pr))&&!(br.visible&&u>-18-pr&&u<818+pr)&&!(cr.visible&&Math.abs(d+s-crAt)<10+pr&&Math.abs(l)<50+pr)&&!(fly.visible&&Math.abs(d+s-flyS)<12+pr&&Math.abs(l)<68+pr)}
+ for(const t of trees){const s=((t.userData.z-d)%900+900)%900-350,l=t.userData.x??(t.userData.x=t.position.x),pr=t.userData.r||0,ws=d+s,u=ws-bs,inHome=home.visible&&(rev?(l>-150-pr&&l<58+pr&&(GM[END]-395-ws)>-930-pr&&(GM[END]-395-ws)<65+pr):(l>-58-pr&&l<150+pr&&(ws-FRONT)>-930-pr&&(ws-FRONT)<65+pr)); place(t,ws,l); t.visible=zok(t,ws)&&!inStnZone(l,ws,mark,stnSide,stnBOff,pr)&&!(passCur&&inStnZone(l,ws,passCur.s,passSide,passBOff,pr))&&!inHome&&!(br.visible&&u>-18-pr&&u<818+pr)&&!(cr.visible&&Math.abs(ws-crAt)<10+pr&&Math.abs(l)<50+pr)&&!(fly.visible&&Math.abs(ws-flyS)<12+pr&&Math.abs(l)<68+pr)}
 
  $('sp').textContent=bn(Math.round(v*3.6))+' কিমি';
  {const pm=$('ph-meta'); if(pm&&window.RailPhysics){const st=window.RailPhysics.state, lim=Math.round(st.speedLimit*3.6), spd=Math.round(v*3.6); pm.textContent=`নচ ${bn(st.notch)} · সীমা ${bn(lim)}`; pm.classList.toggle('warn',spd>lim+2);}}
